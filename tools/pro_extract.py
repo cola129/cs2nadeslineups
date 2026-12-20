@@ -28,8 +28,16 @@ def gtype(s):
     return None
 
 
+EXTRA = {"train": "aldigobbler/cs2demos"}  # карты, которых нет в основном наборе (демки HLTV, Tier 1–2, 2025)
+
+
 def list_demos(m):
     """Демки карты из метаданных набора, новые первыми: (дата, матч, путь, событие)."""
+    if m in EXTRA:
+        from huggingface_hub import HfApi
+        pat = re.compile(r"[-_](?:de_)?(%s)\.dem$" % "|".join(map(re.escape, ALIASES[m])), re.I)
+        fs = [f.path for f in HfApi().list_repo_tree(EXTRA[m], repo_type="dataset", recursive=True) if f.path.endswith(".dem") and pat.search(f.path)]
+        return [("2025", 0, p, "") for p in sorted(fs)]
     from huggingface_hub import HfApi, hf_hub_download
     import pandas as pd
     api = HfApi()
@@ -161,7 +169,7 @@ def main():
         if done >= mx: break
         t0 = time.time()
         try:
-            lp = hf_hub_download(REPO, rp, repo_type="dataset", local_dir="/tmp/demos")
+            lp = hf_hub_download(EXTRA.get(m, REPO), rp, repo_type="dataset", local_dir="/tmp/demos")
             th = extract(lp, m)
             os.remove(lp)
         except Exception as e:
