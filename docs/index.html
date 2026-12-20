@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CS2 Nades — смоки, флешки, молотовы и HE на всех картах</title>
+<meta name="description" content="Раскидки гранат CS2 на русском: смоки, флешки, молотовы и HE на всех картах, за T и CT. Где встать, куда целиться, как бросать и команда setpos для тренировки.">
+<meta name="theme-color" content="#0f1115">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--card2:#1f2430;--line:#2a303d;--tx:#eceef3;--mut:#9098a9;
+  --acc:#f2a23a;--T:#e8b04a;--CT:#5aa7f0;--smoke:#cfd6e2;--flash:#ffe066;--molotov:#ff7b3a;--he:#ff4b4b;--good:#4fc46e;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(800px 420px at 90% -10%,rgba(242,162,58,.13),transparent 60%),radial-gradient(700px 400px at -10% 0,rgba(90,167,240,.08),transparent 60%)}
+a{color:var(--acc)}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:rgba(15,17,21,.9);position:sticky;top:0;z-index:30}
+.top{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;color:var(--tx);display:flex;align-items:center;gap:9px}
+.logo i{font-style:normal;width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--acc),#a85b12);display:grid;place-items:center;font-size:16px}
+.logo b{color:var(--acc)}
+.top .count{margin-left:auto;color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;color:var(--mut);font-weight:500;white-space:nowrap}
+.tab small{color:var(--mut);font-weight:400;margin-left:4px}
+.tab.on{color:var(--tx);border-color:var(--acc);background:var(--card2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--mut);font-size:14px;display:inline-flex;align-items:center;gap:6px;user-select:none}
+.chip.on{color:var(--tx);border-color:var(--acc);background:var(--card2)}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;align-items:start}
+.radar{position:relative;background:#0b0d10;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;aspect-ratio:1/1;touch-action:manipulation}
+.radar img{position:absolute;inset:0;width:100%;height:100%;opacity:.92;user-select:none;-webkit-user-drag:none}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.layer{position:absolute;top:10px;left:10px;display:flex;gap:4px;z-index:2}
+.layer button{background:rgba(15,17,21,.85);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--mut);font-size:13px}
+.layer button.on{color:var(--tx);border-color:var(--acc)}
+.legend{position:absolute;bottom:8px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#c9cfdb;text-shadow:0 1px 2px #000;pointer-events:none}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.tgt{cursor:pointer}
+.tgt circle.hit{fill:transparent}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto}
+.panel h2{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.lu{border-top:1px solid var(--line);padding:12px 0}
+.lu:first-of-type{border-top:0}
+.lu h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#1b1206;font-weight:800;font-size:12px;flex:0 0 auto}
+.badge{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--mut);font-weight:500}
+.badge.T{color:#1b1406;background:var(--T)}.badge.CT{color:#06121b;background:var(--CT)}
+.badge.off{color:var(--good);background:rgba(79,196,110,.12)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.tags span{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(242,162,58,.12);color:var(--acc)}
+.row{font-size:14px;margin:3px 0;color:#d6dbe5}
+.row b{color:var(--mut);font-weight:500}
+.when{font-size:13px;color:#c9cfdb;background:var(--card2);border-radius:8px;padding:6px 9px;margin:8px 0}
+.cmd{display:flex;gap:6px;margin-top:8px}
+.cmd code{flex:1;min-width:0;background:#0b0d10;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b9c2d3}
+.btn{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;white-space:nowrap;text-decoration:none;color:var(--tx)}
+.btn:hover{border-color:var(--acc)}
+.links{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:16px}
+.li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left}
+.li:hover,.li.on{border-color:var(--acc)}
+.li i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li small{color:var(--mut)}
+.search{width:100%;max-width:300px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;outline:none}
+.search:focus{border-color:var(--acc)}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:30px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{margin:0 0 8px;font-size:16px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0;color:#d6dbe5}
+.card code{background:#0b0d10;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px;color:#cfd6e2}
+.empty{color:var(--mut);text-align:center;padding:24px 8px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:20px 0 40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--acc);padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  .top .count{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#"><i>💣</i><span>CS2 <b>Nades</b></span></a>
+  <span class="count" id="count"></span>
+</div></header>
+<main class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="filters">
+    <div class="chips" id="ftype"></div><span class="sep"></span>
+    <div class="chips" id="fside"></div>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="radar" id="radar"></div>
+      <div class="filters" style="margin-top:14px"><input class="search" id="q" placeholder="Найти точку: window, jungle, b site…" autocomplete="off"></div>
+      <div class="list" id="list"></div>
+    </div>
+    <aside class="panel" id="panel"></aside>
+  </div>
+  <div class="info">
+    <div class="card"><h3>🎯 Как тренировать</h3><ul>
+      <li>Создай игру с ботами на нужной карте и открой консоль (<code>~</code>).</li>
+      <li>Введи: <code>sv_cheats 1; sv_infinite_ammo 1; mp_roundtime_defuse 60; mp_warmup_end; bot_kick</code></li>
+      <li>Нажми «Скопировать» у броска и вставь команду в консоль — тебя поставит ровно в точку и наведёт прицел. Остаётся бросить нужным способом.</li>
+      <li><code>sv_grenade_trajectory_prac_pipreview 1</code> — показывает, куда полетит граната, ещё до броска.</li>
+    </ul></div>
+    <div class="card"><h3>🕹 Как бросать</h3><ul>
+      <li><b>Левая кнопка</b> — сильный бросок, <b>правая</b> — слабый, <b>обе</b> — средний.</li>
+      <li><b>Прыжок</b> — отпусти кнопку броска в тот же момент, когда прыгаешь (зажми кнопку заранее, потом прыжок + отпустить).</li>
+      <li><b>С разбега (W)</b> — бросай на ходу, зажав W. <b>Шагом</b> — с зажатым Shift.</li>
+      <li>Смок держится примерно 18 секунд, молотов горит около 7 секунд.</li>
+    </ul></div>
+    <div class="card"><h3>⏱ Когда кидать</h3><ul>
+      <li><b>За T на плент</b> — вся команда кидает одновременно, за 3–5 секунд до захода. Смоки закрывают обзор CT, молотовы выкуривают из углов, флешки — прямо перед выходом.</li>
+      <li><b>За T на мид и выходы</b> — в начале раунда, чтобы забрать контроль карты без потерь.</li>
+      <li><b>За CT</b> — в начале раунда, чтобы остановить ранний раш, или когда слышишь заход: смок и молотов задерживают T до прихода помощи. Смоки на ретейке закрывают позиции, откуда T держат бомбу.</li>
+      <li>Подсказка «когда» у каждого броска определена по тому, откуда и куда он летит. Это ориентир, а не правило.</li>
+    </ul></div>
+    <div class="card"><h3>📦 Откуда броски</h3><ul>
+      <li><span class="badge off">Valve</span> — официальные гайды, которые встроены в игру. Их можно включить в самой игре: режим тренировки → соревновательный → карта → галочка «Load Map Guide» (гайд по карте).</li>
+      <li>Остальные — из открытого набора <a href="https://github.com/ReneRebsdorf/CS2-annotations" target="_blank" rel="noopener">CS2-annotations</a> (лицензия MIT), записанные в игре игроками.</li>
+      <li>После обновлений карт отдельные броски могут перестать работать. Проверяй командой setpos.</li>
+      <li>Сторона T/CT определена по месту броска — ближе к чьему респауну.</li>
+    </ul></div>
+  </div>
+</main>
+<footer class="wrap">Радары карт — из файлов игры (<a href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener">cs2-map-icons</a>). Counter-Strike 2 — товарный знак Valve, сайт неофициальный. <a href="https://github.com/cola129/cs2nadeslineups" target="_blank" rel="noopener">Код на GitHub</a></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const TYPES = {smoke:["Смоки","var(--smoke)","Смок"],flash:["Флешки","var(--flash)","Флешка"],molotov:["Молотовы","var(--molotov)","Молотов"],he:["HE","var(--he)","HE"]};
+const SIDES = {"":"Обе стороны",T:"За T",CT:"За CT"};
+let D, M, st = {map:"mirage", types:new Set(["smoke","flash","molotov","he"]), side:"", g:null, low:0, q:""};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function load(){
+  try{ D = await (await fetch("data/lineups.json", {cache:"no-cache"})).json(); }
+  catch(e){ $("#panel").innerHTML = '<div class="empty">Не удалось загрузить данные. Обнови страницу.</div>'; return; }
+  const total = D.maps.reduce((a,m)=>a+m.lineups.length,0);
+  $("#count").textContent = `${total} бросков на ${D.maps.length} картах`;
+  const h = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (D.maps.some(m => m.k === h[0])) st.map = h[0];
+  if (h[1] != null && h[1] !== "") st.g = +h[1];
+  render();
+}
+function setHash(){ history.replaceState(null, "", "#" + st.map + (st.g!=null ? "/" + st.g : "")); }
+
+function visible(l){ return st.types.has(l.t) && (!st.side || l.side === st.side); }
+function render(){
+  M = D.maps.find(m => m.k === st.map);
+  $("#tabs").innerHTML = D.maps.map(m => `<button class="tab${m.k===st.map?" on":""}" data-k="${m.k}">${m.n}<small>${m.lineups.length}</small></button>`).join("");
+  $("#ftype").innerHTML = Object.entries(TYPES).map(([k,[n,c]]) => { const cnt = M.lineups.filter(l=>l.t===k && (!st.side||l.side===st.side)).length;
+    return `<span class="chip${st.types.has(k)?" on":""}" data-t="${k}"><i class="dot" style="background:${c}"></i>${n} <small>${cnt}</small></span>`; }).join("");
+  $("#fside").innerHTML = Object.entries(SIDES).map(([k,n]) => `<span class="chip${st.side===k?" on":""}" data-s="${k}">${n}</span>`).join("");
+  if (st.g != null && !M.groups[st.g]) st.g = null;
+  if (st.g != null && M.lower) st.low = M.groups[st.g].low;
+  drawRadar(); drawList(); drawPanel(); setHash();
+}
+const P = v => (v*100).toFixed(2);
+
+function drawRadar(){
+  const img = `${M.k}${st.low && M.lower ? "_lower" : ""}.png`;
+  const groups = M.groups.map((g,i)=>({g,i,items:M.lineups.filter(l=>l.g===i && visible(l))})).filter(x => x.items.length && (!M.lower || x.g.low === st.low));
+  let svg = "";
+  // выбранная цель: линии от мест броска
+  if (st.g != null){
+    const items = M.lineups.filter(l => l.g === st.g && visible(l));
+    const d = M.groups[st.g].d;
+    items.forEach((l,n) => {
+      const sameLayer = !M.lower || l.plow === st.low;
+      svg += `<line x1="${P(l.p[0])}" y1="${P(l.p[1])}" x2="${P(d[0])}" y2="${P(d[1])}" stroke="${TYPES[l.t][1]}" stroke-width=".35" stroke-dasharray="${sameLayer?"":"1 1"}" opacity=".9"/>`;
+      if (sameLayer) svg += `<g class="tgt" data-n="${n}"><circle cx="${P(l.p[0])}" cy="${P(l.p[1])}" r="1.9" fill="#f2a23a" stroke="#000" stroke-width=".3"/><text x="${P(l.p[0])}" y="${(l.p[1]*100+.85).toFixed(2)}" text-anchor="middle" font-size="2.2" font-weight="800" fill="#1b1206">${n+1}</text></g>`;
+    });
+  }
+  groups.forEach(({g,i,items}) => {
+    const on = i === st.g, c = TYPES[g.t][1], r = on ? 2.4 : 1.5;
+    svg += `<g class="tgt" data-g="${i}"><circle class="hit" cx="${P(g.d[0])}" cy="${P(g.d[1])}" r="3.2"/>
+      <circle cx="${P(g.d[0])}" cy="${P(g.d[1])}" r="${r}" fill="${c}" fill-opacity="${on?1:.85}" stroke="${on?"#fff":"#000"}" stroke-width="${on?.5:.3}"/>
+      ${items.length>1?`<text x="${P(g.d[0])}" y="${(g.d[1]*100+.7).toFixed(2)}" text-anchor="middle" font-size="${on?2.2:1.8}" font-weight="800" fill="#111">${items.length}</text>`:""}</g>`;
+  });
+  // респауны
+  for (const s of ["T","CT"]) { const p = M.spawn[s]; if (p && p[0]!=null && !st.low) svg += `<text x="${P(p[0])}" y="${P(p[1])}" text-anchor="middle" font-size="2.6" font-weight="800" fill="var(--${s})" stroke="#000" stroke-width=".25" paint-order="stroke">${s}</text>`; }
+  $("#radar").innerHTML = `<img src="radars/${img}" alt="Радар ${esc(M.n)}" onerror="this.style.opacity=.1">
+    ${M.lower?`<div class="layer"><button class="${!st.low?"on":""}" data-l="0">Верх</button><button class="${st.low?"on":""}" data-l="1">Низ</button></div>`:""}
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">${svg}</svg>
+    <div class="legend">${Object.entries(TYPES).map(([k,[n,c]])=>`<span><i style="background:${c}"></i>${n}</span>`).join("")}<span>· цифра — сколько мест броска</span></div>`;
+}
+
+function drawList(){
+  const q = st.q.toLowerCase().trim();
+  const rows = M.groups.map((g,i)=>({g,i,n:M.lineups.filter(l=>l.g===i && visible(l)).length}))
+    .filter(x => x.n && (!q || x.g.n.toLowerCase().includes(q) || M.lineups.some(l=>l.g===x.i && l.n.toLowerCase().includes(q))))
+    .sort((a,b) => b.n - a.n || a.g.n.localeCompare(b.g.n));
+  $("#list").innerHTML = rows.length ? rows.map(({g,i,n}) => `<button class="li${i===st.g?" on":""}" data-g="${i}"><i style="background:${TYPES[g.t][1]}"></i><span>${esc(g.n)}</span><small>${TYPES[g.t][2]} · ${n}</small></button>`).join("") : `<div class="empty" style="grid-column:1/-1">Ничего не нашёл.</div>`;
+}
+
+function whenText(l){
+  const site = l.site ? `плент ${l.site}` : "";
+  if (l.t === "flash") return l.side === "CT" ? "Когда слышишь заход или идёшь в пик — флешка перед выходом." : "Прямо перед выходом: бросил — и сразу выходи, пока CT ослеплены.";
+  if (l.side === "T") return site ? `На выходе на ${site}: кидайте вместе с командой за 3–5 секунд до захода.` : "В начале раунда, чтобы забрать контроль этой части карты.";
+  if (l.side === "CT") return site ? `Когда T заходят на ${site} — задержать их до помощи, или на ретейке.` : "В начале раунда, чтобы остановить ранний выход T.";
+  return "Подходит обеим сторонам — зависит от плана раунда.";
+}
+
+function drawPanel(){
+  if (st.g == null){
+    const n = M.lineups.filter(visible).length;
+    $("#panel").innerHTML = `<h2>${esc(M.n)}</h2><p class="sub">${n} бросков на этой карте. Нажми на точку на радаре или в списке — покажу, откуда в неё кидать.</p>
+      <div class="empty">👈 Выбери точку падения</div>`;
+    return;
+  }
+  const g = M.groups[st.g];
+  const items = M.lineups.filter(l => l.g === st.g && visible(l));
+  const yt = l => "https://www.youtube.com/results?search_query=" + encodeURIComponent(`cs2 ${M.n} ${l.n} ${l.t} lineup`);
+  $("#panel").innerHTML = `<h2><i class="dot" style="width:12px;height:12px;border-radius:50%;background:${TYPES[g.t][1]}"></i>${esc(g.n)}</h2>
+    <p class="sub">${TYPES[g.t][2]} · ${M.n} · мест броска: ${items.length}</p>
+    ${items.map((l,n) => `<div class="lu">
+      <h3><span class="num">${n+1}</span>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
+      <div class="tags">${l.tech.map(t=>`<span>${t}</span>`).join("")}</div>
+      ${l.stand?`<div class="row"><b>Где встать:</b> ${esc(l.stand)}</div>`:""}
+      ${l.aim?`<div class="row"><b>Куда целиться:</b> ${esc(l.aim)}</div>`:""}
+      <div class="when">⏱ ${whenText(l)}</div>
+      <div class="cmd"><code title="${esc(l.cmd)}">${esc(l.cmd)}</code><button class="btn" data-cmd="${esc(l.cmd)}">Скопировать</button></div>
+      <div class="links"><a class="btn" href="${yt(l)}" target="_blank" rel="noopener">▶ Найти ролик</a></div>
+    </div>`).join("")}
+    ${items.length?"":`<div class="empty">Под выбранные фильтры бросков нет.</div>`}`;
+}
+
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove("on"), 1600); }
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".tab"); if (tab){ st.map = tab.dataset.k; st.g = null; st.low = 0; st.q = ""; $("#q").value = ""; render(); return; }
+  const t = e.target.closest("[data-t]"); if (t){ const k = t.dataset.t;
+    if (st.types.has(k) && st.types.size === 4) st.types = new Set([k]);
+    else if (st.types.has(k)) { st.types.delete(k); if (!st.types.size) st.types = new Set(Object.keys(TYPES)); }
+    else st.types.add(k);
+    render(); return; }
+  const s = e.target.closest("[data-s]"); if (s){ st.side = s.dataset.s; render(); return; }
+  const l = e.target.closest("[data-l]"); if (l){ st.low = +l.dataset.l; st.g = null; render(); return; }
+  const g = e.target.closest("[data-g]"); if (g){ const i = +g.dataset.g; st.g = st.g === i ? null : i; render();
+    if (st.g != null && innerWidth < 980) $("#panel").scrollIntoView({behavior:"smooth"}); return; }
+  const n = e.target.closest("[data-n]"); if (n){ const el = document.querySelectorAll(".lu")[+n.dataset.n]; if (el) el.scrollIntoView({behavior:"smooth", block:"nearest"}); return; }
+  const c = e.target.closest("[data-cmd]"); if (c){
+    const txt = c.dataset.cmd;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>toast("Скопировано — вставь в консоль CS2"))
+      .catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); toast("Скопировано");}catch(_){} ta.remove(); });
+  }
+});
+$("#q").addEventListener("input", e => { st.q = e.target.value; drawList(); });
+addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)).split("/"); if (D.maps.some(m=>m.k===h[0])) { st.map = h[0]; st.g = h[1] ? +h[1] : null; render(); } });
+load();
+</script>
+</body>
+</html>

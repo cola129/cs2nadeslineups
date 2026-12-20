@@ -1,0 +1,25 @@
+# CS2 Nades
+
+CS2 grenade lineups in Russian: smokes, flashes, molotovs and HE grenades on every map, for T and CT. Each landing spot shows every place you can throw it from.
+
+- Website: https://cola129.github.io/cs2nadeslineups/
+- The site is in the `docs/` folder and is served via GitHub Pages.
+- Lineups update automatically once a week (tab Actions → «Обновление лайнапов»). To run manually: Actions → «Обновление лайнапов» → Run workflow.
+- Sources: Valve's official map guides shipped inside CS2 (via [GameTracking-CS2](https://github.com/SteamDatabase/GameTracking-CS2)) and the open [CS2-annotations](https://github.com/ReneRebsdorf/CS2-annotations) set (MIT). Radar images and coordinates: [cs2-map-icons](https://github.com/MurkyYT/cs2-map-icons).
+- Every lineup has where to stand, where to aim, the throw technique, when to throw it and a `setpos`/`setang` command that puts you exactly on the spot on your own server.
+- T/CT side is estimated from the throw position (closer to whose spawn). The «when» hint is estimated from where the grenade is thrown and where it lands.
+- After map updates some community lineups may stop working.
+- Build the data yourself: `python build.py docs`.
+
+# CS2 Nades
+
+Раскидки гранат CS2 на русском: смоки, флешки, молотовы и HE на всех картах, за T и CT. Для каждой точки падения показаны все места, откуда туда можно кинуть.
+
+- Сайт: https://cola129.github.io/cs2nadeslineups/
+- Сайт лежит в папке `docs/` и раздаётся через GitHub Pages.
+- Лайнапы обновляются сами раз в неделю (вкладка Actions → «Обновление лайнапов»). Запустить вручную: Actions → «Обновление лайнапов» → Run workflow.
+- Источники: официальные гайды по картам, которые Valve кладёт в CS2 (через [GameTracking-CS2](https://github.com/SteamDatabase/GameTracking-CS2)), и открытый набор [CS2-annotations](https://github.com/ReneRebsdorf/CS2-annotations) (MIT). Радары и координаты карт — [cs2-map-icons](https://github.com/MurkyYT/cs2-map-icons).
+- У каждого броска: где встать, куда целиться, как бросать, когда кидать и команда `setpos`/`setang`, которая ставит ровно в точку на своём сервере.
+- Сторона T/CT определяется по месту броска (ближе к чьему респауну). Подсказка «когда кидать» — по тому, откуда и куда летит граната.
+- После обновлений карт часть бросков из открытого набора может перестать работать.
+- Собрать данные у себя: `python build.py docs`.
