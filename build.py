@@ -210,11 +210,13 @@ def finalize():
             shot = os.path.join(OUT, "shots", m, lu["id"] + ".jpg")
             if os.path.exists(shot): lu["img"] = 1; have += 1
             else: lu.pop("img", None)
+            if os.path.exists(os.path.join(OUT, "renders", m, lu["id"] + ".jpg")): lu["rnd"] = 1
+            else: lu.pop("rnd", None)
         total += len(M["lineups"])
         groups = M["groups"]
         for suffix, items in (("", M["lineups"]), ("_new", [l for l in M["lineups"] if not l.get("img")])):
             write_cfg(os.path.join(cfg_dir, f"cs2nades_{m}{suffix}.cfg"), M, items, groups, suffix)
-        M["shots"] = sum(1 for l in M["lineups"] if l.get("img"))
+        M["shots"] = sum(1 for l in M["lineups"] if l.get("img") or l.get("rnd"))
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"скринов: {have} из {total}")
 

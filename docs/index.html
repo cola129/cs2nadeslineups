@@ -148,7 +148,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
       <li>Сторона T/CT определена по месту броска — ближе к чьему респауну.</li>
     </ul></div>
     <div class="card"><h3>📷 Скрины прицела</h3><ul>
-      <li>У каждого броска — скрин из игры с точкой, куда навести прицел. Красный круг — центр экрана, туда и целься.</li>
+      <li>У каждого броска — вид из точки броска с кружком прицела: туда и целься. Пока это рендер по 3D-геометрии карты (без текстур), его рисует сам сайт.</li>
+      <li>Настоящие скрины из игры можно снять и подставить — они заменят рендер.</li>
       <li>Скрины снимаются прямо в CS2 конфигом: он по очереди ставит в каждую точку и наводит прицел, остаётся нажать F12.</li>
       <li>Конфиги для съёмки: <span id="cfgs"></span></li>
       <li>Как разложить скрины по броскам — в <a href="https://github.com/cola129/cs2nadeslineups#скрины-прицела" target="_blank" rel="noopener">README</a>.</li>
@@ -249,9 +250,10 @@ function drawPanel(){
   const items = M.lineups.filter(l => l.g === st.g && visible(l));
   const shot = l => l.img
     ? `<div class="shot" data-img="shots/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в центр круга"><img src="shots/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy">${CH}<span class="lbl">🎯 Целься в центр круга</span></div>`
+    : l.rnd ? `<div class="shot" data-img="renders/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в кружок. Рендер по геометрии карты, без текстур"><img src="renders/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy"></div>`
     : `<div class="noshot"><div><b>📷 Скрина прицела пока нет</b>Вставь команду ниже в консоль — тебя поставит в точку и прицел наведётся сам.</div></div>`;
   $("#panel").innerHTML = `<h2><i class="dot" style="width:12px;height:12px;border-radius:50%;background:${TYPES[g.t][1]}"></i>${esc(g.n)}</h2>
-    <p class="sub">${TYPES[g.t][2]} · ${M.n} · мест броска: ${items.length} · со скрином: ${items.filter(l=>l.img).length}</p>
+    <p class="sub">${TYPES[g.t][2]} · ${M.n} · мест броска: ${items.length} · с картинкой прицела: ${items.filter(l=>l.img||l.rnd).length}</p>
     ${items.map((l,n) => `<div class="lu">
       <h3><span class="num">${n+1}</span>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
       <div class="tags">${l.tech.map(t=>`<span>${t}</span>`).join("")}</div>
