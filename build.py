@@ -233,6 +233,24 @@ def build():
             elif lu["pm"] >= 4:  # новый бросок — только если встречался минимум в 4 разных матчах
                 lineups.append(lu)
         if pro: print(f"  про-матчи: {nmatch} матчей, повторяющихся бросков {len(pro)}")
+        # броски Valve/сообщества, которые про кинули хотя бы раз точно так же — для кадра из видео
+        ppath = os.path.join(OUT, "data", "pro", f"{m}.json")
+        if os.path.exists(ppath):
+            raw = [(k, t) for k, mt in json.load(open(ppath, encoding="utf-8")).get("matches", {}).items() for t in mt.get("throws", []) if "tk" in t]
+            single = 0
+            for lu in lineups:
+                if lu["src"] == "pro" or lu.get("ex"): continue
+                v = list(map(float, re.findall(r"-?\d+(?:\.\d+)?", lu["cmd"]))); pos, ang = v[:3], v[3:5]
+                hits = [(k, t) for k, t in raw if t["t"] == lu["t"] and math.dist(t["p"][:2], pos[:2]) < 12
+                        and abs(t["a"][0] - ang[0]) < 1.5 and abs((t["a"][1] - ang[1] + 180) % 360 - 180) < 1.5]
+                if hits:
+                    lu["ex"] = [[k, t["tk"], t["pl"], t["tm"]] for k, t in hits[:12]]
+                    k0, t0 = hits[0]
+                    lu["pcmd"] = f"setpos {t0['p'][0]:.2f} {t0['p'][1]:.2f} {t0['p'][2]:.2f};setang {t0['a'][0]:.2f} {t0['a'][1]:.2f} 0"
+                    if not lu.get("pro"):
+                        lu.update(pro=len(hits), pm=len({k for k, _ in hits}), teams=sorted({t["tm"] for _, t in hits if t["tm"]})[:4])
+                    single += 1
+            if single: print(f"  бросков Valve/сообщества, найденных в матчах: {single}")
         # группируем по месту падения: одна цель — несколько мест броска
         groups = []
         for lu in lineups:

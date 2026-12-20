@@ -178,8 +178,8 @@ def main():
         data["matches"][key] = {"y": year, "id": mid, "n": teams, "e": event, "throws": th}
         done += 1
         print(f"  {teams}: {len(th)} бросков, {time.time()-t0:.0f} c")
-    # храним до 80 матчей на карту
-    data["matches"] = dict(list(data["matches"].items())[-80:])
+    # храним до 200 матчей на карту
+    data["matches"] = dict(list(data["matches"].items())[-200:])
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{m}: готово, матчей {len(data['matches'])}")
 
