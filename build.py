@@ -91,7 +91,7 @@ def technique(jump, text):
 
 
 def place_ru(s):
-    return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=of[A-Z])", " ", s or "").replace(" of", " of").strip()
+    return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|(?<=[A-Za-z])(?=of[A-Z])", " ", s or "").strip()
 
 
 def pro_lineups(m, info):
@@ -222,8 +222,8 @@ def build():
             lu["site"] = site
             same = next((x for x in lineups if x["src"] != "pro" and x["t"] == lu["t"] and math.dist(x["p"], lu["p"]) < 0.012 and math.dist(x["d"], lu["d"]) < 0.04), None)
             if same:
-                same.update(pro=lu["pro"], pm=lu["pm"], teams=lu["teams"])
-            else:
+                if lu["pro"] > same.get("pro", 0): same.update(pro=lu["pro"], pm=lu["pm"], teams=lu["teams"])
+            elif lu["pm"] >= 4:  # новый бросок — только если встречался минимум в 4 разных матчах
                 lineups.append(lu)
         if pro: print(f"  про-матчи: {nmatch} матчей, повторяющихся бросков {len(pro)}")
         # группируем по месту падения: одна цель — несколько мест броска
