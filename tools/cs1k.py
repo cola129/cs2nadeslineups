@@ -26,9 +26,10 @@ def get(url, **kw):
         try:
             r = S.get(url, timeout=120, **kw)
             if r.status_code == 429: time.sleep(20 * (i + 1)); continue
+            if r.status_code == 404: r.raise_for_status()
             r.raise_for_status(); return r
-        except requests.RequestException:
-            if i == 7: raise
+        except requests.RequestException as e:
+            if i == 7 or (getattr(e, "response", None) is not None and e.response.status_code == 404): raise
             time.sleep(10 * (i + 1))
 
 
@@ -143,43 +144,42 @@ def shots(m, mx=400):
             break
         if len(want) >= mx: break
     print(f"{m}: кадров вырезать {len(want)}")
-    by_tar = {}
+    # клипы лежат в архивах shards/map=…/match=…/00000N.tar в произвольном порядке — листаем архивы матча, пока не найдём все нужные
+    by_match = {}
     for lid, w in want.items():
-        tar = str(w[0]).split("::")[0].split("#")[0]
-        if not tar.endswith(".tar"):
-            tar = re.sub(r"/[^/]*$", "", str(w[0]))  # на случай другого формата пути
-        by_tar.setdefault(tar, []).append((lid, w))
+        by_match.setdefault(w[6].split("/")[1], {})[w[1]] = (lid, w)
     od = os.path.join(ROOT, "docs", "shots", m); os.makedirs(od, exist_ok=True)
     mp = os.path.join(ROOT, "docs", "data", "shots_meta", f"{m}.json"); os.makedirs(os.path.dirname(mp), exist_ok=True)
     meta = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
     done = 0
-    for tar, items in by_tar.items():
-        need = {w[1]: (lid, w) for lid, w in items}
-        print(f"  {tar}: нужно клипов {len(need)}")
+    for mid, need in by_match.items():
         try:
-            with get(RES + tar, stream=True) as r:
-                r.raw.decode_content = True
-                tf = tarfile.open(fileobj=r.raw, mode="r|")
-                for mem in tf:
-                    k = os.path.basename(mem.name)
-                    sk = k.split(".")[0]
-                    if sk in need and k.endswith(".rgb.mp4"):
-                        lid, w = need.pop(sk)
-                        buf = tf.extractfile(mem).read()
-                        open("/tmp/clip.mp4", "wb").write(buf)
-                        t = max((w[5] - 2 - w[2]) / w[3] / w[4], 0)
-                        out = os.path.join(od, lid + ".jpg")
-                        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t:.3f}", "-i", "/tmp/clip.mp4",
-                                        "-frames:v", "1", "-q:v", "3", out], timeout=120)
-                        if os.path.exists(out) and os.path.getsize(out) > 5000:
-                            meta[lid] = {"pl": "", "tm": "", "m": w[6].split("/")[1]}
-                            mt = [x for x in pro["matches"][w[6]]["n"].split("-vs-")]
-                            meta[lid]["m"] = pro["matches"][w[6]]["n"][:60]
-                            done += 1
-                            json.dump(meta, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-                    if not need: break
+            tars = sorted(x["path"] for x in get(API + f"shards/map=de_{m}/match={mid}?limit=100").json()
+                          if x["path"].endswith(".tar") and not x["path"].endswith(".masks.tar"))
         except Exception as e:
-            print("   ошибка", type(e).__name__, str(e)[:200])
+            print("  нет архивов", mid, e); continue
+        print(f"  матч {mid}: нужно клипов {len(need)}, архивов {len(tars)}")
+        for tar in tars:
+            if not need: break
+            try:
+                with get(RES + tar, stream=True) as r:
+                    tf = tarfile.open(fileobj=r.raw, mode="r|")
+                    for mem in tf:
+                        k = os.path.basename(mem.name); sk = k.split(".")[0]
+                        if sk in need and k.endswith(".rgb.mp4"):
+                            lid, w = need.pop(sk)
+                            open("/tmp/clip.mp4", "wb").write(tf.extractfile(mem).read())
+                            t = max((w[5] - 2 - w[2]) / w[3] / w[4], 0)
+                            out = os.path.join(od, lid + ".jpg")
+                            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t:.3f}", "-i", "/tmp/clip.mp4",
+                                            "-frames:v", "1", "-q:v", "3", out], timeout=120)
+                            if os.path.exists(out) and os.path.getsize(out) > 5000:
+                                meta[lid] = {"pl": "", "tm": "", "m": pro["matches"][w[6]]["n"][:60]}
+                                done += 1
+                                json.dump(meta, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+                        if not need: break
+            except Exception as e:
+                print("   ошибка", tar, type(e).__name__, str(e)[:200])
     print(f"{m}: новых кадров {done}")
 
 
