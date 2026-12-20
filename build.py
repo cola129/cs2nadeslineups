@@ -258,7 +258,7 @@ def build():
             if same:
                 if lu["pro"] > same.get("pro", 0): same.update(pro=lu["pro"], pm=lu["pm"], teams=lu["teams"], ex=lu["ex"], pcmd=lu["cmd"])
                 if lu.get("t1"): same["t1"] = tier1_of(same.get("t1", []) + lu["t1"])[:5]
-            elif lu["pm"] >= (4 if nmatch >= 20 else 2 if nmatch >= 2 else 1):  # новый бросок — минимум в 4 разных матчах (в 2, если матчей мало)
+            elif lu["pm"] >= (max(4, round(nmatch / 25)) if nmatch >= 20 else 2 if nmatch >= 2 else 1):  # при 200 матчах — минимум в 8  # новый бросок — минимум в 4 разных матчах (в 2, если матчей мало)
                 lineups.append(lu)
         if pro: print(f"  про-матчи: {nmatch} матчей, повторяющихся бросков {len(pro)}")
         # броски Valve/сообщества, которые про кинули хотя бы раз точно так же — для кадра из видео
@@ -318,10 +318,55 @@ def build():
                          "groups": [{"t": g["t"], "d": g["d"], "n": g["n"], "low": g["items"][0]["low"], **({"t1": 1} if any(x.get("t1") for x in g["items"]) else {})} for g in groups], "lineups": lineups,
                          "pm": nmatch})
         print(f"{name}: {len(lineups)} бросков, {len(groups)} точек падения")
+    keep_shots(maps_out)
     json.dump({"maps": maps_out}, open(os.path.join(OUT, "data", "lineups.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     print("всего бросков:", total)
     finalize()
+
+
+def _cmdv(cmd):
+    v = list(map(float, re.findall(r"-?\d+(?:\.\d+)?", cmd))); return v[:3], v[3:5]
+
+
+def keep_shots(maps_out):
+    """Кадры привязаны к id броска (хэш команды). Если с новыми данными точка броска чуть сдвинулась,
+    переносим кадр со старого id на новый — чтобы картинки не терялись."""
+    base = os.path.join(OUT, "shots")
+    moved = 0
+    for M in maps_out:
+        m = M["k"]; d = os.path.join(base, m)
+        if not os.path.isdir(d): continue
+        have = {f[:-4] for f in os.listdir(d) if f.endswith(".jpg")}
+        idx_path = os.path.join(OUT, "data", "shots_index", f"{m}.json")
+        idx = json.load(open(idx_path, encoding="utf-8")) if os.path.exists(idx_path) else {}
+        meta_path = os.path.join(OUT, "data", "shots_meta", f"{m}.json")
+        meta = json.load(open(meta_path, encoding="utf-8")) if os.path.exists(meta_path) else {}
+        # старые кадры, чьих id больше нет среди бросков
+        new_ids = {lineup_id(m, l["cmd"]) for l in M["lineups"]}
+        orphans = [(i, idx[i]) for i in have if i not in new_ids and i in idx]
+        for l in M["lineups"]:
+            nid = lineup_id(m, l["cmd"])
+            if nid in have or not orphans: continue
+            p, a = _cmdv(l["cmd"])
+            best = None
+            for k, (oid, (t, cmd)) in enumerate(orphans):
+                if t != l["t"]: continue
+                op, oa = _cmdv(cmd)
+                dist = math.dist(p[:2], op[:2]); da = abs(a[0] - oa[0]) + abs((a[1] - oa[1] + 180) % 360 - 180)
+                if dist < 12 and da < 1.5 and (best is None or dist + da * 10 < best[0]): best = (dist + da * 10, k)
+            if best:
+                oid = orphans.pop(best[1])[0]
+                os.replace(os.path.join(d, oid + ".jpg"), os.path.join(d, nid + ".jpg"))
+                if oid in meta: meta[nid] = meta.pop(oid)
+                have.discard(oid); have.add(nid); moved += 1
+        # запоминаем, какой бросок у каждого кадра (для следующей сборки)
+        idx = {lineup_id(m, l["cmd"]): (l["t"], l["cmd"]) for l in M["lineups"] if lineup_id(m, l["cmd"]) in have}
+        idx.update({i: v for i, v in json.load(open(idx_path, encoding="utf-8")).items() if i in have and i not in idx} if os.path.exists(idx_path) else {})
+        os.makedirs(os.path.dirname(idx_path), exist_ok=True)
+        json.dump(idx, open(idx_path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        if meta: json.dump(meta, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    if moved: print("перенесено кадров на сдвинувшиеся броски:", moved)
 
 
 def lineup_id(m, cmd):
@@ -359,6 +404,12 @@ def finalize():
         need = [l for l in M["lineups"] if not l.get("img") and l["g"] not in framed]
         for suffix, items in (("", M["lineups"]), ("_new", [l for l in M["lineups"] if not l.get("img")]), ("_need", need)):
             write_cfg(os.path.join(cfg_dir, f"cs2nades_{m}{suffix}.cfg"), M, items, groups, suffix)
+        # индекс кадров: какой бросок у каждого кадра (чтобы не терять кадры, если точка броска сдвинется)
+        ip = os.path.join(OUT, "data", "shots_index", f"{m}.json")
+        idx = json.load(open(ip, encoding="utf-8")) if os.path.exists(ip) else {}
+        idx.update({l["id"]: (l["t"], l["cmd"]) for l in M["lineups"] if l.get("img")})
+        os.makedirs(os.path.dirname(ip), exist_ok=True)
+        json.dump(idx, open(ip, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         M["shots"] = sum(1 for l in M["lineups"] if l.get("img") or l.get("rnd"))
         M["need"] = len(need)
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
