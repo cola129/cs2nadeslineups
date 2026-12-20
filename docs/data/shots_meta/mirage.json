@@ -48,5 +48,405 @@
 "pl": "tex1y",
 "tm": "Team Nemesis",
 "m": "nemesis-vs-heroic-m2-mirage"
+},
+"8069b2e33e": {
+"pl": "alex666",
+"tm": "B8 Esports",
+"m": "b8-vs-aurora-m1-mirage"
+},
+"6ef93851c4": {
+"pl": "1NVISIBLEE",
+"tm": "SPARTA",
+"m": "zajezdzacze-vs-lavked-m1-mirage"
+},
+"2b9b6da690": {
+"pl": "xertioN",
+"tm": "MOUZ",
+"m": "spirit-vs-mouz-m2-mirage"
+},
+"8dc1f47cd0": {
+"pl": "SH1R0",
+"tm": "Team Spirit",
+"m": "spirit-vs-mouz-m2-mirage"
+},
+"0a9bfcc1b8": {
+"pl": "n0rb3r7",
+"tm": "HOTU",
+"m": "aurora-vs-hotu-m1-mirage"
+},
+"2dab84362b": {
+"pl": "Iceberg",
+"tm": "TRICKED Esport",
+"m": "hotu-vs-tricked-m2-mirage"
+},
+"ce4089bf87": {
+"pl": "Jyo",
+"tm": "Ursa",
+"m": "just-players-vs-ursa-m2-mirage"
+},
+"524f61fbcd": {
+"pl": "adeX",
+"tm": "AIMCLUB",
+"m": "eternal-fire-vs-aimclub-m2-mirage"
+},
+"a2d44c78bf": {
+"pl": "Magic",
+"tm": "Lazer Cats",
+"m": "lazer-cats-vs-havu-m2-mirage"
+},
+"cc4718baff": {
+"pl": "Staehr",
+"tm": "Astralis",
+"m": "astralis-vs-mibr-m1-mirage"
+},
+"ef3b608e09": {
+"pl": "abiraju",
+"tm": "QWENTRY",
+"m": "qwentry-vs-banger-gang-m1-mirage"
+},
+"556ba7ca20": {
+"pl": "tN1R",
+"tm": "Team Spirit",
+"m": "spirit-vs-mouz-m2-mirage"
+},
+"0298647817": {
+"pl": "910",
+"tm": "The MongolZ",
+"m": "fut-vs-the-mongolz-m2-mirage"
+},
+"ba09bd76e1": {
+"pl": "bLitz",
+"tm": "The MongolZ",
+"m": "astralis-vs-the-mongolz-m1-mirage"
+},
+"77efb78e4a": {
+"pl": "JW",
+"tm": "EYEBALLERS",
+"m": "astralis-vs-eyeballers-m1-mirage"
+},
+"81307eadec": {
+"pl": "Techno4K",
+"tm": "The MongolZ",
+"m": "the-mongolz-vs-eyeballers-m2-mirage"
+},
+"b3822a0339": {
+"pl": "aimy",
+"tm": "zajezdzacze",
+"m": "infinite-vs-zajezdzacze-m2-mirage"
+},
+"e2cbf3a35b": {
+"pl": "FalleN",
+"tm": "FURIA",
+"m": "falcons-vs-furia-m2-mirage"
+},
+"28b5ba2398": {
+"pl": "SunPayus",
+"tm": "G2 Esports",
+"m": "g2-vs-spirit-m1-mirage"
+},
+"853ca4ee35": {
+"pl": "vinaab3AST",
+"tm": "ALKA",
+"m": "charrados-vs-alka-m2-mirage"
+},
+"d1b11eed0c": {
+"pl": "Brollan",
+"tm": "MOUZ",
+"m": "furia-vs-mouz-m1-mirage"
+},
+"acd25bb7fe": {
+"pl": "Bonichan",
+"tm": "Oatzus Hips",
+"m": "voca-vs-oatzu-s-hips-m2-mirage"
+},
+"a5474e2bad": {
+"pl": "REL",
+"tm": "Grindas",
+"m": "grindas-vs-big-equipa-m2-mirage"
+},
+"9f9f9fda0d": {
+"pl": "esenthial",
+"tm": "B8 Esports",
+"m": "b8-vs-passion-ua-m2-mirage"
+},
+"b7265e4191": {
+"pl": "tsug333",
+"tm": "paiN Academy",
+"m": "keyd-stars-vs-pain-academy-m2-mirage"
+},
+"05a1ab96ef": {
+"pl": "Carter",
+"tm": "8Sins",
+"m": "8sins-vs-pigeons-m2-mirage"
+},
+"83dff759af": {
+"pl": "sirah",
+"tm": "",
+"m": "100-thieves-vs-magic-m2-mirage"
+},
+"6a1c0307a1": {
+"pl": "NiKo",
+"tm": "Team Falcons",
+"m": "falcons-vs-spirit-m2-mirage"
+},
+"d5d47a2442": {
+"pl": "next1me",
+"tm": "zajezdzacze",
+"m": "infinite-vs-zajezdzacze-m2-mirage"
+},
+"087ff4e84e": {
+"pl": "fnl",
+"tm": "NEXUS GAMING",
+"m": "inner-circle-vs-nexus-m1-mirage"
+},
+"c0ba7de58d": {
+"pl": "bruninh",
+"tm": "paiN Academy",
+"m": "keyd-stars-vs-pain-academy-m2-mirage"
+},
+"7696652f73": {
+"pl": "latto",
+"tm": "LEGACY",
+"m": "legacy-vs-mibr-m2-mirage"
+},
+"c35e45b0de": {
+"pl": "dAVE",
+"tm": "Reign Above",
+"m": "insane-players-vs-reign-above-m1-mirage"
+},
+"2d67d2b6ef": {
+"pl": "b1t",
+"tm": "Natus Vincere",
+"m": "natus-vincere-vs-aurora-m2-mirage"
+},
+"b52a9dd92b": {
+"pl": "Bloody",
+"tm": "",
+"m": "depo-vs-legion-m2-mirage"
+},
+"04a016845b": {
+"pl": "yuurih",
+"tm": "FURIA",
+"m": "falcons-vs-furia-m2-mirage"
+},
+"47c264ea56": {
+"pl": "molodoy",
+"tm": "FURIA",
+"m": "furia-vs-mouz-m1-mirage"
+},
+"ae38622608": {
+"pl": "xertioN",
+"tm": "MOUZ",
+"m": "furia-vs-mouz-m1-mirage"
+},
+"66b504c1bf": {
+"pl": "TeSeS",
+"tm": "Team Falcons",
+"m": "falcons-vs-furia-m2-mirage"
+},
+"554e6fc918": {
+"pl": "fr0k",
+"tm": "",
+"m": "legion-vs-haunted-house-m1-mirage"
+},
+"36166cc4bd": {
+"pl": "FalleN",
+"tm": "FURIA",
+"m": "falcons-vs-furia-m2-mirage"
+},
+"f9d11a724e": {
+"pl": "Muk0s",
+"tm": "yngods",
+"m": "yngods-vs-8sins-m1-mirage"
+},
+"d42bdf15cd": {
+"pl": "Tadpole",
+"tm": "8Sins",
+"m": "8sins-vs-pigeons-m2-mirage"
+},
+"06b15e878f": {
+"pl": "swayu",
+"tm": "Reign Above",
+"m": "insane-players-vs-reign-above-m1-mirage"
+},
+"60bf0ba348": {
+"pl": "Dobbo",
+"tm": "8Sins",
+"m": "yngods-vs-8sins-m1-mirage"
+},
+"4248a53d75": {
+"pl": "Dutor",
+"tm": "INFINITE",
+"m": "infinite-vs-zajezdzacze-m2-mirage"
+},
+"e1cac6bc48": {
+"pl": "Jimpphat",
+"tm": "MOUZ",
+"m": "spirit-vs-mouz-m2-mirage"
+},
+"7d56cedc45": {
+"pl": "snow",
+"tm": "paiN",
+"m": "pain-vs-fluxo-m1-mirage"
+},
+"d06aed5d52": {
+"pl": "andr1x",
+"tm": "Drama Esports",
+"m": "hyperspirit-vs-drama-m3-mirage"
+},
+"4be4b11006": {
+"pl": "Tripey",
+"tm": "M1X KS",
+"m": "csdiilit-vs-m1x-ks-m1-mirage"
+},
+"fea5a14e56": {
+"pl": "Tadpole",
+"tm": "8Sins",
+"m": "yngods-vs-8sins-m1-mirage"
+},
+"a45f7d0365": {
+"pl": "Markz",
+"tm": "paiN Academy",
+"m": "keyd-stars-vs-pain-academy-m2-mirage"
+},
+"9bf771711b": {
+"pl": "modeSavage",
+"tm": "Omega",
+"m": "m1x-ks-vs-omega-m2-mirage"
+},
+"3891340558": {
+"pl": "Keis",
+"tm": "IDoPieca",
+"m": "just-players-vs-idopieca-m2-mirage"
+},
+"92c91c823a": {
+"pl": "SoLb",
+"tm": "SPARTA",
+"m": "zajezdzacze-vs-lavked-m1-mirage"
+},
+"c2e5b07c5c": {
+"pl": "TeSeS",
+"tm": "Team Falcons",
+"m": "falcons-vs-furia-m2-mirage"
+},
+"0228c4dd02": {
+"pl": "Sw4nkyg",
+"tm": "",
+"m": "abyssal-vs-11mins-m1-mirage"
+},
+"ce33ae87dd": {
+"pl": "Anber",
+"tm": "ALGO",
+"m": "minlate-vs-algo-m1-mirage"
+},
+"1eb6396e77": {
+"pl": "SH1R0",
+"tm": "Team Spirit",
+"m": "falcons-vs-spirit-m2-mirage"
+},
+"5f9af11a44": {
+"pl": "Ciocardau",
+"tm": "HYPERSPIRIT",
+"m": "hyperspirit-vs-drama-m2-mirage"
+},
+"f8a971302c": {
+"pl": "Remill",
+"tm": "yngods",
+"m": "tnc-vs-yngods-m1-mirage"
+},
+"3703084f16": {
+"pl": "soulfly",
+"tm": "Aurora Gaming",
+"m": "b8-vs-aurora-m1-mirage"
+},
+"9000e3394e": {
+"pl": "XANTARES",
+"tm": "Aurora Gaming",
+"m": "natus-vincere-vs-aurora-m2-mirage"
+},
+"f686f39ad9": {
+"pl": "biguzera",
+"tm": "paiN",
+"m": "pain-vs-fluxo-m1-mirage"
+},
+"e59b842223": {
+"pl": "PsychoDoctor",
+"tm": "QWENTRY",
+"m": "qwentry-vs-banger-gang-m1-mirage"
+},
+"272060b1e0": {
+"pl": "7tetsu",
+"tm": "yngods",
+"m": "yngods-vs-8sins-m1-mirage"
+},
+"063d3d9622": {
+"pl": "7tetsu",
+"tm": "yngods",
+"m": "yngods-vs-8sins-m1-mirage"
+},
+"b4f399cf1c": {
+"pl": "FalleN",
+"tm": "FURIA",
+"m": "falcons-vs-furia-m2-mirage"
+},
+"b133422e7b": {
+"pl": "Aleksib",
+"tm": "Natus Vincere",
+"m": "natus-vincere-vs-aurora-m2-mirage"
+},
+"e7ba83bca6": {
+"pl": "Xydoo",
+"tm": "IDoPieca",
+"m": "just-players-vs-idopieca-m2-mirage"
+},
+"09cdbf052f": {
+"pl": "allu",
+"tm": "CSDIILIT",
+"m": "csdiilit-vs-m1x-ks-m1-mirage"
+},
+"33e39a8a5e": {
+"pl": "stanislaw",
+"tm": "Metizport",
+"m": "eyeballers-vs-metizport-m2-mirage"
+},
+"29c1cbc7e5": {
+"pl": "nyezin",
+"tm": "",
+"m": "gamehunters-vs-red-canids-m1-mirage"
+},
+"173bc8404e": {
+"pl": "dex",
+"tm": "EYEBALLERS",
+"m": "astralis-vs-eyeballers-m1-mirage"
+},
+"dfbef3e799": {
+"pl": "brnS-",
+"tm": "MIBR Academy",
+"m": "keyd-stars-vs-mibr-academy-m3-mirage"
+},
+"b245d6c5ef": {
+"pl": "Muk0s",
+"tm": "yngods",
+"m": "tnc-vs-yngods-m1-mirage"
+},
+"b8ea0d142d": {
+"pl": "mwlky",
+"tm": "Phantom Esports",
+"m": "bestia-vs-phantom-m2-mirage"
+},
+"54bcaa0c62": {
+"pl": "fello",
+"tm": "Grindas",
+"m": "grindas-vs-big-equipa-m2-mirage"
+},
+"6a130c3672": {
+"pl": "dukefissura",
+"tm": "HOTU",
+"m": "hotu-vs-tricked-m2-mirage"
+},
+"563fbaaa19": {
+"pl": "Techno4K",
+"tm": "The MongolZ",
+"m": "astralis-vs-the-mongolz-m1-mirage"
 }
 }
