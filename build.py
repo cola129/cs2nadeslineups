@@ -303,9 +303,12 @@ def finalize():
             else: lu.pop("rnd", None)
         total += len(M["lineups"])
         groups = M["groups"]
-        for suffix, items in (("", M["lineups"]), ("_new", [l for l in M["lineups"] if not l.get("img")])):
+        framed = {l["g"] for l in M["lineups"] if l.get("img")}
+        need = [l for l in M["lineups"] if not l.get("img") and l["g"] not in framed]
+        for suffix, items in (("", M["lineups"]), ("_new", [l for l in M["lineups"] if not l.get("img")]), ("_need", need)):
             write_cfg(os.path.join(cfg_dir, f"cs2nades_{m}{suffix}.cfg"), M, items, groups, suffix)
         M["shots"] = sum(1 for l in M["lineups"] if l.get("img") or l.get("rnd"))
+        M["need"] = len(need)
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if pro_ex:  # примеры про-бросков для поиска кадров (пишем, только когда они есть — после полной сборки)
         json.dump(pro_ex, open(os.path.join(OUT, "data", "pro_ex.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -315,7 +318,7 @@ def finalize():
 def write_cfg(path, M, items, groups, suffix):
     TY = {"smoke": "Smoke", "flash": "Flash", "molotov": "Molotov", "he": "HE", "decoy": "Decoy"}
     n = len(items); m = M["k"]
-    out = [f"// CS2 Nades — съёмка скринов прицела: {M['n']}{' (только без скринов)' if suffix else ''}, бросков: {n}",
+    out = [f"// CS2 Nades — съёмка скринов прицела: {M['n']}{' (только точки, где нет ни одной картинки)' if suffix == '_need' else ' (только без скринов)' if suffix else ''}, бросков: {n}",
            f"// Карта: de_{m}. Положи файл в ...\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\ и введи в консоли: exec cs2nades_{m}{suffix}",
            "// P — следующий бросок, O — назад. После каждого P жми F12 (скрин Steam).",
            "// Ошибся и сделал лишний скрин — удали его из папки скринов, порядок важен.",

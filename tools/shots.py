@@ -33,7 +33,7 @@ def find_dirs():
 
 def main():
     ap = argparse.ArgumentParser(description="Скрины прицела CS2 → docs/shots/")
-    ap.add_argument("map"); ap.add_argument("--new", action="store_true")
+    ap.add_argument("map"); ap.add_argument("--new", action="store_true"); ap.add_argument("--need", action="store_true")
     ap.add_argument("--count", type=int); ap.add_argument("--dir")
     a = ap.parse_args()
     try:
@@ -41,7 +41,7 @@ def main():
     except ImportError:
         sys.exit("Нужен Pillow: pip install pillow")
     m = a.map.lower().replace("de_", "")
-    cfg = os.path.join(ROOT, "docs", "cfg", f"cs2nades_{m}{'_new' if a.new else ''}.cfg")
+    cfg = os.path.join(ROOT, "docs", "cfg", f"cs2nades_{m}{'_need' if a.need else '_new' if a.new else ''}.cfg")
     if not os.path.exists(cfg): sys.exit(f"Нет файла {cfg}")
     order = re.search(r"^// order: (.*)$", open(cfg, encoding="utf-8").read(), re.M).group(1).split(",")
     order = [x for x in order if x]

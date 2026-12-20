@@ -55,6 +55,8 @@ header{border-bottom:1px solid var(--line);background:rgba(15,17,21,.9);position
 .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#1b1206;font-weight:800;font-size:12px;flex:0 0 auto}
 .badge{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--mut);font-weight:500}
 .badge.T{color:#1b1406;background:var(--T)}.badge.CT{color:#06121b;background:var(--CT)}
+details.more{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+details.more summary{cursor:pointer;color:var(--mut);font-size:14px;padding:6px 0}
 .badge.pro{color:#1b1406;background:#f2c14e;font-weight:700}
 .row.pro{font-size:13px;color:#f2c14e}
 .badge.off{color:var(--good);background:rgba(79,196,110,.12)}
@@ -175,7 +177,8 @@ async function load(){
   const total = D.maps.reduce((a,m)=>a+m.lineups.length,0);
   const shots = D.maps.reduce((a,m)=>a+(m.shots||0),0);
   $("#count").textContent = `${total} бросков на ${D.maps.length} картах · скринов: ${shots}`;
-  $("#cfgs").innerHTML = D.maps.map(m => `<a href="cfg/cs2nades_${m.k}.cfg" download>${esc(m.n)}</a>`).join(", ");
+  $("#cfgs").innerHTML = D.maps.map(m => `<a href="cfg/cs2nades_${m.k}.cfg" download>${esc(m.n)}</a>`).join(", ")
+    + `<br>Только точки без картинок: ` + D.maps.filter(m => m.need).map(m => `<a href="cfg/cs2nades_${m.k}_need.cfg" download>${esc(m.n)} (${m.need})</a>`).join(", ");
   const h = decodeURIComponent(location.hash.slice(1)).split("/");
   if (D.maps.some(m => m.k === h[0])) st.map = h[0];
   if (h[1] != null && h[1] !== "") st.g = +h[1];
@@ -203,7 +206,8 @@ function drawRadar(){
   let svg = "";
   // выбранная цель: линии от мест броска
   if (st.g != null){
-    const items = M.lineups.filter(l => l.g === st.g && visible(l)).sort((a,b) => (b.pro||0) - (a.pro||0));
+    const items0 = M.lineups.filter(l => l.g === st.g && visible(l)).sort((a,b) => (b.pro||0) - (a.pro||0));
+    const items = items0.some(l => l.img) ? [...items0.filter(l => l.img), ...items0.filter(l => !l.img)] : items0;
     const d = M.groups[st.g].d;
     items.forEach((l,n) => {
       const sameLayer = !M.lower || l.plow === st.low;
@@ -244,7 +248,7 @@ function whenText(l){
 function drawPanel(){
   if (st.g == null){
     const n = M.lineups.filter(visible).length;
-    $("#panel").innerHTML = `<h2>${esc(M.n)}</h2><p class="sub">${n} бросков на этой карте. Нажми на точку на радаре или в списке — покажу, откуда в неё кидать.</p>
+  $("#panel").innerHTML = `<h2>${esc(M.n)}</h2><p class="sub">${n} бросков на этой карте. Нажми на точку на радаре или в списке — покажу, откуда в неё кидать.</p>
       <div class="empty">👈 Выбери точку падения</div>`;
     return;
   }
@@ -254,9 +258,9 @@ function drawPanel(){
     ? `<div class="shot" data-img="shots/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в центр круга${l.sm?` · кадр из матча ${esc(l.sm.m)}, бросает ${esc(l.sm.pl)}`:""}"><img src="shots/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy">${CH}<span class="lbl">${l.sm?`📹 ${esc(l.sm.pl)}${l.sm.tm?" ("+esc(l.sm.tm)+")":""} — кадр из матча`:"🎯 Целься в центр круга"}</span></div>`
     : l.rnd ? `<div class="shot" data-img="renders/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в кружок. Рендер по геометрии карты, без текстур"><img src="renders/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy"></div>`
     : `<div class="noshot"><div><b>📷 Скрина прицела пока нет</b>Вставь команду ниже в консоль — тебя поставит в точку и прицел наведётся сам.</div></div>`;
-  $("#panel").innerHTML = `<h2><i class="dot" style="width:12px;height:12px;border-radius:50%;background:${TYPES[g.t][1]}"></i>${esc(g.n)}</h2>
-    <p class="sub">${TYPES[g.t][2]} · ${M.n} · мест броска: ${items.length} · с картинкой прицела: ${items.filter(l=>l.img||l.rnd).length}</p>
-    ${items.map((l,n) => `<div class="lu">
+  const anyImg = items.some(l => l.img);
+  const main = anyImg ? items.filter(l => l.img) : items, rest = anyImg ? items.filter(l => !l.img) : [];
+  const card = (l,n) => `<div class="lu">
       <h3><span class="num">${n+1}</span>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.pro?`<span class="badge pro" title="Столько раз этот бросок встретился в разобранных про-матчах">🏆 ${l.pro}× в про-матчах</span>`:""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
       <div class="tags">${l.tech.map(t=>`<span>${t}</span>`).join("")}</div>
       ${l.stand?`<div class="row"><b>Где встать:</b> ${esc(l.stand)}</div>`:""}
@@ -265,7 +269,11 @@ function drawPanel(){
       ${l.aim?`<div class="row"><b>Куда целиться:</b> ${esc(l.aim)}</div>`:""}
       <div class="when">⏱ ${whenText(l)}</div>
       <div class="cmd"><code title="${esc(l.cmd)}">${esc(l.cmd)}</code><button class="btn" data-cmd="${esc(l.cmd)}">Скопировать</button></div>
-    </div>`).join("")}
+    </div>`;
+  $("#panel").innerHTML = `<h2><i class="dot" style="width:12px;height:12px;border-radius:50%;background:${TYPES[g.t][1]}"></i>${esc(g.n)}</h2>
+    <p class="sub">${TYPES[g.t][2]} · ${M.n} · мест броска: ${items.length} · с картинкой прицела: ${items.filter(l=>l.img||l.rnd).length}</p>
+    ${main.map(card).join("")}
+    ${rest.length?`<details class="more"><summary>Ещё ${rest.length} ${rest.length%10===1&&rest.length%100!==11?"способ":rest.length%10>=2&&rest.length%10<=4&&(rest.length%100<10||rest.length%100>=20)?"способа":"способов"} без картинки</summary>${rest.map((l,n)=>card(l,main.length+n)).join("")}</details>`:""}
     ${items.length?"":`<div class="empty">Под выбранные фильтры бросков нет.</div>`}`;
 }
 
