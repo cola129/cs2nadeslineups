@@ -55,6 +55,8 @@ header{border-bottom:1px solid var(--line);background:rgba(15,17,21,.9);position
 .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#1b1206;font-weight:800;font-size:12px;flex:0 0 auto}
 .badge{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--mut);font-weight:500}
 .badge.T{color:#1b1406;background:var(--T)}.badge.CT{color:#06121b;background:var(--CT)}
+.badge.pro{color:#1b1406;background:#f2c14e;font-weight:700}
+.row.pro{font-size:13px;color:#f2c14e}
 .badge.off{color:var(--good);background:rgba(79,196,110,.12)}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
 .tags span{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(242,162,58,.12);color:var(--acc)}
@@ -155,13 +157,13 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
     </ul></div>
   </div>
 </main>
-<footer class="wrap">Радары карт — из файлов игры (<a href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener">cs2-map-icons</a>). Counter-Strike 2 — товарный знак Valve, сайт неофициальный. <a href="https://github.com/cola129/cs2nadeslineups" target="_blank" rel="noopener">Код на GitHub</a></footer>
+<footer class="wrap">🏆 Броски из про-матчей найдены в записях матчей с HLTV из открытого набора <a href="https://huggingface.co/datasets/blanchon/cs2_dataset_demo" target="_blank" rel="noopener">blanchon/cs2_dataset_demo</a> (CC BY 4.0): сайт оставляет те броски, которые повторяются с той же точки и под тем же углом в разных матчах. Радары карт — из файлов игры (<a href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener">cs2-map-icons</a>). Counter-Strike 2 — товарный знак Valve, сайт неофициальный. <a href="https://github.com/cola129/cs2nadeslineups" target="_blank" rel="noopener">Код на GitHub</a></footer>
 <div class="toast" id="toast"></div>
 <div class="lb" id="lb"><div><img id="lbimg" alt=""><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#ff3b3b" stroke-width="2.5"/><circle cx="20" cy="20" r="2" fill="#ff3b3b"/></svg><p id="lbcap"></p></div></div>
 
 <script>
 const TYPES = {smoke:["Смоки","var(--smoke)","Смок"],flash:["Флешки","var(--flash)","Флешка"],molotov:["Молотовы","var(--molotov)","Молотов"],he:["HE","var(--he)","HE"]};
-const SIDES = {"":"Обе стороны",T:"За T",CT:"За CT"};
+const SIDES = {"":"Обе стороны",T:"За T",CT:"За CT",pro:"🏆 Как у про"};
 let D, M, st = {map:"mirage", types:new Set(["smoke","flash","molotov","he"]), side:"", g:null, low:0, q:""};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -180,7 +182,7 @@ async function load(){
 }
 function setHash(){ history.replaceState(null, "", "#" + st.map + (st.g!=null ? "/" + st.g : "")); }
 
-function visible(l){ return st.types.has(l.t) && (!st.side || l.side === st.side); }
+function visible(l){ return st.types.has(l.t) && (!st.side || (st.side === "pro" ? !!l.pro : l.side === st.side)); }
 function render(){
   M = D.maps.find(m => m.k === st.map);
   $("#tabs").innerHTML = D.maps.map(m => `<button class="tab${m.k===st.map?" on":""}" data-k="${m.k}">${m.n}<small>${m.lineups.length}</small></button>`).join("");
@@ -200,7 +202,7 @@ function drawRadar(){
   let svg = "";
   // выбранная цель: линии от мест броска
   if (st.g != null){
-    const items = M.lineups.filter(l => l.g === st.g && visible(l));
+    const items = M.lineups.filter(l => l.g === st.g && visible(l)).sort((a,b) => (b.pro||0) - (a.pro||0));
     const d = M.groups[st.g].d;
     items.forEach((l,n) => {
       const sameLayer = !M.lower || l.plow === st.low;
@@ -246,7 +248,7 @@ function drawPanel(){
     return;
   }
   const g = M.groups[st.g];
-  const items = M.lineups.filter(l => l.g === st.g && visible(l));
+  const items = M.lineups.filter(l => l.g === st.g && visible(l)).sort((a,b) => (b.pro||0) - (a.pro||0));
   const shot = l => l.img
     ? `<div class="shot" data-img="shots/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в центр круга"><img src="shots/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy">${CH}<span class="lbl">🎯 Целься в центр круга</span></div>`
     : l.rnd ? `<div class="shot" data-img="renders/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в кружок. Рендер по геометрии карты, без текстур"><img src="renders/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy"></div>`
@@ -254,9 +256,10 @@ function drawPanel(){
   $("#panel").innerHTML = `<h2><i class="dot" style="width:12px;height:12px;border-radius:50%;background:${TYPES[g.t][1]}"></i>${esc(g.n)}</h2>
     <p class="sub">${TYPES[g.t][2]} · ${M.n} · мест броска: ${items.length} · с картинкой прицела: ${items.filter(l=>l.img||l.rnd).length}</p>
     ${items.map((l,n) => `<div class="lu">
-      <h3><span class="num">${n+1}</span>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
+      <h3><span class="num">${n+1}</span>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.pro?`<span class="badge pro" title="Столько раз этот бросок встретился в разобранных про-матчах">🏆 ${l.pro}× в про-матчах</span>`:""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
       <div class="tags">${l.tech.map(t=>`<span>${t}</span>`).join("")}</div>
       ${l.stand?`<div class="row"><b>Где встать:</b> ${esc(l.stand)}</div>`:""}
+      ${l.pro?`<div class="row pro">🏆 Кидали в ${l.pm} ${l.pm%10===1&&l.pm%100!==11?"матче":"матчах"}${l.teams&&l.teams.length?": "+l.teams.map(esc).join(", "):""}</div>`:""}
       ${shot(l)}
       ${l.aim?`<div class="row"><b>Куда целиться:</b> ${esc(l.aim)}</div>`:""}
       <div class="when">⏱ ${whenText(l)}</div>

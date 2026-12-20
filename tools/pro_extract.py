@@ -50,8 +50,11 @@ def list_demos(m):
     out = []
     for r in d.to_dict("records"):
         p = str(r[pc]); p = p if p.startswith("demos/") else p[p.find("demos/"):] if "demos/" in p else p
-        out.append((str(r.get(dc, "")), int(r.get(mid) or 0) if mid else 0, p, str(r.get(ec, "")) if ec else ""))
-    out.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        stars = int(r.get("stars") or 0) if str(r.get("stars", "")).strip().lstrip("-").isdigit() else 0
+        out.append((str(r.get(dc, "")), int(r.get(mid) or 0) if mid else 0, p, str(r.get(ec, "")) if ec else "", stars))
+    # сначала матчи посильнее (звёзды HLTV), потом новые
+    out.sort(key=lambda x: (x[4], x[0], x[1]), reverse=True)
+    return [x[:4] for x in out]
     return out
 
 
@@ -161,9 +164,8 @@ def main():
         data["matches"][key] = {"y": year, "id": mid, "n": teams, "e": event, "throws": th}
         done += 1
         print(f"  {teams}: {len(th)} бросков, {time.time()-t0:.0f} c")
-    # храним последние 60 матчей карты
-    keep = sorted(data["matches"].items(), key=lambda kv: (kv[1]["y"], kv[1]["id"]), reverse=True)[:60]
-    data["matches"] = dict(keep)
+    # храним до 80 матчей на карту
+    data["matches"] = dict(list(data["matches"].items())[-80:])
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{m}: готово, матчей {len(data['matches'])}")
 

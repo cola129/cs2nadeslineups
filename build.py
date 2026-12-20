@@ -4,6 +4,8 @@
 Источники:
   official  — аннотации, которые Valve кладёт в игру (SteamDatabase/GameTracking-CS2)
   community — открытый набор ReneRebsdorf/CS2-annotations (MIT)
+  pro       — броски из демок про-матчей: открытый набор blanchon/cs2_dataset_demo (CC BY 4.0, демки с HLTV),
+              разбирает tools/pro_extract.py, здесь — поиск повторяющихся бросков
 Радары и координаты карт — MurkyYT/cs2-map-icons (из файлов игры).
 """
 import hashlib, json, math, os, re, sys, urllib.request
@@ -88,6 +90,64 @@ def technique(jump, text):
     return tags
 
 
+def place_ru(s):
+    return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=of[A-Z])", " ", s or "").replace(" of", " of").strip()
+
+
+def pro_lineups(m, info):
+    """Ищет броски, которые про-игроки повторяют из матча в матч: та же точка, тот же угол, то же место падения."""
+    path = os.path.join(OUT, "data", "pro", f"{m}.json")
+    if not os.path.exists(path): return [], 0
+    data = json.load(open(path, encoding="utf-8"))
+    th = []
+    for key, mt in data.get("matches", {}).items():
+        for t in mt.get("throws", []):
+            t = dict(t); t["m"] = key; th.append(t)
+    nmatch = len(data.get("matches", {}))
+    used = [False] * len(th); out = []
+    def near(a, b):
+        dy = abs((a["a"][1] - b["a"][1] + 180) % 360 - 180)
+        return (a["t"] == b["t"] and abs(a["p"][0] - b["p"][0]) < 14 and abs(a["p"][1] - b["p"][1]) < 14
+                and abs(a["p"][2] - b["p"][2]) < 24 and abs(a["a"][0] - b["a"][0]) < 1.2 and dy < 1.2
+                and math.dist(a["l"][:2], b["l"][:2]) < 160)
+    order = sorted(range(len(th)), key=lambda i: (th[i]["t"], th[i]["p"][0]))
+    grid = {}
+    for i, t in enumerate(th):
+        grid.setdefault((t["t"], int(t["p"][0] // 32), int(t["p"][1] // 32)), []).append(i)
+    def cand(i):
+        t = th[i]; gx, gy = int(t["p"][0] // 32), int(t["p"][1] // 32)
+        return [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((t["t"], gx + dx, gy + dy), [])]
+    for i in order:
+        if used[i]: continue
+        cl = [j for j in cand(i) if not used[j] and near(th[i], th[j])]
+        # центр кластера — бросок, у которого больше всего соседей
+        best = max(cl, key=lambda j: sum(near(th[j], th[k]) for k in cl))
+        cl = [j for j in cl if near(th[best], th[j])]
+        ms = {th[j]["m"] for j in cl}
+        if len(cl) < 3 or len(ms) < 2: continue
+        for j in cl: used[j] = True
+        c = th[best]; grp = [th[j] for j in cl]
+        jump = sum(t["j"] for t in grp) > len(grp) / 2
+        v = sorted(t["v"] for t in grp)[len(grp) // 2]
+        tech = (["С разбега (W)"] if v > 170 else ["Шагом"] if v > 40 else []) + (["Прыжок"] if jump else [])
+        if not tech: tech = ["Стоя"]
+        sides = [t["s"] for t in grp if t["s"]]
+        side = max(set(sides), key=sides.count) if sides else ""
+        teams = [t["tm"] for t in grp if t["tm"]]
+        top = sorted(set(teams), key=lambda x: -teams.count(x))[:4]
+        lps = [t["lp"] for t in grp if t["lp"]]; fps = [t["fp"] for t in grp if t["fp"]]
+        lp = max(set(lps), key=lps.count) if lps else ""; fp = max(set(fps), key=fps.count) if fps else ""
+        land = [sum(t["l"][k] for t in grp) / len(grp) for k in range(3)]
+        out.append({"src": "pro", "t": c["t"], "n": place_ru(lp) or "Без названия",
+                    "stand": f"Позиция: {place_ru(fp)}" if fp else "", "aim": "", "tech": tech,
+                    "p": to_radar(c["p"], info), "d": to_radar(land, info),
+                    "low": 1 if info["lower"] is not None and land[2] < info["lower"] else 0,
+                    "plow": 1 if info["lower"] is not None and c["p"][2] < info["lower"] else 0,
+                    "cmd": f"setpos {c['p'][0]:.2f} {c['p'][1]:.2f} {c['p'][2]:.2f};setang {c['a'][0]:.2f} {c['a'][1]:.2f} 0",
+                    "side": side, "pro": len(grp), "pm": len(ms), "teams": top})
+    return out, nmatch
+
+
 TYPE_RU = {"smoke": "smoke", "flash": "flash", "molotov": "molotov", "incendiary": "molotov", "fire": "molotov", "he": "he", "decoy": "decoy"}
 
 
@@ -152,6 +212,20 @@ def build():
                 dup = any(x["t"] == lu["t"] and math.dist(x["p"], lu["p"]) < 0.012 and math.dist(x["d"], lu["d"]) < 0.03 for x in lineups)
                 if not dup:
                     lineups.append(lu)
+        # броски из про-матчей: если такой уже есть в наборе — помечаем, иначе добавляем новый
+        pro, nmatch = pro_lineups(m, info)
+        for lu in pro:
+            site = ""
+            for s_ in ("A", "B"):
+                if f"bomb{s_}_x" in info and math.hypot(lu["d"][0] - info[f"bomb{s_}_x"], lu["d"][1] - info[f"bomb{s_}_y"]) < 0.11:
+                    site = s_
+            lu["site"] = site
+            same = next((x for x in lineups if x["src"] != "pro" and x["t"] == lu["t"] and math.dist(x["p"], lu["p"]) < 0.012 and math.dist(x["d"], lu["d"]) < 0.04), None)
+            if same:
+                same.update(pro=lu["pro"], pm=lu["pm"], teams=lu["teams"])
+            else:
+                lineups.append(lu)
+        if pro: print(f"  про-матчи: {nmatch} матчей, повторяющихся бросков {len(pro)}")
         # группируем по месту падения: одна цель — несколько мест броска
         groups = []
         for lu in lineups:
@@ -162,7 +236,8 @@ def build():
             else:
                 groups.append({"t": lu["t"], "d": list(lu["d"]), "items": [lu]})
         for g in groups:
-            names = [x["n"] for x in g["items"] if x["src"] == "official"] or [x["n"] for x in g["items"]]
+            names = ([x["n"] for x in g["items"] if x["src"] == "official"] or [x["n"] for x in g["items"] if x["src"] != "pro"]
+                     or [x["n"] for x in g["items"]])
             g["n"] = clean_name(min(names, key=len))
         # одинаковые названия рядом — одна точка
         merged = []
@@ -185,7 +260,8 @@ def build():
         maps_out.append({"k": m, "n": name, "lower": info["lower"] is not None, "lowerZ": info["lower"],
                          "spawn": {"T": [info.get("TSpawn_x"), info.get("TSpawn_y")], "CT": [info.get("CTSpawn_x"), info.get("CTSpawn_y")]},
                          "sites": {s: [info.get(f"bomb{s}_x"), info.get(f"bomb{s}_y")] for s in "AB" if f"bomb{s}_x" in info},
-                         "groups": [{"t": g["t"], "d": g["d"], "n": g["n"], "low": g["items"][0]["low"]} for g in groups], "lineups": lineups})
+                         "groups": [{"t": g["t"], "d": g["d"], "n": g["n"], "low": g["items"][0]["low"]} for g in groups], "lineups": lineups,
+                         "pm": nmatch})
         print(f"{name}: {len(lineups)} бросков, {len(groups)} точек падения")
     json.dump({"maps": maps_out}, open(os.path.join(OUT, "data", "lineups.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
