@@ -66,6 +66,13 @@ def main():
     ex = json.load(open(os.path.join(ROOT, "docs", "data", "pro_ex.json"), encoding="utf-8")).get(m, {})
     for l in M["lineups"]:
         if l["id"] in ex: l["ex"] = ex[l["id"]]["ex"]; l["pcmd"] = ex[l["id"]]["pcmd"]
+    # моменты «стоял в точке и смотрел туда же» из tools/pro_views.py — тоже годятся для кадра
+    vp = os.path.join(ROOT, "docs", "data", "pro_views", f"{m}.json")
+    views = json.load(open(vp, encoding="utf-8")).get("views", {}) if os.path.exists(vp) else {}
+    for l in M["lineups"]:
+        if l["id"] in views:
+            l["ex"] = (l.get("ex") or []) + views[l["id"]]
+            l.setdefault("pcmd", l["cmd"])
     todo = [l for l in M["lineups"] if l.get("ex") and not l.get("img")]
     # кадр подходит к броску, если про-игрок стоял почти там же и смотрел почти так же
     def fits(l):
@@ -77,10 +84,12 @@ def main():
     done = 0
     for l in todo:
         if done >= mx: break
-        for key, tick, pl, tm in l["ex"]:
+        for e in l["ex"]:
+            key, tick, pl, tm = e[:4]
+            if not key.split("/")[0].isdigit(): continue
             mid = int(key.split("/")[0])
             if mid not in have: continue
-            th = throws.get((key, tick))
+            th = {"p": e[4:7]} if len(e) >= 7 else throws.get((key, tick))
             r = rounds[(rounds["match_id"] == mid) & (rounds["round_start_tick"] <= tick) & (rounds["official_end_tick"] >= tick)]
             if not len(r) or not th: continue
             rnd = int(r["round"].iloc[0])
