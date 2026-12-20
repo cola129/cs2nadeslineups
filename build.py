@@ -91,6 +91,10 @@ def technique(jump, text):
 
 
 def place_ru(s):
+    s = s or ""
+    if s.startswith("#"):  # служебный код места, как на Train: #a_cross_main_title → A Cross Main
+        s = re.sub(r"_title$", "", s[1:])
+        return " ".join(w.upper() if len(w) <= 2 else w.capitalize() for w in s.split("_") if w)
     return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|(?<=[A-Za-z])(?=of[A-Z])", " ", s or "").strip()
 
 
@@ -337,6 +341,7 @@ def write_cfg(path, M, items, groups, suffix):
 
 
 def clean_name(s):
+    if s.strip().startswith("#"): s = place_ru(s.strip())
     s = re.sub(r"^(smoke|molo|molly|molotov|flash|he|nade|incendiary|inc)\s+", "", s.strip(), flags=re.I)
     s = re.sub(r"\s*\((?:from|jump|run|walk)[^)]*\)", "", s, flags=re.I)
     s = re.sub(r"\s+(smoke|flash|molotov|molly|incendiary|he|nade)\b.*$", "", s, flags=re.I)
