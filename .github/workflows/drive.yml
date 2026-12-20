@@ -1,0 +1,64 @@
+name: Демки с Google Диска
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Ссылка на папку Google Диска с архивами демок (доступ по ссылке)"
+        required: true
+      map:
+        description: "Карта"
+        default: "cache"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pro-matches
+  cancel-in-progress: false
+
+jobs:
+  demos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get install -y -qq p7zip-full unar >/dev/null
+          pip install gdown demoparser2 numpy pandas
+      - name: Скачать с Диска
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          mkdir -p /tmp/dl /tmp/dem
+          gdown --folder "$URL" -O /tmp/dl --remaining-ok || gdown --fuzzy "$URL" -O /tmp/dl/
+          find /tmp/dl -type f | head -50
+      - name: Распаковать архивы
+        run: |
+          cd /tmp/dl
+          find . -type f \( -iname '*.rar' -o -iname '*.zip' -o -iname '*.7z' -o -iname '*.gz' -o -iname '*.bz2' \) | while read f; do
+            unar -q -o /tmp/dem "$f" || 7z x -y -o/tmp/dem "$f" >/dev/null || true
+          done
+          find . -iname '*.dem' -exec cp {} /tmp/dem/ \;
+          find /tmp/dem -iname '*.dem' | head -50
+      - name: Разобрать демки
+        run: python tools/pro_extract.py ${{ inputs.map }} --local /tmp/dem
+      - name: Пересчитать сайт и сохранить
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp docs/data/pro/${{ inputs.map }}.json /tmp/keep.json
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/keep.json docs/data/pro/${{ inputs.map }}.json
+            python build.py docs
+            git add docs
+            if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
+            git commit -qm "Демки с Google Диска: ${{ inputs.map }}"
+            git push && exit 0
+            sleep 10
+          done
+          exit 1

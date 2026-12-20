@@ -152,8 +152,31 @@ def extract(path, m):
     return out
 
 
+def local_main(m, folder):
+    """Демки, скачанные вручную (например, с HLTV через Google Диск): разбираем все .dem этой карты из папки."""
+    od = os.path.join(ROOT, "docs", "data", "pro"); os.makedirs(od, exist_ok=True)
+    path = os.path.join(od, f"{m}.json")
+    data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"map": m, "matches": {}}
+    files = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(folder) for f in fs if f.lower().endswith(".dem"))
+    print(f"{m}: демок в папке {len(files)}")
+    for f in files:
+        key = "local/" + os.path.basename(f)
+        if key in data["matches"]: continue
+        try:
+            th = extract(f, m)
+        except Exception as e:
+            print("  ошибка", os.path.basename(f), type(e).__name__, str(e)[:200]); continue
+        if not th: continue  # другая карта из серии bo3
+        data["matches"][key] = {"y": "local", "id": 0, "n": os.path.basename(f)[:-4], "e": "HLTV", "throws": th}
+        print(f"  {os.path.basename(f)}: {len(th)} бросков")
+    json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"{m}: готово, матчей {len(data['matches'])}")
+
+
 def main():
     m = sys.argv[1]
+    if "--local" in sys.argv:
+        return local_main(m, sys.argv[sys.argv.index("--local") + 1])
     mx = int(sys.argv[sys.argv.index("--max") + 1]) if "--max" in sys.argv else 40
     from huggingface_hub import hf_hub_download
     od = os.path.join(ROOT, "docs", "data", "pro"); os.makedirs(od, exist_ok=True)
