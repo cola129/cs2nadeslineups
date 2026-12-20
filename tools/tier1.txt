@@ -1,0 +1,28 @@
+# Тир-1 команды: броски, которые они кидали, отмечаются золотым на сайте.
+# Одна команда на строку, как она называется в демках. Академии (Academy, NXT, Junior) не считаются.
+FURIA
+MOUZ
+Team Spirit
+Team Vitality
+Natus Vincere
+G2 Esports
+Team Falcons
+The MongolZ
+Aurora Gaming
+Astralis
+Team Liquid
+FaZe Clan
+Virtus.pro
+3DMAX
+paiN Gaming
+HEROIC
+PARIVISION
+Legacy
+B8
+GamerLegion
+Eternal Fire
+BetBoom Team
+FUT Esports
+Ninjas in Pyjamas
+1win
+TYLOO

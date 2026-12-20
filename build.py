@@ -98,6 +98,31 @@ def place_ru(s):
     return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|(?<=[A-Za-z])(?=of[A-Z])", " ", s or "").strip()
 
 
+def _norm_team(s):
+    s = (s or "").lower()
+    if re.search(r"academy|\bnxt\b|junior|\bjr\b|\bfe\b|female|youth|\bex-", s): return ""
+    s = re.sub(r"\b(team|esports?|gaming|clan|club)\b", "", s)
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def tier1_set():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "tier1.txt")
+    if not os.path.exists(p): return set()
+    return {_norm_team(l) for l in open(p, encoding="utf-8") if l.strip() and not l.startswith("#")} - {""}
+
+
+T1 = tier1_set()
+
+
+def tier1_of(teams):
+    """Какие из команд — тир-1 (по списку tools/tier1.txt)."""
+    out = {}
+    for t in teams:
+        k = _norm_team(t)
+        if k in T1 and (k not in out or len(t) > len(out[k])): out[k] = t
+    return sorted(out.values())
+
+
 def pro_lineups(m, info):
     """Ищет броски, которые про-игроки повторяют из матча в матч: та же точка, тот же угол, то же место падения."""
     path = os.path.join(OUT, "data", "pro", f"{m}.json")
@@ -148,7 +173,7 @@ def pro_lineups(m, info):
                     "low": 1 if info["lower"] is not None and land[2] < info["lower"] else 0,
                     "plow": 1 if info["lower"] is not None and c["p"][2] < info["lower"] else 0,
                     "cmd": f"setpos {c['p'][0]:.2f} {c['p'][1]:.2f} {c['p'][2]:.2f};setang {c['a'][0]:.2f} {c['a'][1]:.2f} 0",
-                    "side": side, "pro": len(grp), "pm": len(ms), "teams": top,
+                    "side": side, "pro": len(grp), "pm": len(ms), "teams": top, "t1": tier1_of(teams)[:5],
                     # примеры этого броска в матчах — по ним ищется кадр из видео (tools/pro_shots.py)
                     "ex": [[t["m"], t["tk"], t["pl"], t["tm"]] for t in sorted(grp, key=lambda t: math.dist(t["p"], c["p"]) + abs(t["a"][0] - c["a"][0]) * 20)
                            if "tk" in t][:12]})
@@ -230,6 +255,7 @@ def build():
             same = next((x for x in lineups if x["src"] != "pro" and x["t"] == lu["t"] and math.dist(x["p"], lu["p"]) < 0.012 and math.dist(x["d"], lu["d"]) < 0.04), None)
             if same:
                 if lu["pro"] > same.get("pro", 0): same.update(pro=lu["pro"], pm=lu["pm"], teams=lu["teams"], ex=lu["ex"], pcmd=lu["cmd"])
+                if lu.get("t1"): same["t1"] = tier1_of(same.get("t1", []) + lu["t1"])[:5]
             elif lu["pm"] >= 4:  # новый бросок — только если встречался минимум в 4 разных матчах
                 lineups.append(lu)
         if pro: print(f"  про-матчи: {nmatch} матчей, повторяющихся бросков {len(pro)}")
@@ -249,6 +275,8 @@ def build():
                     lu["pcmd"] = f"setpos {t0['p'][0]:.2f} {t0['p'][1]:.2f} {t0['p'][2]:.2f};setang {t0['a'][0]:.2f} {t0['a'][1]:.2f} 0"
                     if not lu.get("pro"):
                         lu.update(pro=len(hits), pm=len({k for k, _ in hits}), teams=sorted({t["tm"] for _, t in hits if t["tm"]})[:4])
+                    t1 = tier1_of([t["tm"] for _, t in hits])
+                    if t1: lu["t1"] = tier1_of(lu.get("t1", []) + t1)[:5]
                     single += 1
             if single: print(f"  бросков Valve/сообщества, найденных в матчах: {single}")
         # группируем по месту падения: одна цель — несколько мест броска
@@ -285,7 +313,7 @@ def build():
         maps_out.append({"k": m, "n": name, "lower": info["lower"] is not None, "lowerZ": info["lower"],
                          "spawn": {"T": [info.get("TSpawn_x"), info.get("TSpawn_y")], "CT": [info.get("CTSpawn_x"), info.get("CTSpawn_y")]},
                          "sites": {s: [info.get(f"bomb{s}_x"), info.get(f"bomb{s}_y")] for s in "AB" if f"bomb{s}_x" in info},
-                         "groups": [{"t": g["t"], "d": g["d"], "n": g["n"], "low": g["items"][0]["low"]} for g in groups], "lineups": lineups,
+                         "groups": [{"t": g["t"], "d": g["d"], "n": g["n"], "low": g["items"][0]["low"], **({"t1": 1} if any(x.get("t1") for x in g["items"]) else {})} for g in groups], "lineups": lineups,
                          "pm": nmatch})
         print(f"{name}: {len(lineups)} бросков, {len(groups)} точек падения")
     json.dump({"maps": maps_out}, open(os.path.join(OUT, "data", "lineups.json"), "w", encoding="utf-8"),

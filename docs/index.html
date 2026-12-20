@@ -57,6 +57,10 @@ header{border-bottom:1px solid var(--line);background:rgba(15,17,21,.9);position
 .badge.T{color:#1b1406;background:var(--T)}.badge.CT{color:#06121b;background:var(--CT)}
 details.more{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 details.more summary{cursor:pointer;color:var(--mut);font-size:14px;padding:6px 0}
+.lu.t1{border:1px solid #e6b93c;border-radius:12px;padding:12px;background:linear-gradient(180deg,rgba(230,185,60,.10),transparent 60%);box-shadow:0 0 0 1px rgba(230,185,60,.25),0 0 18px rgba(230,185,60,.12)}
+.badge.t1{color:#1b1406;background:linear-gradient(135deg,#ffe08a,#e6b93c);font-weight:800}
+.row.t1{font-size:13px;color:#ffd666;font-weight:600}
+.li.t1 span::after{content:" ⭐";color:#ffd666}
 .badge.pro{color:#1b1406;background:#f2c14e;font-weight:700}
 .row.pro{font-size:13px;color:#f2c14e}
 .badge.off{color:var(--good);background:rgba(79,196,110,.12)}
@@ -166,7 +170,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
 
 <script>
 const TYPES = {smoke:["Смоки","var(--smoke)","Смок"],flash:["Флешки","var(--flash)","Флешка"],molotov:["Молотовы","var(--molotov)","Молотов"],he:["HE","var(--he)","HE"]};
-const SIDES = {"":"Обе стороны",T:"За T",CT:"За CT",pro:"🏆 Как у про"};
+const SIDES = {"":"Обе стороны",T:"За T",CT:"За CT",pro:"🏆 Как у про",t1:"⭐ Тир-1"};
 let D, M, st = {map:"mirage", types:new Set(["smoke","flash","molotov","he"]), side:"", g:null, low:0, q:""};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -186,11 +190,11 @@ async function load(){
 }
 function setHash(){ history.replaceState(null, "", "#" + st.map + (st.g!=null ? "/" + st.g : "")); }
 
-function visible(l){ return st.types.has(l.t) && (!st.side || (st.side === "pro" ? !!l.pro : l.side === st.side)); }
+function visible(l){ return st.types.has(l.t) && (!st.side || (st.side === "pro" ? !!l.pro : st.side === "t1" ? !!(l.t1 && l.t1.length) : l.side === st.side)); }
 function render(){
   M = D.maps.find(m => m.k === st.map);
   $("#tabs").innerHTML = D.maps.map(m => `<button class="tab${m.k===st.map?" on":""}" data-k="${m.k}">${m.n}<small>${m.lineups.length}</small></button>`).join("");
-  $("#ftype").innerHTML = Object.entries(TYPES).map(([k,[n,c]]) => { const cnt = M.lineups.filter(l=>l.t===k && (!st.side||l.side===st.side)).length;
+  $("#ftype").innerHTML = Object.entries(TYPES).map(([k,[n,c]]) => { const cnt = M.lineups.filter(l=>l.t===k && (!st.side || (st.side==="pro" ? !!l.pro : st.side==="t1" ? !!(l.t1&&l.t1.length) : l.side===st.side))).length;
     return `<span class="chip${st.types.has(k)?" on":""}" data-t="${k}"><i class="dot" style="background:${c}"></i>${n} <small>${cnt}</small></span>`; }).join("");
   $("#fside").innerHTML = Object.entries(SIDES).map(([k,n]) => `<span class="chip${st.side===k?" on":""}" data-s="${k}">${n}</span>`).join("");
   if (st.g != null && !M.groups[st.g]) st.g = null;
@@ -218,6 +222,7 @@ function drawRadar(){
   groups.forEach(({g,i,items}) => {
     const on = i === st.g, c = TYPES[g.t][1], r = on ? 2.4 : 1.5;
     svg += `<g class="tgt" data-g="${i}"><circle class="hit" cx="${P(g.d[0])}" cy="${P(g.d[1])}" r="3.2"/>
+      ${g.t1?`<circle cx="${P(g.d[0])}" cy="${P(g.d[1])}" r="${r+.75}" fill="none" stroke="#ffd34d" stroke-width=".45"/>`:""}
       <circle cx="${P(g.d[0])}" cy="${P(g.d[1])}" r="${r}" fill="${c}" fill-opacity="${on?1:.85}" stroke="${on?"#fff":"#000"}" stroke-width="${on?.5:.3}"/>
       ${items.length>1?`<text x="${P(g.d[0])}" y="${(g.d[1]*100+.7).toFixed(2)}" text-anchor="middle" font-size="${on?2.2:1.8}" font-weight="800" fill="#111">${items.length}</text>`:""}</g>`;
   });
@@ -226,7 +231,7 @@ function drawRadar(){
   $("#radar").innerHTML = `<img src="radars/${img}" alt="Радар ${esc(M.n)}" onerror="this.style.opacity=.1">
     ${M.lower?`<div class="layer"><button class="${!st.low?"on":""}" data-l="0">Верх</button><button class="${st.low?"on":""}" data-l="1">Низ</button></div>`:""}
     <svg viewBox="0 0 100 100" preserveAspectRatio="none">${svg}</svg>
-    <div class="legend">${Object.entries(TYPES).map(([k,[n,c]])=>`<span><i style="background:${c}"></i>${n}</span>`).join("")}<span>· цифра — сколько мест броска</span></div>`;
+    <div class="legend">${Object.entries(TYPES).map(([k,[n,c]])=>`<span><i style="background:${c}"></i>${n}</span>`).join("")}<span>· цифра — сколько мест броска</span><span>· <b style="color:#ffd34d">○</b> — кидают тир-1</span></div>`;
 }
 
 function drawList(){
@@ -234,7 +239,7 @@ function drawList(){
   const rows = M.groups.map((g,i)=>({g,i,n:M.lineups.filter(l=>l.g===i && visible(l)).length}))
     .filter(x => x.n && (!q || x.g.n.toLowerCase().includes(q) || M.lineups.some(l=>l.g===x.i && l.n.toLowerCase().includes(q))))
     .sort((a,b) => b.n - a.n || a.g.n.localeCompare(b.g.n));
-  $("#list").innerHTML = rows.length ? rows.map(({g,i,n}) => `<button class="li${i===st.g?" on":""}" data-g="${i}"><i style="background:${TYPES[g.t][1]}"></i><span>${esc(g.n)}</span><small>${TYPES[g.t][2]} · ${n}</small></button>`).join("") : `<div class="empty" style="grid-column:1/-1">Ничего не нашёл.</div>`;
+  $("#list").innerHTML = rows.length ? rows.map(({g,i,n}) => `<button class="li${i===st.g?" on":""}${g.t1?" t1":""}" data-g="${i}"><i style="background:${TYPES[g.t][1]}"></i><span>${esc(g.n)}</span><small>${TYPES[g.t][2]} · ${n}</small></button>`).join("") : `<div class="empty" style="grid-column:1/-1">Ничего не нашёл.</div>`;
 }
 
 function whenText(l){
@@ -260,10 +265,11 @@ function drawPanel(){
     : `<div class="noshot"><div><b>📷 Скрина прицела пока нет</b>Вставь команду ниже в консоль — тебя поставит в точку и прицел наведётся сам.</div></div>`;
   const anyImg = items.some(l => l.img);
   const main = anyImg ? items.filter(l => l.img) : items, rest = anyImg ? items.filter(l => !l.img) : [];
-  const card = (l,n) => `<div class="lu">
-      <h3><span class="num">${n+1}</span>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.pro?`<span class="badge pro" title="Столько раз этот бросок встретился в разобранных про-матчах">🏆 ${l.pro}× в про-матчах</span>`:""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
+  const card = (l,n) => `<div class="lu${l.t1&&l.t1.length?" t1":""}">
+      <h3><span class="num">${n+1}</span>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.t1&&l.t1.length?`<span class="badge t1" title="Этот бросок кидали тир-1 команды">⭐ Тир-1</span>`:""}${l.pro?`<span class="badge pro" title="Столько раз этот бросок встретился в разобранных про-матчах">🏆 ${l.pro}× в про-матчах</span>`:""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
       <div class="tags">${l.tech.map(t=>`<span>${t}</span>`).join("")}</div>
       ${l.stand?`<div class="row"><b>Где встать:</b> ${esc(l.stand)}</div>`:""}
+      ${l.t1&&l.t1.length?`<div class="row t1">⭐ Кидают тир-1: ${l.t1.map(esc).join(", ")}</div>`:""}
       ${l.pro?`<div class="row pro">🏆 Кидали в ${l.pm} ${l.pm%10===1&&l.pm%100!==11?"матче":"матчах"}${l.teams&&l.teams.length?": "+l.teams.map(esc).join(", "):""}</div>`:""}
       ${shot(l)}
       ${l.aim?`<div class="row"><b>Куда целиться:</b> ${esc(l.aim)}</div>`:""}
