@@ -10,11 +10,32 @@
 """
 import json, math, os, re, subprocess, sys
 import pandas as pd
-from huggingface_hub import HfApi, hf_hub_download, hf_hub_url
+from huggingface_hub import HfApi, hf_hub_url
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POV = "blanchon/opencs2_dataset"
 api = HfApi()
+import time as _time
+from huggingface_hub import hf_hub_download as _dl
+
+
+def hf_hub_download(*a, **k):
+    """Скачивание с повторами: Hugging Face ограничивает частоту запросов (429)."""
+    for i in range(8):
+        try:
+            return _dl(*a, **k)
+        except Exception as e:
+            if i == 7: raise
+            _time.sleep(min(15 * (i + 1), 90))
+
+
+def tree(path):
+    for i in range(6):
+        try:
+            return [f.path for f in api.list_repo_tree(POV, repo_type="dataset", path_in_repo=path, recursive=True)]
+        except Exception as e:
+            if i == 5: raise
+            _time.sleep(min(20 * (i + 1), 90))
 FFMPEG = __import__("shutil").which("ffmpeg") or "ffmpeg"
 
 
@@ -65,7 +86,7 @@ def main():
             rnd = int(r["round"].iloc[0])
             if mid not in trees:
                 try:
-                    trees[mid] = [f.path for f in api.list_repo_tree(POV, repo_type="dataset", path_in_repo=f"rounds/match_id={mid}", recursive=True)]
+                    trees[mid] = tree(f"rounds/match_id={mid}")
                 except Exception as e:
                     print("  нет папки матча", mid, e); trees[mid] = []
             rr = re.compile(rf"/map_name=de_{m}/round=0*{rnd}/player=[^/]+/ticks\.parquet$")
@@ -85,12 +106,16 @@ def main():
             if video not in trees[mid]: continue
             url = hf_hub_url(POV, video, repo_type="dataset")
             out = os.path.join(od, l["id"] + ".jpg")
-            r_ = subprocess.run([FFMPEG, "-loglevel", "error", "-y", "-ss", f"{max(best[2], 0):.3f}", "-i", url,
-                                 "-frames:v", "1", "-q:v", "3", out], capture_output=True, text=True, timeout=180)
+            for i in range(4):
+                r_ = subprocess.run([FFMPEG, "-loglevel", "error", "-y", "-ss", f"{max(best[2], 0):.3f}", "-i", url,
+                                     "-frames:v", "1", "-q:v", "3", out], capture_output=True, text=True, timeout=180)
+                if r_.returncode == 0 and os.path.exists(out) and os.path.getsize(out) >= 5000: break
+                _time.sleep(20 * (i + 1))
             if r_.returncode or not os.path.exists(out) or os.path.getsize(out) < 5000:
                 print("  ffmpeg:", r_.stderr[-200:]); continue
             meta[l["id"]] = {"pl": pl, "tm": tm, "m": key.split("/")[-1][:-4]}
             done += 1
+            json.dump(meta, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
             print(f"  {M['groups'][l['g']]['n']} ({l['t']}): кадр из {key.split('/')[-1]}, {pl}")
             break
     json.dump(meta, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)

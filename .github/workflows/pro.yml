@@ -89,9 +89,10 @@ jobs:
     needs: [plan, save]
     if: always() && needs.save.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         map: ${{ fromJson(needs.plan.outputs.maps) }}
     steps:
@@ -106,7 +107,7 @@ jobs:
         env:
           HF_HUB_DISABLE_PROGRESS_BARS: "1"
         run: |
-          if [ -f docs/data/pro/${{ matrix.map }}.json ]; then python tools/pro_shots.py ${{ matrix.map }} --max ${{ inputs.shots || '80' }}; fi
+          if [ -f docs/data/pro/${{ matrix.map }}.json ]; then python tools/pro_shots.py ${{ matrix.map }} --max ${{ inputs.shots || '80' }} || echo "остановился с ошибкой — сохраняю то, что успел"; fi
           mkdir -p out/shots out/meta
           [ -d docs/shots/${{ matrix.map }} ] && cp -r docs/shots/${{ matrix.map }} out/shots/ || true
           [ -f docs/data/shots_meta/${{ matrix.map }}.json ] && cp docs/data/shots_meta/${{ matrix.map }}.json out/meta/ || true
