@@ -8,31 +8,30 @@ jobs:
           pip install -q huggingface_hub pandas pyarrow
           python - <<'PY'
           from huggingface_hub import HfApi, hf_hub_download
-          import pandas as pd, json, collections
+          import pandas as pd, json
           pd.set_option("display.width",250)
           R="ArnieRamesh/CounterStrike-Dataset"; api=HfApi()
-          top=[(f.path,getattr(f,'size',None)) for f in api.list_repo_tree(R,repo_type="dataset")]; print("TOP",top)
-          for d in [p for p,s in top if s is None]:
+          ls=lambda p: [(f.path,getattr(f,'size',None)) for f in api.list_repo_tree(R,repo_type="dataset",path_in_repo=p)]
+          print("TOP",ls(None))
+          for p in ["labels","shards","metadata","releases"]:
+              try: print("DIR",p,ls(p)[:20])
+              except Exception as e: print("ERR",p,str(e)[:120])
+          for p in ["labels/map=de_cache","shards/map=de_cache"]:
               try:
-                  sub=[f.path for f in api.list_repo_tree(R,repo_type="dataset",path_in_repo=d)][:12]; print("DIR",d,sub)
-              except Exception as e: print("ERR",d,e)
-          # find cache
-          allf=[]
-          for d in ["labels","releases","metadata"]:
-              try: allf+= [f.path for f in api.list_repo_tree(R,repo_type="dataset",path_in_repo=d,recursive=True)]
-              except Exception as e: print("ERR2",d,str(e)[:100])
-          print("NFILES",len(allf))
-          cache=[p for p in allf if "cache" in p]
-          print("CACHE",len(cache),cache[:15])
-          mats=sorted({p.split("match=")[1].split("/")[0] for p in cache if "match=" in p}); print("CACHE MATCHES",len(mats),mats[:5])
-          for p in [x for x in allf if x.endswith("matches.parquet")][:2]:
-              df=pd.read_parquet(hf_hub_download(R,p,repo_type="dataset")); print("MATCHES",p,len(df),list(df.columns)); print(df["map"].value_counts() if "map" in df else df.head(2).T)
-          if mats:
-              m=mats[0]
-              for f in [p for p in cache if f"match={m}/" in p][:10]:
-                  print("F",f)
+                  x=ls(p); print("DIR",p,len(x),x[:5])
+              except Exception as e: print("ERR",p,str(e)[:120])
+          try:
+              x=ls("labels/map=de_cache"); m=x[0][0]
+              fs=ls(m); print("MATCH",m,fs)
+              for f,sz in fs:
                   if f.endswith(".parquet"):
-                      df=pd.read_parquet(hf_hub_download(R,f,repo_type="dataset")); print("  COLS",len(df),list(df.columns)); print(df.head(3).T.to_string()[:1500])
+                      df=pd.read_parquet(hf_hub_download(R,f,repo_type="dataset")); print("COLS",f.split("/")[-1],len(df),list(df.columns)); print(df.head(2).T.to_string()[:1200])
                       for c in df.columns:
-                          if "type" in c or "event" in c: print("  VALS",c,df[c].value_counts().head(30).to_dict())
+                          if "type" in c or "event" in c or "weapon" in c: print("VALS",c,df[c].astype(str).value_counts().head(40).to_dict())
+              sh=ls("shards/map=de_cache"); s0=sh[0][0]; print("SHARD",s0,ls(s0)[:10])
+          except Exception as e: print("ERR3",str(e)[:300])
+          for p in ["metadata/matches.parquet"]:
+              try:
+                  df=pd.read_parquet(hf_hub_download(R,p,repo_type="dataset")); print("M",len(df),list(df.columns)); print(df[[c for c in df.columns if 'map' in c][0]].value_counts())
+              except Exception as e: print("ERR4",str(e)[:200])
           PY
