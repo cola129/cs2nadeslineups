@@ -1,0 +1,23 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q huggingface_hub
+          python - <<'PY'
+          from huggingface_hub import HfApi
+          import collections, re
+          api=HfApi()
+          for R in ["aldigobbler/cs2demos","blanchon/cs2_dataset_demo","mikusama99/OpenCS2"]:
+              try:
+                  i=api.dataset_info(R); print("REPO",R,"license",(i.card_data or {}).get("license") if i.card_data else None, "lastmod", i.last_modified)
+                  fs=[f.path for f in api.list_repo_tree(R,repo_type="dataset",recursive=True) if f.path.endswith(".dem")]
+                  c=collections.Counter()
+                  for p in fs:
+                      m=re.search(r"-(dust2|mirage|inferno|nuke|ancient|anubis|overpass|vertigo|train|cache)\.dem$",p)
+                      c[m.group(1) if m else "?"]+=1
+                  print("  dem",len(fs),dict(c)); print("  sample",[p for p in fs if re.search("cache|train|vertigo",p)][:5])
+              except Exception as e: print("ERR",R,str(e)[:200])
+          PY
