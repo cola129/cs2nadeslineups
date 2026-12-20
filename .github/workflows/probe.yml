@@ -1,0 +1,35 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q huggingface_hub pandas pyarrow
+          python - <<'PY'
+          from huggingface_hub import HfApi, hf_hub_download
+          import pandas as pd
+          R="blanchon/opencs2_dataset"; api=HfApi()
+          for p in ["", "index", "events", "metadata"]:
+              try:
+                  fs=list(api.list_repo_tree(R,repo_type="dataset",path_in_repo=p or None))
+                  print("DIR",p or "/",[ (f.path, getattr(f,'size',None)) for f in fs[:15]], len(fs))
+              except Exception as e: print("ERR",p,e)
+          for p in ["index","metadata","events"]:
+              try:
+                  fs=[f.path for f in api.list_repo_tree(R,repo_type="dataset",path_in_repo=p,recursive=True) if f.path.endswith(".parquet")]
+                  print(p, len(fs), fs[:3])
+                  df=pd.read_parquet(hf_hub_download(R,fs[0],repo_type="dataset"))
+                  print("COLS",p,list(df.columns)); print(df.head(3).to_string()[:1500])
+              except Exception as e: print("ERR2",p,e)
+          fs=list(api.list_repo_tree(R,repo_type="dataset",path_in_repo="rounds"))[:3]; print("ROUNDS",[f.path for f in fs])
+          d=fs[0].path
+          for _ in range(4):
+              sub=list(api.list_repo_tree(R,repo_type="dataset",path_in_repo=d)); print("  ",[(f.path,getattr(f,'size',None)) for f in sub[:6]])
+              dirs=[f.path for f in sub if not getattr(f,'size',None)]
+              if not dirs: break
+              d=dirs[0]
+          tp=[f.path for f in sub if f.path.endswith("ticks.parquet")]
+          if tp:
+              t=pd.read_parquet(hf_hub_download(R,tp[0],repo_type="dataset")); print("TICKS",list(t.columns)); print(t.head(3).to_string()[:1200])
+          PY
