@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: pro-matches
+  cancel-in-progress: false
+
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -64,20 +68,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: /tmp/pro
-      - name: Собрать и пересчитать сайт
-        run: |
-          mkdir -p docs/data/pro
-          for f in /tmp/pro/*/*.json; do cp "$f" docs/data/pro/; done
-          python build.py docs
-      - name: Сохранить
+      - name: Собрать, пересчитать сайт и сохранить
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
-          if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
-          git commit -m "Гранаты из про-матчей"
-          git pull --rebase origin main
-          git push
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p docs/data/pro
+            for f in /tmp/pro/*/*.json; do cp "$f" docs/data/pro/; done
+            python build.py docs
+            git add docs
+            if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
+            git commit -qm "Гранаты из про-матчей"
+            git push && exit 0
+            sleep 10
+          done
+          exit 1
 
   shots:
     needs: [plan, save]
@@ -127,16 +133,20 @@ jobs:
           pattern: shots-*
       - name: Сохранить кадры
         run: |
-          mkdir -p docs/shots docs/data/shots_meta
-          for d in /tmp/sh/*/; do
-            [ -d "$d/shots" ] && cp -r "$d"/shots/* docs/shots/ 2>/dev/null || true
-            [ -d "$d/meta" ] && cp "$d"/meta/*.json docs/data/shots_meta/ 2>/dev/null || true
-          done
-          python build.py docs --local
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
-          if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
-          git commit -m "Кадры из видео про-матчей"
-          git pull --rebase origin main
-          git push
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p docs/shots docs/data/shots_meta
+            for d in /tmp/sh/*/; do
+              [ -d "$d/shots" ] && cp -r "$d"/shots/* docs/shots/ 2>/dev/null || true
+              [ -d "$d/meta" ] && cp "$d"/meta/*.json docs/data/shots_meta/ 2>/dev/null || true
+            done
+            python build.py docs --local
+            git add docs
+            if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
+            git commit -qm "Кадры из видео про-матчей"
+            git push && exit 0
+            sleep 10
+          done
+          exit 1
