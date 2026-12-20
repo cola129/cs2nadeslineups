@@ -12,8 +12,10 @@ import hashlib, json, math, os, re, sys, urllib.request
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 OUT = ARGS[0] if ARGS else "docs"
+# Активный пул карт (с июля 2026: Cache вместо Overpass). Чтобы вернуть карту — добавь её сюда.
 MAPS = {"mirage": "Mirage", "inferno": "Inferno", "dust2": "Dust II", "nuke": "Nuke", "ancient": "Ancient",
-        "anubis": "Anubis", "vertigo": "Vertigo", "overpass": "Overpass", "train": "Train", "cache": "Cache"}
+        "anubis": "Anubis", "cache": "Cache"}
+OLD_MAPS = {"overpass": "Overpass", "vertigo": "Vertigo", "train": "Train"}  # сейчас не показываются
 SRC = {
     "official": "https://raw.githubusercontent.com/SteamDatabase/GameTracking-CS2/master/game/csgo/pak01_dir/annotations/official/de_{m}/de_{m}.txt",
     "community": "https://raw.githubusercontent.com/ReneRebsdorf/CS2-annotations/main/local/de_{m}/de_{m}.txt",

@@ -5,7 +5,7 @@ on:
     inputs:
       maps:
         description: "Карты через пробел"
-        default: "mirage inferno dust2 nuke ancient anubis vertigo overpass train"
+        default: "mirage inferno dust2 nuke ancient anubis"
       max:
         description: "Сколько новых демок на карту"
         default: "30"
@@ -30,7 +30,7 @@ jobs:
     steps:
       - id: m
         run: |
-          M="${{ inputs.maps || 'mirage inferno dust2 nuke ancient anubis vertigo overpass train' }}"
+          M="${{ inputs.maps || 'mirage inferno dust2 nuke ancient anubis' }}"
           echo "maps=$(printf '%s\n' $M | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
 
   extract:
