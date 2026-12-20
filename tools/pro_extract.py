@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Вытаскивает все броски гранат из демок про-матчей.
 
-Демки — открытый набор CounterQuant CS2 Demos (Eimantas Kulbe, CC BY 4.0):
-https://huggingface.co/datasets/KEDevO/CounterQuant-CS2-Demos — записи матчей Tier 1 с HLTV.
+Демки — открытый набор blanchon/cs2_dataset_demo (CC BY 4.0):
+https://huggingface.co/datasets/blanchon/cs2_dataset_demo — записи матчей CS2 с HLTV.
 Для каждого броска: тип, сторона, игрок, команда, где стоял (X Y Z), куда смотрел (pitch yaw),
 прыгал/бежал ли, где граната упала. Результат: docs/data/pro/<карта>.json
 
@@ -12,7 +12,7 @@ import json, math, os, re, sys, time
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = "KEDevO/CounterQuant-CS2-Demos"
+REPO = "blanchon/cs2_dataset_demo"
 ALIASES = {"dust2": ["dust2", "dust-2", "dust_2", "dust-ii", "dustii", "dust"], "mirage": ["mirage"], "inferno": ["inferno"],
            "nuke": ["nuke"], "ancient": ["ancient"], "anubis": ["anubis"], "vertigo": ["vertigo"], "overpass": ["overpass"],
            "train": ["train"], "cache": ["cache"]}
@@ -29,21 +29,28 @@ def gtype(s):
 
 
 def list_demos(m):
-    from huggingface_hub import HfApi
-    api = HfApi(); names = ALIASES[m]
-    pat = re.compile(r"[-_/](?:de_)?(%s)\.dem$" % "|".join(map(re.escape, names)), re.I)
+    """Демки карты из метаданных набора, новые первыми: (дата, матч, путь, событие)."""
+    from huggingface_hub import HfApi, hf_hub_download
+    import pandas as pd
+    api = HfApi()
+    files = [f.path for f in api.list_repo_tree(REPO, repo_type="dataset", path_in_repo="data") if f.path.endswith(".parquet")]
+    meta = pd.concat([pd.read_parquet(hf_hub_download(REPO, f, repo_type="dataset")) for f in files], ignore_index=True)
+    if not globals().get("_shown"):
+        print("  колонки метаданных:", list(meta.columns)); globals()["_shown"] = 1
+    mc = next((c for c in meta.columns if "map" in c.lower() and meta[c].astype(str).str.contains("de_").any()), None)
+    pc = next((c for c in meta.columns if meta[c].astype(str).str.endswith(".dem").any()), None)
+    dc = next((c for c in meta.columns if "date" in c.lower() or "time" in c.lower()), None)
+    ec = next((c for c in meta.columns if "event" in c.lower()), None)
+    mid = next((c for c in meta.columns if "match" in c.lower() and "id" in c.lower()), None)
+    if pc is None:  # пути нет в метаданных — берём из дерева файлов
+        paths = [f.path for f in api.list_repo_tree(REPO, repo_type="dataset", path_in_repo="demos", recursive=True) if f.path.endswith(".dem")]
+        pat = re.compile(r"[-_](?:de_)?(%s)\.dem$" % "|".join(map(re.escape, ALIASES[m])), re.I)
+        return [("", int((re.search(r"/(\d+)/", p) or [0, 0])[1]), p, "") for p in sorted(paths, reverse=True) if pat.search(p)]
+    d = meta[meta[mc].astype(str).str.lower().str.replace("de_", "") == m] if mc else meta
     out = []
-    for year in ("2026", "2025"):
-        try:
-            files = api.list_repo_tree(REPO, repo_type="dataset", path_in_repo=f"data/{year}/tier1", recursive=True)
-            for f in files:
-                p = getattr(f, "path", "")
-                if p.endswith(".dem") and pat.search(p):
-                    mid = re.search(r"/(\d+)/", p)
-                    out.append((year, int(mid.group(1)) if mid else 0, p, getattr(f, "size", 0) or 0))
-        except Exception as e:
-            print("  список", year, e)
-        if len(out) >= 200: break
+    for r in d.to_dict("records"):
+        p = str(r[pc]); p = p if p.startswith("demos/") else p[p.find("demos/"):] if "demos/" in p else p
+        out.append((str(r.get(dc, "")), int(r.get(mid) or 0) if mid else 0, p, str(r.get(ec, "")) if ec else ""))
     out.sort(key=lambda x: (x[0], x[1]), reverse=True)
     return out
 
@@ -139,8 +146,8 @@ def main():
     demos = list_demos(m)
     print(f"{m}: демок в наборе {len(demos)}, уже разобрано {len(data['matches'])}")
     done = 0
-    for year, mid, rp, size in demos:
-        key = rp.split("/", 3)[-1]
+    for year, mid, rp, event in demos:
+        key = rp.split("/", 2)[-1]
         if key in data["matches"]: continue
         if done >= mx: break
         t0 = time.time()
@@ -151,7 +158,7 @@ def main():
         except Exception as e:
             print("  ошибка", rp, type(e).__name__, str(e)[:200]); continue
         teams = os.path.basename(rp)[:-4]
-        data["matches"][key] = {"y": year, "id": mid, "n": teams, "throws": th}
+        data["matches"][key] = {"y": year, "id": mid, "n": teams, "e": event, "throws": th}
         done += 1
         print(f"  {teams}: {len(th)} бросков, {time.time()-t0:.0f} c")
     # храним последние 60 матчей карты
