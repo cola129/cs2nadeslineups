@@ -7,8 +7,8 @@ on:
         description: "Ссылка на папку Google Диска с архивами демок (доступ по ссылке)"
         required: true
       map:
-        description: "Карта"
-        default: "cache"
+        description: "Карта (all — все карты, что есть в демках)"
+        default: "all"
 
 permissions:
   contents: write
@@ -45,19 +45,22 @@ jobs:
           find . -iname '*.dem' -exec cp {} /tmp/dem/ \;
           find /tmp/dem -iname '*.dem' | head -50
       - name: Разобрать демки
-        run: python tools/pro_extract.py ${{ inputs.map }} --local /tmp/dem
+        run: |
+          M="${{ inputs.map }}"
+          [ "$M" = "all" ] && M="mirage inferno dust2 nuke ancient anubis cache overpass train vertigo"
+          for m in $M; do python tools/pro_extract.py $m --local /tmp/dem; done
+          mkdir -p /tmp/keep && cp docs/data/pro/*.json /tmp/keep/
       - name: Пересчитать сайт и сохранить
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp docs/data/pro/${{ inputs.map }}.json /tmp/keep.json
           for try in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
-            cp /tmp/keep.json docs/data/pro/${{ inputs.map }}.json
+            cp /tmp/keep/*.json docs/data/pro/
             python build.py docs
             git add docs
             if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
-            git commit -qm "Демки с Google Диска: ${{ inputs.map }}"
+            git commit -qm "Демки с Google Диска"
             git push && exit 0
             sleep 10
           done
