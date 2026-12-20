@@ -144,7 +144,10 @@ def pro_lineups(m, info):
                     "low": 1 if info["lower"] is not None and land[2] < info["lower"] else 0,
                     "plow": 1 if info["lower"] is not None and c["p"][2] < info["lower"] else 0,
                     "cmd": f"setpos {c['p'][0]:.2f} {c['p'][1]:.2f} {c['p'][2]:.2f};setang {c['a'][0]:.2f} {c['a'][1]:.2f} 0",
-                    "side": side, "pro": len(grp), "pm": len(ms), "teams": top})
+                    "side": side, "pro": len(grp), "pm": len(ms), "teams": top,
+                    # примеры этого броска в матчах — по ним ищется кадр из видео (tools/pro_shots.py)
+                    "ex": [[t["m"], t["tk"], t["pl"], t["tm"]] for t in sorted(grp, key=lambda t: math.dist(t["p"], c["p"]) + abs(t["a"][0] - c["a"][0]) * 20)
+                           if "tk" in t][:12]})
     return out, nmatch
 
 
@@ -222,7 +225,7 @@ def build():
             lu["site"] = site
             same = next((x for x in lineups if x["src"] != "pro" and x["t"] == lu["t"] and math.dist(x["p"], lu["p"]) < 0.012 and math.dist(x["d"], lu["d"]) < 0.04), None)
             if same:
-                if lu["pro"] > same.get("pro", 0): same.update(pro=lu["pro"], pm=lu["pm"], teams=lu["teams"])
+                if lu["pro"] > same.get("pro", 0): same.update(pro=lu["pro"], pm=lu["pm"], teams=lu["teams"], ex=lu["ex"], pcmd=lu["cmd"])
             elif lu["pm"] >= 4:  # новый бросок — только если встречался минимум в 4 разных матчах
                 lineups.append(lu)
         if pro: print(f"  про-матчи: {nmatch} матчей, повторяющихся бросков {len(pro)}")
@@ -279,6 +282,11 @@ def finalize():
     data = json.load(open(path, encoding="utf-8"))
     cfg_dir = os.path.join(OUT, "cfg"); os.makedirs(cfg_dir, exist_ok=True)
     have = 0; total = 0
+    shots_meta = {}; pro_ex = {}
+    smd = os.path.join(OUT, "data", "shots_meta")
+    if os.path.isdir(smd):
+        for f in os.listdir(smd):
+            if f.endswith(".json"): shots_meta[f[:-5]] = json.load(open(os.path.join(smd, f), encoding="utf-8"))
     for M in data["maps"]:
         m = M["k"]
         for lu in M["lineups"]:
@@ -286,6 +294,11 @@ def finalize():
             shot = os.path.join(OUT, "shots", m, lu["id"] + ".jpg")
             if os.path.exists(shot): lu["img"] = 1; have += 1
             else: lu.pop("img", None)
+            sm = shots_meta.get(m, {}).get(lu["id"])
+            if sm and lu.get("img"): lu["sm"] = sm
+            else: lu.pop("sm", None)
+            if lu.get("ex"): pro_ex.setdefault(m, {})[lu["id"]] = {"ex": lu["ex"], "pcmd": lu.get("pcmd", lu["cmd"])}
+            lu.pop("ex", None); lu.pop("pcmd", None)
             if os.path.exists(os.path.join(OUT, "renders", m, lu["id"] + ".jpg")): lu["rnd"] = 1
             else: lu.pop("rnd", None)
         total += len(M["lineups"])
@@ -294,6 +307,8 @@ def finalize():
             write_cfg(os.path.join(cfg_dir, f"cs2nades_{m}{suffix}.cfg"), M, items, groups, suffix)
         M["shots"] = sum(1 for l in M["lineups"] if l.get("img") or l.get("rnd"))
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if pro_ex:  # примеры про-бросков для поиска кадров (пишем, только когда они есть — после полной сборки)
+        json.dump(pro_ex, open(os.path.join(OUT, "data", "pro_ex.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"скринов: {have} из {total}")
 
 

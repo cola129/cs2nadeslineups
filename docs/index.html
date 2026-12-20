@@ -151,6 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
     </ul></div>
     <div class="card"><h3>📷 Скрины прицела</h3><ul>
       <li>У броска со скрином — вид из игры с кружком прицела: туда и целься.</li>
+      <li>📹 У про-бросков кадры взяты из видео от первого лица этих матчей (<a href="https://huggingface.co/datasets/blanchon/opencs2_dataset" target="_blank" rel="noopener">opencs2</a>, CC BY 4.0) — ровно в момент броска.</li>
       <li>Скрины снимаются прямо в CS2 конфигом: он по очереди ставит в каждую точку и наводит прицел, остаётся нажать F12.</li>
       <li>Конфиги для съёмки: <span id="cfgs"></span></li>
       <li>Как разложить скрины по броскам — в <a href="https://github.com/cola129/cs2nadeslineups#скрины-прицела" target="_blank" rel="noopener">README</a>.</li>
@@ -250,7 +251,7 @@ function drawPanel(){
   const g = M.groups[st.g];
   const items = M.lineups.filter(l => l.g === st.g && visible(l)).sort((a,b) => (b.pro||0) - (a.pro||0));
   const shot = l => l.img
-    ? `<div class="shot" data-img="shots/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в центр круга"><img src="shots/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy">${CH}<span class="lbl">🎯 Целься в центр круга</span></div>`
+    ? `<div class="shot" data-img="shots/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в центр круга${l.sm?` · кадр из матча ${esc(l.sm.m)}, бросает ${esc(l.sm.pl)}`:""}"><img src="shots/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy">${CH}<span class="lbl">${l.sm?`📹 ${esc(l.sm.pl)}${l.sm.tm?" ("+esc(l.sm.tm)+")":""} — кадр из матча`:"🎯 Целься в центр круга"}</span></div>`
     : l.rnd ? `<div class="shot" data-img="renders/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в кружок. Рендер по геометрии карты, без текстур"><img src="renders/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy"></div>`
     : `<div class="noshot"><div><b>📷 Скрина прицела пока нет</b>Вставь команду ниже в консоль — тебя поставит в точку и прицел наведётся сам.</div></div>`;
   $("#panel").innerHTML = `<h2><i class="dot" style="width:12px;height:12px;border-radius:50%;background:${TYPES[g.t][1]}"></i>${esc(g.n)}</h2>

@@ -52,8 +52,13 @@ def list_demos(m):
         p = str(r[pc]); p = p if p.startswith("demos/") else p[p.find("demos/"):] if "demos/" in p else p
         stars = int(r.get("stars") or 0) if str(r.get("stars", "")).strip().lstrip("-").isdigit() else 0
         out.append((str(r.get(dc, "")), int(r.get(mid) or 0) if mid else 0, p, str(r.get(ec, "")) if ec else "", stars))
-    # сначала матчи посильнее (звёзды HLTV), потом новые
-    out.sort(key=lambda x: (x[4], x[0], x[1]), reverse=True)
+    # сначала матчи, у которых есть видео от первого лица (opencs2), потом посильнее (звёзды HLTV), потом новые
+    try:
+        pov = pd.read_parquet(hf_hub_download("blanchon/opencs2_dataset", "index/matches.parquet", repo_type="dataset"))
+        have = {(int(a), str(b).replace("de_", "")) for a, b in zip(pov["match_id"], pov["map_name"])}
+    except Exception as e:
+        print("  opencs2:", e); have = set()
+    out.sort(key=lambda x: ((x[1], m) in have, x[4], x[0], x[1]), reverse=True)
     return [x[:4] for x in out]
     return out
 
@@ -135,7 +140,7 @@ def extract(path, m):
         out.append({"t": t["t"], "s": "T" if team == 2 else "CT" if team == 3 else "", "pl": str(r.get("name") or ""),
                     "tm": str(r.get("team_clan_name") or ""), "p": [round(x, 1), round(y, 1), round(z, 1)],
                     "a": [round(float(r["pitch"]), 2), round(float(r["yaw"]), 2)], "j": int(jump), "v": int(speed),
-                    "l": [round(v, 0) for v in land], "fp": str(r.get("last_place_name") or ""), "lp": lp})
+                    "l": [round(v, 0) for v in land], "fp": str(r.get("last_place_name") or ""), "lp": lp, "tk": t["tick"]})
     return out
 
 
@@ -151,7 +156,8 @@ def main():
     done = 0
     for year, mid, rp, event in demos:
         key = rp.split("/", 2)[-1]
-        if key in data["matches"]: continue
+        old = data["matches"].get(key)
+        if old and (not old["throws"] or "tk" in old["throws"][0]): continue
         if done >= mx: break
         t0 = time.time()
         try:
