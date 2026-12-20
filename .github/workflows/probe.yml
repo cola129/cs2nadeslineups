@@ -1,0 +1,21 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q pandas pyarrow requests
+          python3 - <<'PY'
+          import pandas as pd, requests, tarfile
+          R="https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset/resolve/main/"
+          open("/tmp/c.parquet","wb").write(requests.get(R+"metadata/clips.parquet").content)
+          c=pd.read_parquet("/tmp/c.parquet"); c=c[c["map"]=="de_cache"]
+          print("CLIP_PATHS",c["clip_path"].head(5).tolist()); print("KEYS",c["sample_key"].head(3).tolist())
+          tar="shards/map=de_cache/match=051ec51e83/000000.tar"
+          with requests.get(R+tar,stream=True) as r:
+              tf=tarfile.open(fileobj=r.raw,mode="r|")
+              for i,m in enumerate(tf):
+                  print("MEM",m.name,m.size)
+                  if i>12: break
+          PY
