@@ -5,33 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          pip install -q huggingface_hub pandas pyarrow
-          python - <<'PY'
-          from huggingface_hub import HfApi, hf_hub_download
-          import pandas as pd, json
-          pd.set_option("display.width",250)
-          R="ArnieRamesh/CounterStrike-Dataset"; api=HfApi()
-          ls=lambda p: [(f.path,getattr(f,'size',None)) for f in api.list_repo_tree(R,repo_type="dataset",path_in_repo=p)]
-          print("TOP",ls(None))
-          for p in ["labels","shards","metadata","releases"]:
-              try: print("DIR",p,ls(p)[:20])
-              except Exception as e: print("ERR",p,str(e)[:120])
-          for p in ["labels/map=de_cache","shards/map=de_cache"]:
-              try:
-                  x=ls(p); print("DIR",p,len(x),x[:5])
-              except Exception as e: print("ERR",p,str(e)[:120])
-          try:
-              x=ls("labels/map=de_cache"); m=x[0][0]
-              fs=ls(m); print("MATCH",m,fs)
-              for f,sz in fs:
-                  if f.endswith(".parquet"):
-                      df=pd.read_parquet(hf_hub_download(R,f,repo_type="dataset")); print("COLS",f.split("/")[-1],len(df),list(df.columns)); print(df.head(2).T.to_string()[:1200])
-                      for c in df.columns:
-                          if "type" in c or "event" in c or "weapon" in c: print("VALS",c,df[c].astype(str).value_counts().head(40).to_dict())
-              sh=ls("shards/map=de_cache"); s0=sh[0][0]; print("SHARD",s0,ls(s0)[:10])
-          except Exception as e: print("ERR3",str(e)[:300])
-          for p in ["metadata/matches.parquet"]:
-              try:
-                  df=pd.read_parquet(hf_hub_download(R,p,repo_type="dataset")); print("M",len(df),list(df.columns)); print(df[[c for c in df.columns if 'map' in c][0]].value_counts())
-              except Exception as e: print("ERR4",str(e)[:200])
-          PY
+          B=https://huggingface.co/api/datasets/ArnieRamesh/CounterStrike-Dataset
+          for p in "" labels shards metadata releases "labels/map=de_cache" "shards/map=de_cache" "releases/1k"; do
+            echo "== $p"; curl -s "$B/tree/main/$p?limit=15" | head -c 1500; echo
+          done
+          curl -sL https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset/resolve/main/README.md | grep -iE "cache|labels/|shards/|events|grenade|frame0_tick|license" | head -60
