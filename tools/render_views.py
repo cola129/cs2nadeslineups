@@ -17,7 +17,7 @@ W, H = 400, 225              # рендер, потом увеличиваетс
 FOV = 106.26                 # горизонтальный FOV CS2 в 16:9 (fov 90 при 4:3)
 EYE = 64.0                   # высота глаз стоя
 FAR = 6000.0
-STEPS = 15
+STEPS = 22
 TECH_SHORT = {"Прыжок": "Jumpthrow", "С разбега (W)": "W", "Шагом": "Shift", "Присев": "Ctrl",
               "Левая кнопка": "ЛКМ", "Правая кнопка (недалеко)": "ПКМ", "Обе кнопки мыши": "ЛКМ+ПКМ", "Стоя": "Стоя"}
 
@@ -50,7 +50,8 @@ def shade(d, dirs, eye):
     d2 = d.reshape(H, W); sky = ~np.isfinite(d2)
     dd = np.where(sky, FAR, d2)
     P = eye + dirs.reshape(H, W, 3) * dd[..., None]
-    dx = np.gradient(P, axis=1); dy = np.gradient(P, axis=0)
+    # нормали по соседям через 2 пикселя — гасит рябь от точности поиска
+    dx = np.roll(P, -2, 1) - np.roll(P, 2, 1); dy = np.roll(P, -2, 0) - np.roll(P, 2, 0)
     nrm = np.cross(dx, dy); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True) + 1e-9
     v = dirs.reshape(H, W, 3)
     nrm = np.where((np.sum(nrm * v, -1) > 0)[..., None], -nrm, nrm)   # нормаль к зрителю
@@ -65,7 +66,7 @@ def shade(d, dirs, eye):
     # контуры по скачкам глубины — чтобы читались края стен и ящиков
     lg = np.log(dd + 1)
     edge = (np.abs(np.gradient(lg, axis=0)) + np.abs(np.gradient(lg, axis=1))) > 0.05
-    nedge = (np.abs(np.gradient(nrm, axis=0)).sum(-1) + np.abs(np.gradient(nrm, axis=1)).sum(-1)) > 0.6
+    nedge = (np.abs(np.gradient(nrm, axis=0)).sum(-1) + np.abs(np.gradient(nrm, axis=1)).sum(-1)) > 0.9
     col = np.where((edge | nedge)[..., None] & ~sky[..., None], col * 0.55, col)
     t = np.linspace(0, 1, H)[:, None, None]
     skycol = np.array([120, 170, 225]) * (1 - t) + np.array([200, 222, 240]) * t
