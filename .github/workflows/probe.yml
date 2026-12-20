@@ -5,8 +5,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          pip install -q pandas pyarrow
           B=https://huggingface.co/api/datasets/ArnieRamesh/CounterStrike-Dataset
-          for p in "" labels shards metadata releases "labels/map=de_cache" "shards/map=de_cache" "releases/1k"; do
-            echo "== $p"; curl -s "$B/tree/main/$p?limit=15" | head -c 1500; echo
-          done
-          curl -sL https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset/resolve/main/README.md | grep -iE "cache|labels/|shards/|events|grenade|frame0_tick|license" | head -60
+          R=https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset/resolve/main
+          M=match=051ec51e83
+          echo "== labels"; curl -s "$B/tree/main/labels/map=de_cache/$M?limit=30" | python3 -c "import json,sys;[print(x['path'],x.get('size')) for x in json.load(sys.stdin)]"
+          echo "== shards"; curl -s "$B/tree/main/shards/map=de_cache/$M?limit=30" | python3 -c "import json,sys;[print(x['path'],x.get('size')) for x in json.load(sys.stdin)]"
+          for f in events states; do curl -sL -o /tmp/$f.parquet "$R/labels/map=de_cache/$M/$f.parquet"; done
+          curl -sL -o /tmp/matches.parquet "$R/metadata/matches.parquet"; curl -sL -o /tmp/clips.parquet "$R/metadata/clips.parquet"
+          python3 - <<'PY'
+          import pandas as pd; pd.set_option("display.width",250)
+          for f in ["events","states","matches","clips"]:
+              try:
+                  d=pd.read_parquet(f"/tmp/{f}.parquet"); print("COLS",f,len(d),list(d.columns)); print(d.head(3).T.to_string()[:1800])
+                  for c in d.columns:
+                      if c in ("event_type","type","event","weapon","map","map_name","grenade_type") or "type" in c: print("VALS",f,c,d[c].astype(str).value_counts().head(40).to_dict())
+              except Exception as e: print("ERR",f,e)
+          m=pd.read_parquet("/tmp/matches.parquet")
+          mc=[c for c in m.columns if "map" in c][0]
+          cm=m[m[mc].astype(str).str.contains("cache")]
+          print("CACHE MATCHES",len(cm)); print(cm.head(40).to_string()[:4000])
+          PY
