@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: pro-matches
+  group: drive-demos
   cancel-in-progress: false
 
 jobs:
