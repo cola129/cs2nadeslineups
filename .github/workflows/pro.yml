@@ -78,7 +78,7 @@ jobs:
           for try in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p docs/data/pro
-            for f in /tmp/pro/*/*.json; do cp "$f" docs/data/pro/; done
+            [ "${{ inputs.max || '15' }}" != "0" ] && for f in /tmp/pro/*/*.json; do cp "$f" docs/data/pro/; done
             python build.py docs
             git add docs
             if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
