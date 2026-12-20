@@ -155,7 +155,7 @@ def pro_lineups(m, info):
         best = max(cl, key=lambda j: sum(near(th[j], th[k]) for k in cl))
         cl = [j for j in cl if near(th[best], th[j])]
         ms = {th[j]["m"] for j in cl}
-        if len(cl) < (3 if nmatch >= 10 else 2) or len(ms) < 2: continue
+        if len(cl) < (3 if nmatch >= 10 else 2) or len(ms) < (2 if nmatch >= 2 else 1): continue
         for j in cl: used[j] = True
         c = th[best]; grp = [th[j] for j in cl]
         jump = sum(t["j"] for t in grp) > len(grp) / 2
@@ -258,7 +258,7 @@ def build():
             if same:
                 if lu["pro"] > same.get("pro", 0): same.update(pro=lu["pro"], pm=lu["pm"], teams=lu["teams"], ex=lu["ex"], pcmd=lu["cmd"])
                 if lu.get("t1"): same["t1"] = tier1_of(same.get("t1", []) + lu["t1"])[:5]
-            elif lu["pm"] >= (4 if nmatch >= 20 else 2):  # новый бросок — минимум в 4 разных матчах (в 2, если матчей мало)
+            elif lu["pm"] >= (4 if nmatch >= 20 else 2 if nmatch >= 2 else 1):  # новый бросок — минимум в 4 разных матчах (в 2, если матчей мало)
                 lineups.append(lu)
         if pro: print(f"  про-матчи: {nmatch} матчей, повторяющихся бросков {len(pro)}")
         # броски Valve/сообщества, которые про кинули хотя бы раз точно так же — для кадра из видео
