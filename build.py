@@ -165,6 +165,7 @@ def pro_lineups(m, info):
         sides = [t["s"] for t in grp if t["s"]]
         side = max(set(sides), key=sides.count) if sides else ""
         teams = [t["tm"] for t in grp if t["tm"]]
+        mteams = [x for t in grp for x in t.get("mt", [])]  # CS-1K: команды матча (сторона игрока неизвестна)
         top = sorted(set(teams), key=lambda x: -teams.count(x))[:4]
         lps = [t["lp"] for t in grp if t["lp"]]; fps = [t["fp"] for t in grp if t["fp"]]
         lp = max(set(lps), key=lps.count) if lps else ""; fp = max(set(fps), key=fps.count) if fps else ""
@@ -175,7 +176,7 @@ def pro_lineups(m, info):
                     "low": 1 if info["lower"] is not None and land[2] < info["lower"] else 0,
                     "plow": 1 if info["lower"] is not None and c["p"][2] < info["lower"] else 0,
                     "cmd": f"setpos {c['p'][0]:.2f} {c['p'][1]:.2f} {c['p'][2]:.2f};setang {c['a'][0]:.2f} {c['a'][1]:.2f} 0",
-                    "side": side, "pro": len(grp), "pm": len(ms), "teams": top, "t1": tier1_of(teams)[:5],
+                    "side": side, "pro": len(grp), "pm": len(ms), "teams": top, "t1": tier1_of(teams + mteams)[:5],
                     # примеры этого броска в матчах — по ним ищется кадр из видео (tools/pro_shots.py)
                     "ex": [[t["m"], t["tk"], t["pl"], t["tm"]] for t in sorted(grp, key=lambda t: math.dist(t["p"], c["p"]) + abs(t["a"][0] - c["a"][0]) * 20)
                            if "tk" in t][:12]})
@@ -277,7 +278,7 @@ def build():
                     lu["pcmd"] = f"setpos {t0['p'][0]:.2f} {t0['p'][1]:.2f} {t0['p'][2]:.2f};setang {t0['a'][0]:.2f} {t0['a'][1]:.2f} 0"
                     if not lu.get("pro"):
                         lu.update(pro=len(hits), pm=len({k for k, _ in hits}), teams=sorted({t["tm"] for _, t in hits if t["tm"]})[:4])
-                    t1 = tier1_of([t["tm"] for _, t in hits])
+                    t1 = tier1_of([t["tm"] for _, t in hits] + [x for _, t in hits for x in t.get("mt", [])])
                     if t1: lu["t1"] = tier1_of(lu.get("t1", []) + t1)[:5]
                     single += 1
             if single: print(f"  бросков Valve/сообщества, найденных в матчах: {single}")

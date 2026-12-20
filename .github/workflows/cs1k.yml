@@ -1,0 +1,51 @@
+name: Cache и другие карты из CounterStrike-1K
+
+on:
+  workflow_dispatch:
+    inputs:
+      maps:
+        description: "Карты"
+        default: "cache"
+      shots:
+        description: "Сколько кадров на карту"
+        default: "300"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cs1k
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install pandas pyarrow numpy requests
+      - name: Броски из матчей
+        run: for m in ${{ inputs.maps }}; do python tools/cs1k.py extract $m; done
+      - name: Пересчитать сайт
+        run: python build.py docs
+      - name: Кадры из видео
+        run: for m in ${{ inputs.maps }}; do python tools/cs1k.py shots $m --max ${{ inputs.shots }} || echo "кадры остановились"; done
+      - name: Сохранить
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/keep && cp -r docs/data/pro docs/shots docs/data/shots_meta /tmp/keep/
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp -r /tmp/keep/pro/* docs/data/pro/; cp -r /tmp/keep/shots/* docs/shots/; mkdir -p docs/data/shots_meta; cp /tmp/keep/shots_meta/* docs/data/shots_meta/
+            python build.py docs
+            git add docs
+            if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
+            git commit -qm "CounterStrike-1K: ${{ inputs.maps }}"
+            git push && exit 0
+            sleep 10
+          done
+          exit 1
