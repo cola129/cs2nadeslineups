@@ -6,9 +6,10 @@
   community — открытый набор ReneRebsdorf/CS2-annotations (MIT)
 Радары и координаты карт — MurkyYT/cs2-map-icons (из файлов игры).
 """
-import json, math, os, re, sys, urllib.request
+import hashlib, json, math, os, re, sys, urllib.request
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "docs"
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+OUT = ARGS[0] if ARGS else "docs"
 MAPS = {"mirage": "Mirage", "inferno": "Inferno", "dust2": "Dust II", "nuke": "Nuke", "ancient": "Ancient",
         "anubis": "Anubis", "vertigo": "Vertigo", "overpass": "Overpass", "train": "Train", "cache": "Cache"}
 SRC = {
@@ -189,6 +190,54 @@ def build():
     json.dump({"maps": maps_out}, open(os.path.join(OUT, "data", "lineups.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     print("всего бросков:", total)
+    finalize()
+
+
+def lineup_id(m, cmd):
+    return hashlib.sha1(f"{m}|{cmd}".encode()).hexdigest()[:10]
+
+
+def finalize():
+    """Метки id и скринов + конфиги для съёмки скринов в игре (работает и без сети)."""
+    path = os.path.join(OUT, "data", "lineups.json")
+    data = json.load(open(path, encoding="utf-8"))
+    cfg_dir = os.path.join(OUT, "cfg"); os.makedirs(cfg_dir, exist_ok=True)
+    have = 0; total = 0
+    for M in data["maps"]:
+        m = M["k"]
+        for lu in M["lineups"]:
+            lu["id"] = lineup_id(m, lu["cmd"])
+            shot = os.path.join(OUT, "shots", m, lu["id"] + ".jpg")
+            if os.path.exists(shot): lu["img"] = 1; have += 1
+            else: lu.pop("img", None)
+        total += len(M["lineups"])
+        groups = M["groups"]
+        for suffix, items in (("", M["lineups"]), ("_new", [l for l in M["lineups"] if not l.get("img")])):
+            write_cfg(os.path.join(cfg_dir, f"cs2nades_{m}{suffix}.cfg"), M, items, groups, suffix)
+        M["shots"] = sum(1 for l in M["lineups"] if l.get("img"))
+    json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"скринов: {have} из {total}")
+
+
+def write_cfg(path, M, items, groups, suffix):
+    TY = {"smoke": "Smoke", "flash": "Flash", "molotov": "Molotov", "he": "HE", "decoy": "Decoy"}
+    n = len(items); m = M["k"]
+    out = [f"// CS2 Nades — съёмка скринов прицела: {M['n']}{' (только без скринов)' if suffix else ''}, бросков: {n}",
+           f"// Карта: de_{m}. Положи файл в ...\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\ и введи в консоли: exec cs2nades_{m}{suffix}",
+           "// P — следующий бросок, O — назад. После каждого P жми F12 (скрин Steam).",
+           "// Ошибся и сделал лишний скрин — удали его из папки скринов, порядок важен.",
+           "// order: " + ",".join(l["id"] for l in items),
+           "sv_cheats 1", "mp_warmup_end", "bot_kick", "mp_roundtime_defuse 60", "mp_freezetime 0",
+           "sv_infinite_ammo 1", "cl_drawhud 1", "r_drawviewmodel 0", "sv_grenade_trajectory_prac_pipreview 0",
+           "cl_draw_only_deathnotices 1", "give weapon_smokegrenade"]
+    for i, l in enumerate(items, 1):
+        name = re.sub(r'[";]', "", f"{TY.get(l['t'], l['t'])} {groups[l['g']]['n']} — {l['n']}")[:90]
+        nxt = f"cn{i+1}" if i < n else "cn_done"; prv = f"cn{i-1}" if i > 1 else "cn1"
+        out.append(f'alias cn{i} "{l["cmd"]}; echo [{i}/{n}] {name}; alias cn_next {nxt}; alias cn_prev {prv}"')
+    out += ['alias cn_done "echo Готово — все броски пройдены. Запусти tools/shots.py; alias cn_next cn_done"',
+            'alias cn_next cn1', 'alias cn_prev cn1', 'bind p cn_next', 'bind o cn_prev',
+            f'echo CS2 Nades: {n} бросков. Жми P, потом F12. O — назад.']
+    open(path, "w", encoding="utf-8", newline="\r\n").write("\n".join(out) + "\n")
 
 
 def clean_name(s):
@@ -201,4 +250,4 @@ def clean_name(s):
 
 
 if __name__ == "__main__":
-    build()
+    finalize() if "--local" in sys.argv else build()
