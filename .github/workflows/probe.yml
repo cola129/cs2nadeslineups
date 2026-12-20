@@ -1,0 +1,18 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q huggingface_hub
+          python - <<'PY'
+          from huggingface_hub import HfApi
+          api=HfApi()
+          for r in ["KEDevO/CounterQuant-CS2-Demos","KEDevO/CounterQuant-CS2-Bronze","blanchon/cs2_dataset_demo"]:
+              try:
+                  i=api.dataset_info(r); print(r,"gated=",i.gated,"private=",i.private)
+                  fs=list(api.list_repo_tree(r,repo_type="dataset"))[:10]; print("  root:",[f.path for f in fs])
+              except Exception as e: print(r,"ERR",str(e)[:200])
+          PY
+          curl -s -o /dev/null -w "%{http_code}\n" -L https://huggingface.co/datasets/KEDevO/CounterQuant-CS2-Demos/resolve/main/README.md
