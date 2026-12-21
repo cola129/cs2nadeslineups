@@ -61,6 +61,7 @@ details.more summary{cursor:pointer;color:var(--mut);font-size:14px;padding:6px 
 .badge.t1{color:#1b1406;background:linear-gradient(135deg,#ffe08a,#e6b93c);font-weight:800}
 .row.t1{font-size:13px;color:#ffd666;font-weight:600}
 .li.t1 span::after{content:" ⭐";color:#ffd666}
+.tags .how{font-weight:800;letter-spacing:.2px;background:#2b2f37;color:#fff;border:1px solid #4a505c;border-radius:6px;padding:3px 10px;font-size:13px}
 .badge.pro{color:#1b1406;background:#f2c14e;font-weight:700}
 .row.pro{font-size:13px;color:#f2c14e}
 .badge.off{color:var(--good);background:rgba(79,196,110,.12)}
@@ -202,6 +203,16 @@ function render(){
   drawRadar(); drawList(); drawPanel(); setHash();
 }
 const P = v => (v*100).toFixed(2);
+// техника броска по-английски, как пишут в гайдах: «W + Jumpthrow», «Walk + Throw», «Stand + Left click»
+function howTo(tech){
+  const has = t => tech.includes(t);
+  const move = has("С разбега (W)") ? "W" : has("Шагом") ? "Walk" : has("Присев") ? "Crouch" : has("Шаг вправо") ? "Step right" : "";
+  const jump = has("Прыжок");
+  const click = has("Обе кнопки мыши") ? "Left + Right click" : has("Правая кнопка (недалеко)") ? "Right click" : "";
+  let s = jump ? (move ? move + " + Jumpthrow" : "Jumpthrow") : (move ? move + " + Throw" : "Stand + Throw");
+  if (click) s = (move ? move + " + " : jump ? "Jump + " : "Stand + ") + click;
+  return s;
+}
 const CH = `<svg class="ch" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#ff3b3b" stroke-width="3"/><circle cx="20" cy="20" r="15" fill="none" stroke="#000" stroke-width="1" opacity=".5"/><circle cx="20" cy="20" r="2.1" fill="#ff3b3b"/></svg>`;
 
 function drawRadar(){
@@ -267,7 +278,7 @@ function drawPanel(){
   const main = anyImg ? items.filter(l => l.img) : items, rest = anyImg ? items.filter(l => !l.img) : [];
   const card = (l,n) => `<div class="lu${l.t1&&l.t1.length?" t1":""}">
       <h3><span class="num">${n+1}</span>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.t1&&l.t1.length?`<span class="badge t1" title="Этот бросок кидали тир-1 команды">⭐ Тир-1</span>`:""}${l.pro?`<span class="badge pro" title="Столько раз этот бросок встретился в разобранных про-матчах">🏆 ${l.pro}× в про-матчах</span>`:""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
-      <div class="tags">${l.tech.map(t=>`<span>${t}</span>`).join("")}</div>
+      <div class="tags"><span class="how">${esc(howTo(l.tech))}</span></div>
       ${l.stand?`<div class="row"><b>Где встать:</b> ${esc(l.stand)}</div>`:""}
       ${l.t1&&l.t1.length?`<div class="row t1">⭐ Кидают тир-1: ${l.t1.map(esc).join(", ")}</div>`:""}
       ${l.pro?`<div class="row pro">🏆 Кидали в ${l.pm} ${l.pm%10===1&&l.pm%100!==11?"матче":"матчах"}${l.teams&&l.teams.length?": "+l.teams.map(esc).join(", "):""}</div>`:""}
