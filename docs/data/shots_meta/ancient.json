@@ -29,11 +29,6 @@
 "tm": "",
 "m": "nexvoid-vs-the-huns-m3-ancient"
 },
-"fa77c38ee0": {
-"pl": "snav",
-"tm": "Voca",
-"m": "voca-vs-marsborne-m3-ancient"
-},
 "21077b3fee": {
 "pl": "Mokuj1n",
 "tm": "CYBERSHOKE",
@@ -44,16 +39,6 @@
 "tm": "regain",
 "m": "akimbo-vs-regain-m3-ancient"
 },
-"0b6730a6fd": {
-"pl": "bsd",
-"tm": "",
-"m": "gamehunters-vs-red-canids-m2-ancient"
-},
-"b1d61c56cb": {
-"pl": "Mokuj1n",
-"tm": "CYBERSHOKE",
-"m": "1win-vs-cybershoke-m1-ancient"
-},
 "8454d4c4f1": {
 "pl": "Bl4zE",
 "tm": "SASHI Academy",
@@ -63,11 +48,6 @@
 "pl": "Maison",
 "tm": "Omega",
 "m": "astral-vs-omega-m1-ancient"
-},
-"307ec256a7": {
-"pl": "tomate",
-"tm": "Galorys",
-"m": "marsborne-vs-galorys-m3-ancient"
 },
 "a3047f9eea": {
 "pl": "fluffy",
@@ -84,11 +64,6 @@
 "tm": "UNiTY esports",
 "m": "unity-vs-g2-ares-m2-ancient"
 },
-"f55e469f33": {
-"pl": "Kurama",
-"tm": "Oxuji",
-"m": "oxuji-vs-lavked-m2-ancient"
-},
 "7cb737b2d7": {
 "pl": "Icarus10",
 "tm": "Rebels",
@@ -103,11 +78,6 @@
 "pl": "SunPayus",
 "tm": "G2 Esports",
 "m": "g2-vs-aimclub-m2-ancient"
-},
-"4d9ba61c46": {
-"pl": "Marro",
-"tm": "Akimbo",
-"m": "farmville-vs-akimbo-m2-ancient"
 },
 "a8404a7084": {
 "pl": "Dementor",
@@ -124,30 +94,15 @@
 "tm": "UNiTY",
 "m": "unity-vs-hashiras-m2-ancient"
 },
-"acee089ff1": {
-"pl": "ritchiE",
-"tm": "LAGUNA",
-"m": "laguna-vs-eclipse-m1-ancient"
-},
 "dd26b2a27a": {
 "pl": "punizin",
 "tm": "ALKA",
 "m": "alka-vs-bestia-academy-m2-ancient"
 },
-"efa8d02f41": {
-"pl": "ritchiE",
-"tm": "LAGUNA",
-"m": "laguna-vs-eclipse-m1-ancient"
-},
 "95cd660f71": {
 "pl": "dAVE",
 "tm": "Reign Above",
 "m": "reign-above-vs-zomblers-m1-ancient"
-},
-"4eb749c94f": {
-"pl": "Umar",
-"tm": "FarmVille",
-"m": "farmville-vs-akimbo-m2-ancient"
 },
 "79336e08cf": {
 "pl": "dAVE",
@@ -163,11 +118,6 @@
 "pl": "s3nsey",
 "tm": "LAGUNA",
 "m": "laguna-vs-eclipse-m1-ancient"
-},
-"f3dc947f9f": {
-"pl": "tory",
-"tm": "Pigeons",
-"m": "clutchain-vs-heroic-academy-m1-ancient"
 },
 "a33a5e8551": {
 "pl": "punizin",
@@ -199,20 +149,10 @@
 "tm": "G2 Ares",
 "m": "unity-vs-g2-ares-m2-ancient"
 },
-"6ceac675a1": {
-"pl": "lash",
-"tm": "Keyd Stars",
-"m": "keyd-stars-vs-crashers-m1-ancient"
-},
 "3c6896cafa": {
 "pl": "BledarD",
 "tm": "MANA",
 "m": "mana-vs-heroic-academy-m1-ancient"
-},
-"eceb232b7c": {
-"pl": "SunPayus",
-"tm": "G2 Esports",
-"m": "g2-vs-aimclub-m2-ancient"
 },
 "9dfd2782ac": {
 "pl": "forkyz",
@@ -229,11 +169,6 @@
 "tm": "UNiTY",
 "m": "unity-vs-hashiras-m2-ancient"
 },
-"d260ad9f72": {
-"pl": "Reix",
-"tm": "Crashers",
-"m": "keyd-stars-vs-crashers-m1-ancient"
-},
 "9d24a41b28": {
 "pl": "patrick",
 "tm": "LAGUNA",
@@ -243,11 +178,6 @@
 "pl": "Dementor",
 "tm": "M1X KS",
 "m": "csdiilit-vs-m1x-ks-m2-ancient"
-},
-"c07ae4c00e": {
-"pl": "fluffy",
-"tm": "Oxuji",
-"m": "oxuji-vs-lavked-m2-ancient"
 },
 "b51b8340e9": {
 "pl": "WolfY",
@@ -259,16 +189,6 @@
 "tm": "FarmVille",
 "m": "farmville-vs-akimbo-m2-ancient"
 },
-"2a71cd9498": {
-"pl": "Marro",
-"tm": "Akimbo",
-"m": "akimbo-vs-regain-m3-ancient"
-},
-"daa44a0fea": {
-"pl": "sml",
-"tm": "insane players",
-"m": "insane-players-vs-aether-m3-ancient"
-},
 "4d32c490d2": {
 "pl": "NEOFRAG",
 "tm": "UNiTY esports",
@@ -278,11 +198,6 @@
 "pl": "Brain",
 "tm": "Phantom Academy",
 "m": "phantom-academy-vs-rebels-m1-ancient"
-},
-"bfcbaae989": {
-"pl": "lash",
-"tm": "Keyd Stars",
-"m": "keyd-stars-vs-crashers-m1-ancient"
 },
 "d093b80888": {
 "pl": "abiraju",
@@ -308,16 +223,6 @@
 "pl": "yksjupe",
 "tm": "G2 Ares",
 "m": "unity-vs-g2-ares-m2-ancient"
-},
-"aff2010262": {
-"pl": "drg",
-"tm": "Galorys",
-"m": "marsborne-vs-galorys-m3-ancient"
-},
-"a2e3d6789b": {
-"pl": "JDC",
-"tm": "BIG",
-"m": "big-vs-qwentry-m2-ancient"
 },
 "c86a0d5857": {
 "pl": "Grizz",
@@ -364,11 +269,6 @@
 "tm": "Team Eclipse",
 "m": "laguna-vs-eclipse-m1-ancient"
 },
-"700f5d2bf6": {
-"pl": "bekker",
-"tm": "AaB esport",
-"m": "falcons-force-vs-aab-m2-ancient"
-},
 "ecd1917d44": {
 "pl": "fluffy",
 "tm": "Oxuji",
@@ -388,11 +288,6 @@
 "pl": "HeCkBNk",
 "tm": "Oxuji",
 "m": "oxuji-vs-lavked-m2-ancient"
-},
-"a58ebad6b5": {
-"pl": "MaSvAl",
-"tm": "magic",
-"m": "magic-vs-drama-m2-ancient"
 },
 "2e613381ec": {
 "pl": "BledarD",
@@ -414,11 +309,6 @@
 "tm": "BESTIA Academy",
 "m": "alka-vs-bestia-academy-m2-ancient"
 },
-"4aa13a5e5f": {
-"pl": "Nucleonz",
-"tm": "Falcons Force",
-"m": "falcons-force-vs-aab-m2-ancient"
-},
 "22b1104ca9": {
 "pl": "m0retz",
 "tm": "SAW",
@@ -429,20 +319,10 @@
 "tm": "UNiTY esports",
 "m": "kolesie-vs-unity-m1-ancient"
 },
-"6c5c56cb3c": {
-"pl": "Xant3r",
-"tm": "TDK",
-"m": "tdk-vs-oxuji-m1-ancient"
-},
 "79d2adb691": {
 "pl": "chop",
 "tm": "Marsborne",
 "m": "voca-vs-marsborne-m3-ancient"
-},
-"876bb785e0": {
-"pl": "huNter-",
-"tm": "G2 Esports",
-"m": "g2-vs-aimclub-m2-ancient"
 },
 "3050726c57": {
 "pl": "tuxa",
@@ -494,20 +374,10 @@
 "tm": "BIG",
 "m": "big-vs-qwentry-m2-ancient"
 },
-"dcecefa9f5": {
-"pl": "alpha",
-"tm": "CYBERSHOKE",
-"m": "1win-vs-cybershoke-m1-ancient"
-},
 "bfe5c39a4f": {
 "pl": "abiraju",
 "tm": "QWENTRY",
 "m": "big-vs-qwentry-m2-ancient"
-},
-"14c7df60d0": {
-"pl": "sFade8",
-"tm": "magic",
-"m": "magic-vs-drama-m2-ancient"
 },
 "65f5288d3c": {
 "pl": "Kaide",
@@ -539,30 +409,10 @@
 "tm": "magic",
 "m": "magic-vs-drama-m2-ancient"
 },
-"dc815b9128": {
-"pl": "MaSvAl",
-"tm": "magic",
-"m": "magic-vs-drama-m2-ancient"
-},
-"510e219467": {
-"pl": "forkyz",
-"tm": "Rune Eaters",
-"m": "lavked-vs-rune-eaters-m3-ancient"
-},
 "6cc60c0203": {
 "pl": "chedzik",
 "tm": "Phantom Academy",
 "m": "phantom-academy-vs-rebels-m1-ancient"
-},
-"2ef0710bc8": {
-"pl": "rosen2",
-"tm": "SASHI Academy",
-"m": "sashi-academy-vs-eclipse-m3-ancient"
-},
-"30cc583afe": {
-"pl": "isak",
-"tm": "Metizport",
-"m": "ex-ruby-vs-metizport-m3-ancient"
 },
 "8fb9744a5c": {
 "pl": "xureba",
@@ -574,20 +424,10 @@
 "tm": "Hashiras",
 "m": "unity-vs-hashiras-m2-ancient"
 },
-"cba802df7a": {
-"pl": "SoLb",
-"tm": "LAVKED",
-"m": "lavked-vs-rune-eaters-m3-ancient"
-},
 "2af21b10ac": {
 "pl": "abiraju",
 "tm": "QWENTRY",
 "m": "big-vs-qwentry-m2-ancient"
-},
-"ab639f9d4d": {
-"pl": "Orava",
-"tm": "KUUSAMO.gg",
-"m": "ence-vs-kuusamo-m1-ancient"
 },
 "0c787388e8": {
 "pl": "dan4o",
@@ -623,11 +463,6 @@
 "pl": "Boombl4",
 "tm": "BetBoom Team",
 "m": "betboom-vs-hotu-m2-ancient"
-},
-"4e018df129": {
-"pl": "xm1nd",
-"tm": "LAVKED",
-"m": "lavked-vs-rune-eaters-m3-ancient"
 },
 "95d0ed77dc": {
 "pl": "ERSIN",
@@ -769,16 +604,6 @@
 "tm": "ALKA",
 "m": "alka-vs-bestia-academy-m2-ancient"
 },
-"ec18e85a90": {
-"pl": "St0m4k",
-"tm": "HEROIC Academy",
-"m": "mana-vs-heroic-academy-m1-ancient"
-},
-"5822f78f2e": {
-"pl": "laxiee",
-"tm": "Akimbo",
-"m": "akimbo-vs-regain-m3-ancient"
-},
 "6ab6ecc23e": {
 "pl": "k0s",
 "tm": "eLITenergy",
@@ -809,11 +634,6 @@
 "tm": "",
 "m": "k27-vs-magic-m2-ancient"
 },
-"3a943cf499": {
-"pl": "adai",
-"tm": "Omega",
-"m": "astral-vs-omega-m1-ancient"
-},
 "6bc377b5ed": {
 "pl": "Marro",
 "tm": "Akimbo",
@@ -838,11 +658,6 @@
 "pl": "2high",
 "tm": "UNiTY",
 "m": "unity-vs-hashiras-m2-ancient"
-},
-"4fb1d62630": {
-"pl": "Qlocuu",
-"tm": "KOLESIE",
-"m": "kolesie-vs-m1x-ks-m2-ancient"
 },
 "0fb680fc8d": {
 "pl": "cryptictw",
@@ -879,11 +694,6 @@
 "tm": "LP",
 "m": "lp-vs-shinden-m1-ancient"
 },
-"ad0b4ba1b4": {
-"pl": "ex1st",
-"tm": "KOLESIE",
-"m": "kolesie-vs-unity-m1-ancient"
-},
 "0234c9753d": {
 "pl": "PrelideN",
 "tm": "bond1e",
@@ -893,11 +703,6 @@
 "pl": "brettcs",
 "tm": "Aether",
 "m": "insane-players-vs-aether-m3-ancient"
-},
-"380be2af18": {
-"pl": "Bymas",
-"tm": "Monte Esports",
-"m": "monte-vs-m80-m1-ancient"
 },
 "df36f9d4be": {
 "pl": "k1ssly",
@@ -928,11 +733,6 @@
 "pl": "her1tage",
 "tm": "Rune Eaters",
 "m": "lavked-vs-rune-eaters-m3-ancient"
-},
-"c4ca0bcad2": {
-"pl": "Kaide",
-"tm": "ex-RUBY",
-"m": "ex-ruby-vs-metizport-m3-ancient"
 },
 "ecc8661f20": {
 "pl": "doto",
@@ -1074,11 +874,6 @@
 "tm": "Omega",
 "m": "astral-vs-omega-m1-ancient"
 },
-"cfd9534610": {
-"pl": "jocab",
-"tm": "Johnny Speeds",
-"m": "johnny-speeds-vs-mana-m1-ancient"
-},
 "77b277781c": {
 "pl": "xeedo9",
 "tm": "",
@@ -1088,11 +883,6 @@
 "pl": "Maison",
 "tm": "Omega",
 "m": "astral-vs-omega-m1-ancient"
-},
-"55c2b54a2f": {
-"pl": "Leakz",
-"tm": "TRICKED Esport",
-"m": "basement-boys-vs-tricked-m3-ancient"
 },
 "871012d135": {
 "pl": "k1ssly",
@@ -1149,25 +939,10 @@
 "tm": "BIG",
 "m": "big-vs-qwentry-m2-ancient"
 },
-"7a50a77c54": {
-"pl": "Samppa",
-"tm": "SINQU Esports",
-"m": "strael-bora-vs-sinqu-m1-ancient"
-},
 "36b96035d9": {
 "pl": "Cryptic",
 "tm": "LAG",
 "m": "lag-vs-aether-m1-ancient"
-},
-"27de8f6960": {
-"pl": "tutu0817",
-"tm": "BORING PLAYERS",
-"m": "boring-players-vs-bmz-m2-ancient"
-},
-"0aec2ef96f": {
-"pl": "Damsi",
-"tm": "SASHI Academy",
-"m": "sashi-academy-vs-eclipse-m3-ancient"
 },
 "03a5c77967": {
 "pl": "AlekS",
@@ -1179,25 +954,10 @@
 "tm": "magic",
 "m": "magic-vs-drama-m2-ancient"
 },
-"334b070b35": {
-"pl": "MoDo",
-"tm": "SINNERS",
-"m": "sinners-vs-bestia-m1-ancient"
-},
-"fbb62e75ee": {
-"pl": "thamlike",
-"tm": "STATE",
-"m": "nemesis-vs-state-m2-ancient"
-},
 "dfe70cb24f": {
 "pl": "Caleyy",
 "tm": "MANA",
 "m": "mana-vs-tnt-m3-ancient"
-},
-"4283f20c7c": {
-"pl": "cobrazera",
-"tm": "The MongolZ",
-"m": "the-mongolz-vs-parivision-m3-ancient"
 },
 "7ba01a87c8": {
 "pl": "eightz999",
@@ -1208,11 +968,6 @@
 "pl": "rainb0b",
 "tm": "",
 "m": "100-thieves-vs-magic-m3-ancient"
-},
-"141561b40f": {
-"pl": "Q-Q",
-"tm": "INFINITE",
-"m": "infinite-vs-fnatic-m1-ancient"
 },
 "b8dfba06a0": {
 "pl": "SH1R0",
@@ -1249,16 +1004,6 @@
 "tm": "Crashers",
 "m": "crashers-vs-alka-m2-ancient"
 },
-"dc6cfc9034": {
-"pl": "sopA",
-"tm": "Alpha Domination Nation",
-"m": "adn-vs-aimclub-m1-ancient"
-},
-"d21b4812c0": {
-"pl": "tENZY",
-"tm": "magic",
-"m": "magic-vs-drama-m2-ancient"
-},
 "2e01f22d31": {
 "pl": "N4xx1s",
 "tm": "Team Eclipse",
@@ -1289,30 +1034,10 @@
 "tm": "BOSS",
 "m": "boss-vs-nutorious-m2-ancient"
 },
-"845f7dd217": {
-"pl": "ray5ive",
-"tm": "ASTRAL",
-"m": "unity-vs-astral-m2-ancient"
-},
-"ccb2b38243": {
-"pl": "dojca",
-"tm": "Drama Esports",
-"m": "magic-vs-drama-m2-ancient"
-},
 "f9a554d4f0": {
 "pl": "nin9",
 "tm": "",
 "m": "nexvoid-vs-the-huns-m3-ancient"
-},
-"cd01b8f6a8": {
-"pl": "Boye",
-"tm": "Tricked",
-"m": "tricked-vs-havens-m1-ancient"
-},
-"3d8f21c0c0": {
-"pl": "Heroic",
-"tm": "Strael Bora",
-"m": "strael-bora-vs-sinqu-m1-ancient"
 },
 "3863795df0": {
 "pl": "oz1k",
@@ -1339,20 +1064,10 @@
 "tm": "QWENTRY",
 "m": "big-vs-qwentry-m2-ancient"
 },
-"55a5e17549": {
-"pl": "huNter",
-"tm": "G2",
-"m": "fluxo-vs-g2-m2-ancient"
-},
 "f9dd50d144": {
 "pl": "NertZ",
 "tm": "G2",
 "m": "fluxo-vs-g2-m2-ancient"
-},
-"2ac68bafb9": {
-"pl": "Leakz",
-"tm": "TRICKED Esport",
-"m": "basement-boys-vs-tricked-m3-ancient"
 },
 "50ad17235f": {
 "pl": "BeaKie",
@@ -1374,20 +1089,10 @@
 "tm": "RED Canids",
 "m": "red-canids-vs-gentle-mates-m2-ancient"
 },
-"4b9308f195": {
-"pl": "SHOCK",
-"tm": "SINNERS",
-"m": "big-vs-sinners-m2-ancient"
-},
 "a5eef48297": {
 "pl": "Mizi",
 "tm": "SASHI Academy",
 "m": "sashi-academy-vs-xi-m1-ancient"
-},
-"868b96ca2d": {
-"pl": "-Nami",
-"tm": "TNC Esport",
-"m": "qwentry-vs-tnc-m2-ancient"
 },
 "d63ae460e4": {
 "pl": "SHOCK",
@@ -1439,11 +1144,6 @@
 "tm": "EYEBALLERS",
 "m": "astralis-vs-eyeballers-m2-ancient"
 },
-"862b1aa1c6": {
-"pl": "tomaszin",
-"tm": "BESTIACS",
-"m": "bestia-vs-3dmax-m2-ancient"
-},
 "b5e068a2b2": {
 "pl": "Ciocardau",
 "tm": "HYPERSPIRIT",
@@ -1459,25 +1159,10 @@
 "tm": "Inner Circle",
 "m": "inner-circle-vs-basement-boys-m3-ancient"
 },
-"a2942fa44f": {
-"pl": "alex666",
-"tm": "B8 Esports",
-"m": "fut-vs-b8-m1-ancient"
-},
 "0408ef0012": {
 "pl": "yksjupe",
 "tm": "G2 Ares",
 "m": "unity-vs-g2-ares-m2-ancient"
-},
-"08ecaeead0": {
-"pl": "kreaz",
-"tm": "INFINITE",
-"m": "infinite-vs-drama-m1-ancient"
-},
-"1fe4bffab0": {
-"pl": "Boombl4",
-"tm": "BetBoom Team",
-"m": "betboom-vs-hotu-m2-ancient"
 },
 "364a7f36ad": {
 "pl": "chucker",
@@ -1488,16 +1173,6 @@
 "pl": "fitch",
 "tm": "Rune Eaters",
 "m": "lavked-vs-rune-eaters-m3-ancient"
-},
-"f9768e8ec7": {
-"pl": "forsyy",
-"tm": "Metizport",
-"m": "ex-ruby-vs-metizport-m3-ancient"
-},
-"c3a31b5f34": {
-"pl": "marekiew",
-"tm": "BOSS",
-"m": "voca-vs-boss-m1-ancient"
 },
 "84cf2b8ac1": {
 "pl": "Bustahh",
@@ -1554,30 +1229,10 @@
 "tm": "M1X KS",
 "m": "bond1e-vs-m1x-ks-m3-ancient"
 },
-"ac7ad195b2": {
-"pl": "VireZ",
-"tm": "WAZABI",
-"m": "saw-vs-wazabi-m3-ancient"
-},
-"535e027b3a": {
-"pl": "slaxejezzz",
-"tm": "QWENTRY",
-"m": "qwentry-vs-tnc-m2-ancient"
-},
-"3330260762": {
-"pl": "kumao",
-"tm": "Rune Eaters",
-"m": "lavked-vs-rune-eaters-m3-ancient"
-},
 "e3d29b23db": {
 "pl": "Botpa1",
 "tm": "Omega",
 "m": "astral-vs-omega-m1-ancient"
-},
-"316ee0c163": {
-"pl": "djay",
-"tm": "",
-"m": "farmville-vs-lag-m1-ancient"
 },
 "3328cc73ca": {
 "pl": "Reix",
@@ -1624,11 +1279,6 @@
 "tm": "AIMCLUB",
 "m": "g2-vs-aimclub-m2-ancient"
 },
-"9142454de7": {
-"pl": "Plopski",
-"tm": "Metizport",
-"m": "ex-ruby-vs-metizport-m3-ancient"
-},
 "0799ee93e3": {
 "pl": "infinite",
 "tm": "Voca",
@@ -1638,11 +1288,6 @@
 "pl": "Djon8",
 "tm": "LAVKED",
 "m": "lavked-vs-rune-eaters-m3-ancient"
-},
-"dcbbc2bf5b": {
-"pl": "H0NeST",
-"tm": "Aether",
-"m": "lag-vs-aether-m1-ancient"
 },
 "1d19891c96": {
 "pl": "Qlocuu",
@@ -1654,26 +1299,6 @@
 "tm": "FarmVille",
 "m": "club-333-vs-farmville-m2-ancient"
 },
-"34070307ac": {
-"pl": "grizz",
-"tm": "Marsborne",
-"m": "marsborne-vs-galorys-m3-ancient"
-},
-"329a406220": {
-"pl": "yvro",
-"tm": "TNC",
-"m": "ex-ruby-vs-tnc-m1-ancient"
-},
-"9bcaa88062": {
-"pl": "gtwzera",
-"tm": "",
-"m": "gamehunters-vs-red-canids-m2-ancient"
-},
-"e2981e2274": {
-"pl": "forkyz",
-"tm": "Rune Eaters",
-"m": "lavked-vs-rune-eaters-m3-ancient"
-},
 "c45bfc1aa6": {
 "pl": "trindade",
 "tm": "Crashers",
@@ -1683,21 +1308,6 @@
 "pl": "BangBangCs",
 "tm": "WAZABI",
 "m": "saw-vs-wazabi-m3-ancient"
-},
-"15d75eda45": {
-"pl": "meowpop",
-"tm": "ASTRAL",
-"m": "unity-vs-astral-m2-ancient"
-},
-"425f22d507": {
-"pl": "slaxejezzz",
-"tm": "QWENTRY",
-"m": "qwentry-vs-tnc-m2-ancient"
-},
-"47aae668b6": {
-"pl": "swiz",
-"tm": "ASTRAL",
-"m": "astral-vs-omega-m1-ancient"
 },
 "9a8e04738c": {
 "pl": "NEOFRAG",
@@ -1709,37 +1319,7 @@
 "tm": "Aether",
 "m": "lag-vs-aether-m1-ancient"
 },
-"7b744f36ca": {
-"pl": "Kat",
-"tm": "Pigeons",
-"m": "clutchain-vs-heroic-academy-m1-ancient"
-},
-"8d42e46cc3": {
-"pl": "Magnojez",
-"tm": "BetBoom Team",
-"m": "betboom-vs-hotu-m2-ancient"
-},
-"ed136f77d7": {
-"pl": "Leakz",
-"tm": "Tricked",
-"m": "tricked-vs-havens-m1-ancient"
-},
-"15aa699c01": {
-"pl": "M1key",
-"tm": "UNiTY esports",
-"m": "unity-vs-g2-ares-m2-ancient"
-},
-"e036162753": {
-"pl": "cxzi",
-"tm": "Marsborne",
-"m": "voca-vs-marsborne-m3-ancient"
-},
 "26b9144143": {
-"pl": "M1key",
-"tm": "UNiTY esports",
-"m": "unity-vs-ence-academy-m2-ancient"
-},
-"40624eefaf": {
 "pl": "M1key",
 "tm": "UNiTY esports",
 "m": "unity-vs-ence-academy-m2-ancient"
@@ -1759,60 +1339,25 @@
 "tm": "Clockwork",
 "m": "lag-vs-clockwork-m1-ancient"
 },
-"0cef8385a5": {
-"pl": "k1ssly",
-"tm": "Oxuji",
-"m": "tdk-vs-oxuji-m1-ancient"
-},
-"04092e7d56": {
-"pl": "StreakN",
-"tm": "bond1e",
-"m": "bond1e-vs-m1x-ks-m3-ancient"
-},
-"31c4b9d784": {
-"pl": "alpha",
-"tm": "CYBERSHOKE",
-"m": "1win-vs-cybershoke-m1-ancient"
-},
 "5394bd1e7c": {
 "pl": "innocent",
 "tm": "KOLESIE",
 "m": "kolesie-vs-m1x-ks-m2-ancient"
-},
-"d3e17681f3": {
-"pl": "Neqy",
-"tm": "ASTRAL",
-"m": "astral-vs-omega-m1-ancient"
 },
 "d3014eb421": {
 "pl": "her1tage",
 "tm": "Rune Eaters",
 "m": "lavked-vs-rune-eaters-m3-ancient"
 },
-"cb6adeae68": {
-"pl": "Brain",
-"tm": "Phantom Academy",
-"m": "phantom-academy-vs-rebels-m1-ancient"
-},
 "0ad259887a": {
 "pl": "xaler",
 "tm": "Aether",
 "m": "insane-players-vs-aether-m3-ancient"
 },
-"0e5be4fa77": {
-"pl": "oopee",
-"tm": "CSDIILIT",
-"m": "csdiilit-vs-m1x-ks-m2-ancient"
-},
 "74d0fff85b": {
 "pl": "adeX",
 "tm": "AIMCLUB",
 "m": "g2-vs-aimclub-m2-ancient"
-},
-"16213b6b5b": {
-"pl": "Cryptic",
-"tm": "LAG",
-"m": "lag-vs-aether-m1-ancient"
 },
 "8ae8ee3785": {
 "pl": "woozzzi",
@@ -1834,11 +1379,6 @@
 "tm": "FarmVille",
 "m": "club-333-vs-farmville-m2-ancient"
 },
-"a2860d1df3": {
-"pl": "NOPEEj",
-"tm": "Rebels",
-"m": "phantom-academy-vs-rebels-m1-ancient"
-},
 "51fd700b6f": {
 "pl": "woozzzi",
 "tm": "UNiTY esports",
@@ -1848,16 +1388,6 @@
 "pl": "Muciek",
 "tm": "Heroic Academy",
 "m": "heroic-academy-vs-vasteras-m2-ancient"
-},
-"dfe20a93ce": {
-"pl": "relaxxie",
-"tm": "",
-"m": "k27-vs-magic-m2-ancient"
-},
-"d28294c0ae": {
-"pl": "MoriiSko",
-"tm": "UNiTY esports",
-"m": "unity-vs-g2-ares-m2-ancient"
 },
 "4df47b478f": {
 "pl": "Mol011",
@@ -1879,16 +1409,6 @@
 "tm": "G2 Esports",
 "m": "g2-vs-aimclub-m2-ancient"
 },
-"ef5b993232": {
-"pl": "D1zzyg",
-"tm": "BORING PLAYERS",
-"m": "boring-players-vs-bmz-m2-ancient"
-},
-"a87dbc0a4b": {
-"pl": "Xant3r",
-"tm": "TDK",
-"m": "tdk-vs-los-kogutos-m1-ancient"
-},
 "91a3a89d91": {
 "pl": "Seb",
 "tm": "Aether",
@@ -1908,11 +1428,6 @@
 "pl": "Kurama",
 "tm": "Oxuji",
 "m": "oxuji-vs-lavked-m2-ancient"
-},
-"9730e9c06b": {
-"pl": "SHiNE",
-"tm": "G2 Ares",
-"m": "unity-vs-g2-ares-m2-ancient"
 },
 "7df555ce85": {
 "pl": "Bnc",
@@ -1959,45 +1474,15 @@
 "tm": "CYBERSHOKE",
 "m": "1win-vs-cybershoke-m1-ancient"
 },
-"7bbcc02fe1": {
-"pl": "Leakz",
-"tm": "Tricked",
-"m": "tricked-vs-havens-m1-ancient"
-},
-"ec4281a4c2": {
-"pl": "AZUWU",
-"tm": "Monte Esports",
-"m": "monte-vs-m80-m1-ancient"
-},
 "ea2bba006b": {
 "pl": "M1key",
 "tm": "UNiTY esports",
 "m": "unity-vs-astral-m2-ancient"
 },
-"ffaf87648b": {
-"pl": "SHiNE",
-"tm": "G2 Ares",
-"m": "unity-vs-g2-ares-m2-ancient"
-},
-"7d02007710": {
-"pl": "tENZYMd",
-"tm": "",
-"m": "k27-vs-magic-m2-ancient"
-},
 "7304c6d5c6": {
 "pl": "CoolComs",
 "tm": "Zomblers",
 "m": "reign-above-vs-zomblers-m1-ancient"
-},
-"51e0685768": {
-"pl": "nosraC",
-"tm": "Voca",
-"m": "voca-vs-marsborne-m3-ancient"
-},
-"312c881d41": {
-"pl": "Djon8",
-"tm": "LAVKED",
-"m": "oxuji-vs-lavked-m2-ancient"
 },
 "ee6361e4e0": {
 "pl": "X5G7V",
@@ -2008,16 +1493,6 @@
 "pl": "Graviti",
 "tm": "3DMAX",
 "m": "3dmax-vs-falcons-m2-ancient"
-},
-"29a2371ecd": {
-"pl": "Nami",
-"tm": "TNC",
-"m": "ex-ruby-vs-tnc-m1-ancient"
-},
-"0013e73c4d": {
-"pl": "snapy",
-"tm": "Rebels",
-"m": "phantom-academy-vs-rebels-m1-ancient"
 },
 "dc61b86368": {
 "pl": "Ader",
@@ -2059,314 +1534,1294 @@
 "tm": "3DMAX",
 "m": "3dmax-vs-falcons-m2-ancient"
 },
-"1c2a757a8a": {
-"pl": "icyvlone",
-"tm": "",
-"m": "haunted-house-vs-the-unit-m3-ancient"
+"0252631488": {
+"pl": "bekker",
+"tm": "AaB esport",
+"m": "falcons-force-vs-aab-m2-ancient"
 },
-"7dde3950c3": {
-"pl": "juna",
-"tm": "CHICANERY",
-"m": "akimbo-vs-chicanery-m2-ancient"
+"0717488adb": {
+"pl": "alpha",
+"tm": "CYBERSHOKE",
+"m": "1win-vs-cybershoke-m1-ancient"
 },
-"13764779f8": {
-"pl": "r3salt",
-"tm": "Team Nemesis",
-"m": "g2-vs-nemesis-m1-ancient"
-},
-"235639d205": {
-"pl": "Ax1Le",
-"tm": "TDK",
-"m": "tdk-vs-oxuji-m1-ancient"
-},
-"8eef31ee4f": {
-"pl": "910",
+"4bdf6c8176": {
+"pl": "cobrazera",
 "tm": "The MongolZ",
-"m": "astralis-vs-the-mongolz-m2-ancient"
+"m": "the-mongolz-vs-parivision-m3-ancient"
 },
-"2eec33712e": {
-"pl": "H4SAN4TOR",
-"tm": "ex-RUBY",
-"m": "ex-ruby-vs-tnc-m1-ancient"
-},
-"b08457b593": {
-"pl": "choiv",
-"tm": "Drama Esports",
+"638dc6e62d": {
+"pl": "sFade8",
+"tm": "magic",
 "m": "magic-vs-drama-m2-ancient"
 },
-"90e71dc657": {
-"pl": "chay",
-"tm": "RED Canids",
-"m": "red-canids-vs-gentle-mates-m2-ancient"
+"c8596d89d8": {
+"pl": "VireZ",
+"tm": "WAZABI",
+"m": "saw-vs-wazabi-m3-ancient"
 },
-"79b3005e1e": {
-"pl": "SELLTER",
-"tm": "Team Nemesis",
-"m": "g2-vs-nemesis-m1-ancient"
+"cce68e1c57": {
+"pl": "tomate",
+"tm": "Galorys",
+"m": "marsborne-vs-galorys-m3-ancient"
 },
-"85252671d4": {
-"pl": "Djon8",
-"tm": "LAVKED",
+"fbfe1387cf": {
+"pl": "Kurama",
+"tm": "Oxuji",
 "m": "oxuji-vs-lavked-m2-ancient"
 },
-"22fddfcf8e": {
+"9ab1b7a1de": {
 "pl": "slaxejezzz",
 "tm": "QWENTRY",
 "m": "qwentry-vs-tnc-m2-ancient"
 },
-"fd52caa8e1": {
-"pl": "Grizz",
-"tm": "Marsborne",
-"m": "voca-vs-marsborne-m3-ancient"
+"ca99ad430f": {
+"pl": "kumao",
+"tm": "Rune Eaters",
+"m": "lavked-vs-rune-eaters-m3-ancient"
 },
-"e6088eb2b5": {
-"pl": "-zuzu",
-"tm": "BESTIA Academy",
-"m": "alka-vs-bestia-academy-m2-ancient"
+"415f76f5a7": {
+"pl": "St0m4k",
+"tm": "HEROIC Academy",
+"m": "mana-vs-heroic-academy-m1-ancient"
 },
-"4f26a8b4a1": {
-"pl": "M1key",
-"tm": "UNiTY esports",
-"m": "unity-vs-astral-m2-ancient"
+"a22d56f04d": {
+"pl": "sopA",
+"tm": "Alpha Domination Nation",
+"m": "adn-vs-aimclub-m1-ancient"
 },
-"f8748336e2": {
+"c02f548b1e": {
+"pl": "tENZY",
+"tm": "magic",
+"m": "magic-vs-drama-m2-ancient"
+},
+"dcad9ec8ce": {
+"pl": "laxiee",
+"tm": "Akimbo",
+"m": "akimbo-vs-regain-m3-ancient"
+},
+"bb33411ae4": {
+"pl": "adai",
+"tm": "Omega",
+"m": "astral-vs-omega-m1-ancient"
+},
+"5e9715bfe8": {
+"pl": "Marro",
+"tm": "Akimbo",
+"m": "farmville-vs-akimbo-m2-ancient"
+},
+"3990111b11": {
+"pl": "djay",
+"tm": "",
+"m": "farmville-vs-lag-m1-ancient"
+},
+"3960843a3c": {
+"pl": "Marro",
+"tm": "Akimbo",
+"m": "akimbo-vs-regain-m3-ancient"
+},
+"113d392e7f": {
+"pl": "Leakz",
+"tm": "Tricked",
+"m": "tricked-vs-havens-m1-ancient"
+},
+"4ada7c40f5": {
+"pl": "AZUWU",
+"tm": "Monte Esports",
+"m": "monte-vs-m80-m1-ancient"
+},
+"9ed6b89baf": {
+"pl": "ritchiE",
+"tm": "LAGUNA",
+"m": "laguna-vs-eclipse-m1-ancient"
+},
+"3e273ac68a": {
+"pl": "Samppa",
+"tm": "SINQU Esports",
+"m": "strael-bora-vs-sinqu-m1-ancient"
+},
+"b62f0c55c5": {
 "pl": "drg",
 "tm": "Galorys",
 "m": "marsborne-vs-galorys-m3-ancient"
 },
-"3f62cac8e7": {
-"pl": "rbm",
-"tm": "KUUSAMO.gg",
-"m": "ence-vs-kuusamo-m1-ancient"
+"e3de1861bf": {
+"pl": "MaSvAl",
+"tm": "magic",
+"m": "magic-vs-drama-m2-ancient"
 },
-"1b3a89233a": {
-"pl": "jBa",
-"tm": "M80",
-"m": "monte-vs-m80-m1-ancient"
+"91271d12ba": {
+"pl": "SunPayus",
+"tm": "G2 Esports",
+"m": "g2-vs-aimclub-m2-ancient"
 },
-"8139717688": {
-"pl": "starplajerz",
-"tm": "HYPERSPIRIT",
-"m": "hyperspirit-vs-bond1e-m3-ancient"
+"0a95a6a5bc": {
+"pl": "tory",
+"tm": "Pigeons",
+"m": "clutchain-vs-heroic-academy-m1-ancient"
 },
-"97baf067d4": {
-"pl": "S1ren",
-"tm": "BetBoom Team",
-"m": "betboom-vs-hotu-m2-ancient"
+"450c2ff7f0": {
+"pl": "Qlocuu",
+"tm": "KOLESIE",
+"m": "kolesie-vs-m1x-ks-m2-ancient"
 },
-"bada9d39af": {
-"pl": "AlekS",
-"tm": "",
-"m": "farmville-vs-fisher-college-m1-ancient"
+"fbf5a86d04": {
+"pl": "MaSvAl",
+"tm": "magic",
+"m": "magic-vs-drama-m2-ancient"
 },
-"0abc7cc5d1": {
-"pl": "b1t",
-"tm": "Natus Vincere",
-"m": "natus-vincere-vs-hotu-m2-ancient"
+"3cab5e6757": {
+"pl": "huNter",
+"tm": "G2",
+"m": "fluxo-vs-g2-m2-ancient"
 },
-"4f86cf2857": {
-"pl": "Ex3rcice",
-"tm": "3DMAX",
+"b81e74f9d8": {
+"pl": "forkyz",
+"tm": "Rune Eaters",
+"m": "lavked-vs-rune-eaters-m3-ancient"
+},
+"5007e3660c": {
+"pl": "sml",
+"tm": "insane players",
+"m": "insane-players-vs-aether-m3-ancient"
+},
+"4587f3bc65": {
+"pl": "tomaszin",
+"tm": "BESTIACS",
 "m": "bestia-vs-3dmax-m2-ancient"
 },
-"97dba09247": {
+"4ea9311359": {
+"pl": "H0NeST",
+"tm": "Aether",
+"m": "lag-vs-aether-m1-ancient"
+},
+"5c3ac2b681": {
+"pl": "JDC",
+"tm": "BIG",
+"m": "big-vs-qwentry-m2-ancient"
+},
+"418e4de852": {
+"pl": "Plopski",
+"tm": "Metizport",
+"m": "ex-ruby-vs-metizport-m3-ancient"
+},
+"46753a7629": {
+"pl": "SHiNE",
+"tm": "G2 Ares",
+"m": "unity-vs-g2-ares-m2-ancient"
+},
+"8fda2e2ab7": {
+"pl": "ex1st",
+"tm": "KOLESIE",
+"m": "kolesie-vs-unity-m1-ancient"
+},
+"451648620a": {
+"pl": "Q-Q",
+"tm": "INFINITE",
+"m": "infinite-vs-fnatic-m1-ancient"
+},
+"d2a345173a": {
+"pl": "tENZYMd",
+"tm": "",
+"m": "k27-vs-magic-m2-ancient"
+},
+"8460ac60fc": {
+"pl": "SHiNE",
+"tm": "G2 Ares",
+"m": "unity-vs-g2-ares-m2-ancient"
+},
+"fe65017495": {
+"pl": "rosen2",
+"tm": "SASHI Academy",
+"m": "sashi-academy-vs-eclipse-m3-ancient"
+},
+"9c8458878c": {
 "pl": "grizz",
 "tm": "Marsborne",
 "m": "marsborne-vs-galorys-m3-ancient"
 },
-"e6a6696978": {
-"pl": "Tevsii",
-"tm": "Entropy",
-"m": "entropy-vs-wazabi-m2-ancient"
+"53df405873": {
+"pl": "isak",
+"tm": "Metizport",
+"m": "ex-ruby-vs-metizport-m3-ancient"
 },
-"3696ae6707": {
-"pl": "jeorge",
+"e00db9f503": {
+"pl": "nosraC",
 "tm": "Voca",
 "m": "voca-vs-marsborne-m3-ancient"
 },
-"abfc8025bd": {
-"pl": "dav1deuS",
-"tm": "RED Canids",
-"m": "red-canids-vs-spirit-m2-ancient"
-},
-"7802734a80": {
-"pl": "CoolComs",
-"tm": "Zomblers",
-"m": "reign-above-vs-zomblers-m1-ancient"
-},
-"31144cf508": {
-"pl": "Cryptic",
-"tm": "LAG",
-"m": "lag-vs-aether-m1-ancient"
-},
-"97429e188c": {
-"pl": "ex1st",
-"tm": "KOLESIE",
-"m": "kolesie-vs-m1x-ks-m2-ancient"
-},
-"c894632ab7": {
-"pl": "8Juho8",
-"tm": "CSDIILIT",
-"m": "csdiilit-vs-m1x-ks-m2-ancient"
-},
-"6fe0e10f71": {
-"pl": "xerolte",
-"tm": "",
-"m": "nexvoid-vs-the-huns-m3-ancient"
-},
-"87ba6ad874": {
-"pl": "starplajerz",
-"tm": "HYPERSPIRIT",
-"m": "hyperspirit-vs-bond1e-m3-ancient"
-},
-"f9ce85d4c7": {
-"pl": "Cliqq",
-"tm": "ENCE Academy",
-"m": "unity-vs-ence-academy-m2-ancient"
-},
-"cd5e692556": {
-"pl": "ray5ive",
-"tm": "ASTRAL",
-"m": "unity-vs-astral-m2-ancient"
-},
-"40d3c4aaae": {
-"pl": "maaryy",
+"e48f01d391": {
+"pl": "yvro",
 "tm": "TNC",
 "m": "ex-ruby-vs-tnc-m1-ancient"
 },
-"74792d6207": {
-"pl": "Zucar",
-"tm": "regain",
-"m": "akimbo-vs-regain-m3-ancient"
+"a5fe33aa14": {
+"pl": "Bymas",
+"tm": "Monte Esports",
+"m": "monte-vs-m80-m1-ancient"
 },
-"5b53a860be": {
-"pl": "Ciocardau",
-"tm": "HYPERSPIRIT",
-"m": "hyperspirit-vs-bond1e-m3-ancient"
+"bc3bf06c50": {
+"pl": "Nucleonz",
+"tm": "Falcons Force",
+"m": "falcons-force-vs-aab-m2-ancient"
 },
-"ed25c9bc57": {
-"pl": "chay",
-"tm": "RED Canids",
-"m": "red-canids-vs-gentle-mates-m2-ancient"
+"4b5fd928cb": {
+"pl": "jocab",
+"tm": "Johnny Speeds",
+"m": "johnny-speeds-vs-mana-m1-ancient"
 },
-"5c6cc90bdc": {
-"pl": "sanc",
+"7e785d5c26": {
+"pl": "Djon8",
+"tm": "LAVKED",
+"m": "oxuji-vs-lavked-m2-ancient"
+},
+"5e29b2957c": {
+"pl": "gtwzera",
 "tm": "",
 "m": "gamehunters-vs-red-canids-m2-ancient"
 },
-"4432c94abe": {
-"pl": "choiv",
-"tm": "Drama Esports",
-"m": "magic-vs-drama-m2-ancient"
+"d5271790a9": {
+"pl": "forkyz",
+"tm": "Rune Eaters",
+"m": "lavked-vs-rune-eaters-m3-ancient"
 },
-"3179afb441": {
-"pl": "Djon8",
+"87806347da": {
+"pl": "slaxejezzz",
+"tm": "QWENTRY",
+"m": "qwentry-vs-tnc-m2-ancient"
+},
+"afb5355bdc": {
+"pl": "meowpop",
+"tm": "ASTRAL",
+"m": "unity-vs-astral-m2-ancient"
+},
+"836b81842e": {
+"pl": "swiz",
+"tm": "ASTRAL",
+"m": "astral-vs-omega-m1-ancient"
+},
+"791246a79e": {
+"pl": "SoLb",
 "tm": "LAVKED",
 "m": "lavked-vs-rune-eaters-m3-ancient"
 },
-"2b44bb49e4": {
-"pl": "SaMsInG",
-"tm": "Team Eclipse",
-"m": "laguna-vs-eclipse-m1-ancient"
+"70f4d53867": {
+"pl": "Xant3r",
+"tm": "TDK",
+"m": "tdk-vs-oxuji-m1-ancient"
 },
-"41cfe783dd": {
-"pl": "H4SAN4TOR",
+"117c574476": {
+"pl": "tutu0817",
+"tm": "BORING PLAYERS",
+"m": "boring-players-vs-bmz-m2-ancient"
+},
+"a62c877fcb": {
+"pl": "Orava",
+"tm": "KUUSAMO.gg",
+"m": "ence-vs-kuusamo-m1-ancient"
+},
+"6ec7f7430c": {
+"pl": "bsd",
+"tm": "",
+"m": "gamehunters-vs-red-canids-m2-ancient"
+},
+"917b0d3cd8": {
+"pl": "Kaide",
 "tm": "ex-RUBY",
-"m": "ex-ruby-vs-tnc-m1-ancient"
+"m": "ex-ruby-vs-metizport-m3-ancient"
 },
-"b0c08aaba5": {
+"f7965d5970": {
+"pl": "Kat",
+"tm": "Pigeons",
+"m": "clutchain-vs-heroic-academy-m1-ancient"
+},
+"6ca5c123a6": {
+"pl": "alex666",
+"tm": "B8 Esports",
+"m": "fut-vs-b8-m1-ancient"
+},
+"2b6c5a4231": {
+"pl": "Magnojez",
+"tm": "BetBoom Team",
+"m": "betboom-vs-hotu-m2-ancient"
+},
+"ee755165dd": {
+"pl": "Damsi",
+"tm": "SASHI Academy",
+"m": "sashi-academy-vs-eclipse-m3-ancient"
+},
+"f90f65cd22": {
+"pl": "cxzi",
+"tm": "Marsborne",
+"m": "voca-vs-marsborne-m3-ancient"
+},
+"08f3fd6545": {
+"pl": "Leakz",
+"tm": "Tricked",
+"m": "tricked-vs-havens-m1-ancient"
+},
+"05fca14c5d": {
 "pl": "M1key",
 "tm": "UNiTY esports",
-"m": "kolesie-vs-unity-m1-ancient"
+"m": "unity-vs-g2-ares-m2-ancient"
 },
-"97a25abb23": {
-"pl": "cass1n",
-"tm": "BESTIACS",
-"m": "bestia-vs-3dmax-m2-ancient"
+"c757676129": {
+"pl": "Leakz",
+"tm": "TRICKED Esport",
+"m": "basement-boys-vs-tricked-m3-ancient"
 },
-"0813565ead": {
-"pl": "calamity",
-"tm": "FarmVille",
-"m": "farmville-vs-akimbo-m2-ancient"
+"9783e5832e": {
+"pl": "M1key",
+"tm": "UNiTY esports",
+"m": "unity-vs-ence-academy-m2-ancient"
 },
-"b3ecf2f968": {
+"10373c53f3": {
+"pl": "Leakz",
+"tm": "TRICKED Esport",
+"m": "basement-boys-vs-tricked-m3-ancient"
+},
+"e70c544ef3": {
+"pl": "ritchiE",
+"tm": "LAGUNA",
+"m": "laguna-vs-eclipse-m1-ancient"
+},
+"5b22d36f13": {
+"pl": "Nami",
+"tm": "TNC",
+"m": "ex-ruby-vs-tnc-m1-ancient"
+},
+"d9c8487d70": {
+"pl": "k1ssly",
+"tm": "Oxuji",
+"m": "tdk-vs-oxuji-m1-ancient"
+},
+"d778f30394": {
+"pl": "kreaz",
+"tm": "INFINITE",
+"m": "infinite-vs-drama-m1-ancient"
+},
+"c4d8d8f109": {
+"pl": "snapy",
+"tm": "Rebels",
+"m": "phantom-academy-vs-rebels-m1-ancient"
+},
+"b56ba3c4cd": {
+"pl": "StreakN",
+"tm": "bond1e",
+"m": "bond1e-vs-m1x-ks-m3-ancient"
+},
+"a7c77cd3f7": {
+"pl": "alpha",
+"tm": "CYBERSHOKE",
+"m": "1win-vs-cybershoke-m1-ancient"
+},
+"9760a55845": {
+"pl": "Boombl4",
+"tm": "BetBoom Team",
+"m": "betboom-vs-hotu-m2-ancient"
+},
+"9aeb0a9924": {
+"pl": "Neqy",
+"tm": "ASTRAL",
+"m": "astral-vs-omega-m1-ancient"
+},
+"a4c61a4d94": {
 "pl": "oopee",
 "tm": "CSDIILIT",
 "m": "csdiilit-vs-m1x-ks-m2-ancient"
 },
-"fc66e8df56": {
-"pl": "kobruh",
-"tm": "Club 333",
-"m": "club-333-vs-farmville-m2-ancient"
+"f84f172e09": {
+"pl": "Brain",
+"tm": "Phantom Academy",
+"m": "phantom-academy-vs-rebels-m1-ancient"
 },
-"594d967772": {
-"pl": "eightz999",
-"tm": "QWENTRY",
-"m": "qwentry-vs-tnc-m2-ancient"
+"b0e3ab1443": {
+"pl": "xm1nd",
+"tm": "LAVKED",
+"m": "lavked-vs-rune-eaters-m3-ancient"
 },
-"b7f1a14f11": {
-"pl": "HeCkBNk",
+"d39abf3c9b": {
+"pl": "snav",
+"tm": "Voca",
+"m": "voca-vs-marsborne-m3-ancient"
+},
+"47cd5f87e6": {
+"pl": "huNter-",
+"tm": "G2 Esports",
+"m": "g2-vs-aimclub-m2-ancient"
+},
+"0cf359e4cf": {
+"pl": "Reix",
+"tm": "Crashers",
+"m": "keyd-stars-vs-crashers-m1-ancient"
+},
+"3759719082": {
+"pl": "Cryptic",
+"tm": "LAG",
+"m": "lag-vs-aether-m1-ancient"
+},
+"3d8da9b8ab": {
+"pl": "lash",
+"tm": "Keyd Stars",
+"m": "keyd-stars-vs-crashers-m1-ancient"
+},
+"ba56b2a587": {
+"pl": "NOPEEj",
+"tm": "Rebels",
+"m": "phantom-academy-vs-rebels-m1-ancient"
+},
+"369cb347ab": {
+"pl": "ray5ive",
+"tm": "ASTRAL",
+"m": "unity-vs-astral-m2-ancient"
+},
+"3882eb570a": {
+"pl": "relaxxie",
+"tm": "",
+"m": "k27-vs-magic-m2-ancient"
+},
+"88f567876a": {
+"pl": "MoDo",
+"tm": "SINNERS",
+"m": "sinners-vs-bestia-m1-ancient"
+},
+"5464ea8c41": {
+"pl": "MoriiSko",
+"tm": "UNiTY esports",
+"m": "unity-vs-g2-ares-m2-ancient"
+},
+"0e19d3b211": {
+"pl": "SHOCK",
+"tm": "SINNERS",
+"m": "big-vs-sinners-m2-ancient"
+},
+"3bdd7458cd": {
+"pl": "dojca",
+"tm": "Drama Esports",
+"m": "magic-vs-drama-m2-ancient"
+},
+"3a42371bc7": {
+"pl": "fluffy",
 "tm": "Oxuji",
 "m": "oxuji-vs-lavked-m2-ancient"
 },
-"b0a4167e89": {
-"pl": "1dvrk",
-"tm": "regain",
-"m": "akimbo-vs-regain-m3-ancient"
+"a698bad14f": {
+"pl": "Umar",
+"tm": "FarmVille",
+"m": "farmville-vs-akimbo-m2-ancient"
 },
-"3b7f1baff2": {
-"pl": "chay",
-"tm": "RED Canids",
-"m": "red-canids-vs-gentle-mates-m2-ancient"
-},
-"d8fe5dc690": {
-"pl": "stanislaw",
+"1709c75b37": {
+"pl": "forsyy",
 "tm": "Metizport",
 "m": "ex-ruby-vs-metizport-m3-ancient"
 },
-"f8f2260c97": {
-"pl": "tripey",
-"tm": "M1X KS",
-"m": "bond1e-vs-m1x-ks-m3-ancient"
-},
-"1fcb57bb5b": {
-"pl": "zorte",
-"tm": "BetBoom Team",
-"m": "betboom-vs-hotu-m2-ancient"
+"fc31a66f2b": {
+"pl": "Mokuj1n",
+"tm": "CYBERSHOKE",
+"m": "1win-vs-cybershoke-m1-ancient"
 },
 "04f732e6fb": {
-"pl": "Bl4zE",
-"tm": "SASHI Academy",
-"m": "sashi-academy-vs-xi-m1-ancient"
+"pl": "D1zzyg",
+"tm": "BORING PLAYERS",
+"m": "boring-players-vs-bmz-m2-ancient"
 },
-"5391581ec9": {
-"pl": "Jame",
-"tm": "PARIVISION",
-"m": "the-mongolz-vs-parivision-m3-ancient"
+"4b45b5f74c": {
+"pl": "lash",
+"tm": "Keyd Stars",
+"m": "keyd-stars-vs-crashers-m1-ancient"
 },
-"d78e5d58ae": {
-"pl": "cerol",
-"tm": "ALKA",
-"m": "alka-vs-bestia-academy-m2-ancient"
+"a980ba68a2": {
+"pl": "Xant3r",
+"tm": "TDK",
+"m": "tdk-vs-los-kogutos-m1-ancient"
 },
-"c85c88fefc": {
-"pl": "mizu",
-"tm": "HOTU",
-"m": "natus-vincere-vs-hotu-m2-ancient"
+"e8115dd36a": {
+"pl": "Boye",
+"tm": "Tricked",
+"m": "tricked-vs-havens-m1-ancient"
 },
-"4e2031e263": {
-"pl": "mezii",
-"tm": "Team Vitality",
-"m": "furia-vs-vitality-m2-ancient"
+"ed70ac98b7": {
+"pl": "Heroic",
+"tm": "Strael Bora",
+"m": "strael-bora-vs-sinqu-m1-ancient"
 },
-"0b9d3dac95": {
-"pl": "Saax",
-"tm": "aAa",
-"m": "aaa-vs-subtop-de-france-m1-ancient"
+"6033ef868d": {
+"pl": "marekiew",
+"tm": "BOSS",
+"m": "voca-vs-boss-m1-ancient"
 },
-"2f8df0bdf3": {
-"pl": "HooXi",
-"tm": "Astralis",
-"m": "astralis-vs-the-mongolz-m2-ancient"
+"4b5ec92e40": {
+"pl": "thamlike",
+"tm": "STATE",
+"m": "nemesis-vs-state-m2-ancient"
+},
+"a9f0932fff": {
+"pl": "-Nami",
+"tm": "TNC Esport",
+"m": "qwentry-vs-tnc-m2-ancient"
+},
+"d518a7c919": {
+"pl": "icyvlone",
+"tm": "",
+"m": "haunted-house-vs-the-unit-m3-ancient"
+},
+"c93881aef2": {
+"pl": "juna",
+"tm": "CHICANERY",
+"m": "akimbo-vs-chicanery-m2-ancient"
+},
+"f61a61907c": {
+"pl": "",
+"tm": "",
+"m": "abyssal-vs-mindfreak-anzc-locals-brisbane-2026-season-2"
+},
+"fa877fce50": {
+"pl": "",
+"tm": "",
+"m": "abyssal-vs-mindfreak-anzc-locals-brisbane-2026-season-2"
+},
+"c96d011287": {
+"pl": "",
+"tm": "",
+"m": "saint-sinners-vs-just-players-esl-challenger-league-season-5"
+},
+"00706d38f6": {
+"pl": "",
+"tm": "",
+"m": "saint-sinners-vs-just-players-esl-challenger-league-season-5"
+},
+"170e610685": {
+"pl": "",
+"tm": "",
+"m": "lynn-vision-vs-chinggis-warriors-esl-challenger-league-seaso"
+},
+"81b445d608": {
+"pl": "",
+"tm": "",
+"m": "lynn-vision-vs-chinggis-warriors-esl-challenger-league-seaso"
+},
+"9d89e92646": {
+"pl": "",
+"tm": "",
+"m": "lynn-vision-vs-chinggis-warriors-esl-challenger-league-seaso"
+},
+"7941b287cb": {
+"pl": "",
+"tm": "",
+"m": "lynn-vision-vs-chinggis-warriors-esl-challenger-league-seaso"
+},
+"e591d993c9": {
+"pl": "",
+"tm": "",
+"m": "1337-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"aaaf6a9a76": {
+"pl": "",
+"tm": "",
+"m": "1337-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"d736fea086": {
+"pl": "",
+"tm": "",
+"m": "1337-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"1c556651f5": {
+"pl": "",
+"tm": "",
+"m": "1337-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"ecd77f292f": {
+"pl": "",
+"tm": "",
+"m": "1337-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"ef1786de70": {
+"pl": "",
+"tm": "",
+"m": "1337-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"1fcb57bb5b": {
+"pl": "",
+"tm": "",
+"m": "without-a-roof-vs-last-dance-us-frag-university-2026"
+},
+"2ae1871f61": {
+"pl": "",
+"tm": "",
+"m": "without-a-roof-vs-last-dance-us-frag-university-2026"
+},
+"176cc4d0c6": {
+"pl": "",
+"tm": "",
+"m": "without-a-roof-vs-last-dance-us-frag-university-2026"
+},
+"e1440a2410": {
+"pl": "",
+"tm": "",
+"m": "without-a-roof-vs-last-dance-us-frag-university-2026"
+},
+"497f96d981": {
+"pl": "",
+"tm": "",
+"m": "without-a-roof-vs-last-dance-us-frag-university-2026"
+},
+"c15e9f6f89": {
+"pl": "",
+"tm": "",
+"m": "without-a-roof-vs-last-dance-us-frag-university-2026"
+},
+"1926b3737d": {
+"pl": "",
+"tm": "",
+"m": "without-a-roof-vs-last-dance-us-frag-university-2026"
+},
+"ac5875f104": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fortress-nodwin-clutch-series-13-closed-qualifier"
+},
+"26efbc4438": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fortress-nodwin-clutch-series-13-closed-qualifier"
+},
+"08ed0f93c0": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fortress-nodwin-clutch-series-13-closed-qualifier"
+},
+"0fd825aa55": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fortress-nodwin-clutch-series-13-closed-qualifier"
+},
+"ad3d17212b": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fortress-nodwin-clutch-series-13-closed-qualifier"
+},
+"0813565ead": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fortress-nodwin-clutch-series-13-closed-qualifier"
+},
+"527c1c840a": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fortress-nodwin-clutch-series-13-closed-qualifier"
+},
+"799512b52b": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fortress-nodwin-clutch-series-13-closed-qualifier"
+},
+"72b1f362b2": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fortress-nodwin-clutch-series-13-closed-qualifier"
+},
+"7385a384bf": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"ee53f1c96a": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"8e6279bed3": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"06f6e28316": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"d9b3b6e947": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"84473e191f": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"a508384bd1": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"56a4a621a0": {
+"pl": "",
+"tm": "",
+"m": "g2-ares-vs-sinqu-roman-imperium-cup-ix"
+},
+"0bc9c77948": {
+"pl": "",
+"tm": "",
+"m": "g2-ares-vs-sinqu-roman-imperium-cup-ix"
+},
+"5405bf3d5a": {
+"pl": "",
+"tm": "",
+"m": "g2-ares-vs-sinqu-roman-imperium-cup-ix"
+},
+"b484d64d0d": {
+"pl": "",
+"tm": "",
+"m": "g2-ares-vs-sinqu-roman-imperium-cup-ix"
+},
+"f0aa3d94dd": {
+"pl": "",
+"tm": "",
+"m": "g2-ares-vs-sinqu-roman-imperium-cup-ix"
+},
+"96cccf77a8": {
+"pl": "",
+"tm": "",
+"m": "megoshort-vs-noir-verse-cct-2026-europe-series-11-closed-qua"
+},
+"47ffbe1e0f": {
+"pl": "",
+"tm": "",
+"m": "megoshort-vs-noir-verse-cct-2026-europe-series-11-closed-qua"
+},
+"9dc81e7309": {
+"pl": "",
+"tm": "",
+"m": "alter-ego-vs-vitalem-aerem-esl-challenger-league-season-52-a"
+},
+"d387327c3e": {
+"pl": "",
+"tm": "",
+"m": "alter-ego-vs-vitalem-aerem-esl-challenger-league-season-52-a"
+},
+"47e47f93b6": {
+"pl": "",
+"tm": "",
+"m": "alter-ego-vs-vitalem-aerem-esl-challenger-league-season-52-a"
+},
+"6329451365": {
+"pl": "",
+"tm": "",
+"m": "alter-ego-vs-vitalem-aerem-esl-challenger-league-season-52-a"
+},
+"e516bb083b": {
+"pl": "",
+"tm": "",
+"m": "alter-ego-vs-vitalem-aerem-esl-challenger-league-season-52-a"
+},
+"221f1aa193": {
+"pl": "",
+"tm": "",
+"m": "alter-ego-vs-vitalem-aerem-esl-challenger-league-season-52-a"
+},
+"2287c2c886": {
+"pl": "",
+"tm": "",
+"m": "alter-ego-vs-vitalem-aerem-esl-challenger-league-season-52-a"
+},
+"ac050951da": {
+"pl": "",
+"tm": "",
+"m": "alter-ego-vs-vitalem-aerem-esl-challenger-league-season-52-a"
+},
+"ec6f5e4dbe": {
+"pl": "",
+"tm": "",
+"m": "nexvoid-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"fa5d225507": {
+"pl": "",
+"tm": "",
+"m": "nexvoid-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"b2d9671f62": {
+"pl": "",
+"tm": "",
+"m": "nexvoid-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"9938acdad4": {
+"pl": "",
+"tm": "",
+"m": "nexvoid-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"d16f3832db": {
+"pl": "",
+"tm": "",
+"m": "nexvoid-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"6edbd52aa5": {
+"pl": "",
+"tm": "",
+"m": "nexvoid-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"5683442f73": {
+"pl": "",
+"tm": "",
+"m": "6666-vs-benched-gods-nodwin-clutch-series-13-closed-qualifie"
+},
+"e7098060b8": {
+"pl": "",
+"tm": "",
+"m": "6666-vs-benched-gods-nodwin-clutch-series-13-closed-qualifie"
+},
+"5f6118e62f": {
+"pl": "",
+"tm": "",
+"m": "6666-vs-benched-gods-nodwin-clutch-series-13-closed-qualifie"
+},
+"a9cca44d02": {
+"pl": "",
+"tm": "",
+"m": "6666-vs-benched-gods-nodwin-clutch-series-13-closed-qualifie"
+},
+"1e029a6903": {
+"pl": "",
+"tm": "",
+"m": "6666-vs-benched-gods-nodwin-clutch-series-13-closed-qualifie"
+},
+"97baf067d4": {
+"pl": "",
+"tm": "",
+"m": "kzg-vs-bgns-orange-anzc-locals-brisbane-2026-season-2"
+},
+"20d0e36963": {
+"pl": "",
+"tm": "",
+"m": "kzg-vs-bgns-orange-anzc-locals-brisbane-2026-season-2"
+},
+"74792d6207": {
+"pl": "",
+"tm": "",
+"m": "kzg-vs-bgns-orange-anzc-locals-brisbane-2026-season-2"
+},
+"4b189b9896": {
+"pl": "",
+"tm": "",
+"m": "kzg-vs-bgns-orange-anzc-locals-brisbane-2026-season-2"
+},
+"3237ffdf0a": {
+"pl": "",
+"tm": "",
+"m": "just-players-vs-misa-nodwin-clutch-series-13-closed-qualifie"
+},
+"488f54052b": {
+"pl": "",
+"tm": "",
+"m": "just-players-vs-misa-nodwin-clutch-series-13-closed-qualifie"
+},
+"cff9503ee0": {
+"pl": "",
+"tm": "",
+"m": "just-players-vs-misa-nodwin-clutch-series-13-closed-qualifie"
+},
+"62b22cb8b8": {
+"pl": "",
+"tm": "",
+"m": "just-players-vs-misa-nodwin-clutch-series-13-closed-qualifie"
+},
+"6068946e65": {
+"pl": "",
+"tm": "",
+"m": "the-audacity-vs-the-huns-mesa-pro-series-fall-2026"
+},
+"66b5d7f406": {
+"pl": "",
+"tm": "",
+"m": "the-audacity-vs-the-huns-mesa-pro-series-fall-2026"
+},
+"41f6a1461a": {
+"pl": "",
+"tm": "",
+"m": "the-audacity-vs-the-huns-mesa-pro-series-fall-2026"
+},
+"31ddd47338": {
+"pl": "",
+"tm": "",
+"m": "kaleido-vs-just-swing-esl-challenger-league-season-52-asia-p"
+},
+"6873efb061": {
+"pl": "",
+"tm": "",
+"m": "kaleido-vs-just-swing-esl-challenger-league-season-52-asia-p"
+},
+"5b27890a3f": {
+"pl": "",
+"tm": "",
+"m": "kaleido-vs-just-swing-esl-challenger-league-season-52-asia-p"
+},
+"6f8ad00f62": {
+"pl": "",
+"tm": "",
+"m": "kaleido-vs-just-swing-esl-challenger-league-season-52-asia-p"
+},
+"61a1cf3992": {
+"pl": "",
+"tm": "",
+"m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
+},
+"7b0d86b096": {
+"pl": "",
+"tm": "",
+"m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
+},
+"c568180dce": {
+"pl": "",
+"tm": "",
+"m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
+},
+"86f5c8bd2b": {
+"pl": "",
+"tm": "",
+"m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
+},
+"9565aef41f": {
+"pl": "",
+"tm": "",
+"m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
+},
+"837053b5d4": {
+"pl": "",
+"tm": "",
+"m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
+},
+"a60bc87cbc": {
+"pl": "",
+"tm": "",
+"m": "wbt-vs-pure-roman-imperium-cup-ix"
+},
+"a1dcc57b87": {
+"pl": "",
+"tm": "",
+"m": "wbt-vs-pure-roman-imperium-cup-ix"
+},
+"cb87803c6c": {
+"pl": "",
+"tm": "",
+"m": "wbt-vs-pure-roman-imperium-cup-ix"
+},
+"ea3750e7cb": {
+"pl": "",
+"tm": "",
+"m": "wbt-vs-pure-roman-imperium-cup-ix"
+},
+"3696ae6707": {
+"pl": "",
+"tm": "",
+"m": "gothic-vs-lph-nodwin-clutch-series-13-closed-qualifier"
+},
+"724a77475f": {
+"pl": "",
+"tm": "",
+"m": "gothic-vs-lph-nodwin-clutch-series-13-closed-qualifier"
+},
+"cc14977119": {
+"pl": "",
+"tm": "",
+"m": "gothic-vs-lph-nodwin-clutch-series-13-closed-qualifier"
+},
+"3cd8967e69": {
+"pl": "",
+"tm": "",
+"m": "the-huns-vs-alter-ego-esl-challenger-league-season-52-asia-p"
+},
+"6eb0a8fb8e": {
+"pl": "",
+"tm": "",
+"m": "the-huns-vs-alter-ego-esl-challenger-league-season-52-asia-p"
+},
+"90fa6434a4": {
+"pl": "",
+"tm": "",
+"m": "the-huns-vs-alter-ego-esl-challenger-league-season-52-asia-p"
+},
+"9b0ce37f90": {
+"pl": "",
+"tm": "",
+"m": "the-huns-vs-alter-ego-esl-challenger-league-season-52-asia-p"
+},
+"43637c1add": {
+"pl": "",
+"tm": "",
+"m": "the-huns-vs-alter-ego-esl-challenger-league-season-52-asia-p"
+},
+"f8de60b7f3": {
+"pl": "",
+"tm": "",
+"m": "the-huns-vs-alter-ego-esl-challenger-league-season-52-asia-p"
+},
+"4bc5ce45e1": {
+"pl": "",
+"tm": "",
+"m": "the-huns-vs-alter-ego-esl-challenger-league-season-52-asia-p"
+},
+"2eec33712e": {
+"pl": "",
+"tm": "",
+"m": "the-huns-vs-alter-ego-esl-challenger-league-season-52-asia-p"
+},
+"be7d0d8d6f": {
+"pl": "",
+"tm": "",
+"m": "new-legends-vs-wanted-goons-esl-challenger-league-season-52-"
+},
+"49901fad0d": {
+"pl": "",
+"tm": "",
+"m": "new-legends-vs-wanted-goons-esl-challenger-league-season-52-"
+},
+"31871aef99": {
+"pl": "",
+"tm": "",
+"m": "new-legends-vs-wanted-goons-esl-challenger-league-season-52-"
+},
+"9bafe3fb5a": {
+"pl": "",
+"tm": "",
+"m": "new-legends-vs-wanted-goons-esl-challenger-league-season-52-"
+},
+"7b4053d855": {
+"pl": "",
+"tm": "",
+"m": "new-legends-vs-wanted-goons-esl-challenger-league-season-52-"
+},
+"8ecc6a8cf2": {
+"pl": "",
+"tm": "",
+"m": "new-legends-vs-wanted-goons-esl-challenger-league-season-52-"
+},
+"14b8e0d41b": {
+"pl": "",
+"tm": "",
+"m": "misa-vs-6666-nodwin-clutch-series-13-closed-qualifier"
+},
+"1a348b359f": {
+"pl": "",
+"tm": "",
+"m": "misa-vs-6666-nodwin-clutch-series-13-closed-qualifier"
+},
+"d20f82182c": {
+"pl": "",
+"tm": "",
+"m": "misa-vs-6666-nodwin-clutch-series-13-closed-qualifier"
+},
+"95d5fac755": {
+"pl": "",
+"tm": "",
+"m": "misa-vs-6666-nodwin-clutch-series-13-closed-qualifier"
+},
+"a6661c20b7": {
+"pl": "",
+"tm": "",
+"m": "misa-vs-6666-nodwin-clutch-series-13-closed-qualifier"
+},
+"4df9254feb": {
+"pl": "",
+"tm": "",
+"m": "fnatic-vs-phantom-1win-private-club-season-2-closed-qualifie"
+},
+"5ce7085422": {
+"pl": "",
+"tm": "",
+"m": "fnatic-vs-phantom-1win-private-club-season-2-closed-qualifie"
+},
+"b50a3d9c4d": {
+"pl": "",
+"tm": "",
+"m": "fnatic-vs-phantom-1win-private-club-season-2-closed-qualifie"
+},
+"6529e86707": {
+"pl": "",
+"tm": "",
+"m": "just-players-vs-benched-gods-nodwin-clutch-series-13-closed-"
+},
+"c5594fa27e": {
+"pl": "",
+"tm": "",
+"m": "just-players-vs-benched-gods-nodwin-clutch-series-13-closed-"
+},
+"c9d7e7d021": {
+"pl": "",
+"tm": "",
+"m": "just-players-vs-benched-gods-nodwin-clutch-series-13-closed-"
+},
+"1d15ff2985": {
+"pl": "",
+"tm": "",
+"m": "just-players-vs-benched-gods-nodwin-clutch-series-13-closed-"
+},
+"5c93ff9e4c": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"27dbb9875c": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"1000189739": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"351d629357": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"8eef31ee4f": {
+"pl": "",
+"tm": "",
+"m": "wbt-vs-infinite-roman-imperium-cup-ix"
+},
+"89dce336d3": {
+"pl": "",
+"tm": "",
+"m": "wbt-vs-infinite-roman-imperium-cup-ix"
+},
+"6a84220e35": {
+"pl": "",
+"tm": "",
+"m": "elusive-vs-marsborne-frag-university-2026"
+},
+"68fea8a408": {
+"pl": "",
+"tm": "",
+"m": "elusive-vs-marsborne-frag-university-2026"
+},
+"476bdfeab2": {
+"pl": "",
+"tm": "",
+"m": "infinite-vs-g2-ares-roman-imperium-cup-ix"
+},
+"364292c652": {
+"pl": "",
+"tm": "",
+"m": "infinite-vs-g2-ares-roman-imperium-cup-ix"
+},
+"acadf370a8": {
+"pl": "",
+"tm": "",
+"m": "infinite-vs-g2-ares-roman-imperium-cup-ix"
+},
+"9faf2a3433": {
+"pl": "",
+"tm": "",
+"m": "infinite-vs-g2-ares-roman-imperium-cup-ix"
+},
+"c6782e9677": {
+"pl": "",
+"tm": "",
+"m": "sangal-vs-pure-roman-imperium-cup-ix"
+},
+"ce784977e9": {
+"pl": "",
+"tm": "",
+"m": "holy-cannoli-vs-unreal-nightmare-frag-university-2026"
+},
+"344bb2be64": {
+"pl": "",
+"tm": "",
+"m": "holy-cannoli-vs-unreal-nightmare-frag-university-2026"
+},
+"709c19f754": {
+"pl": "",
+"tm": "",
+"m": "holy-cannoli-vs-unreal-nightmare-frag-university-2026"
+},
+"47298bf6e6": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"3b5dee68f0": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"db241e7b66": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"9a8696eb65": {
+"pl": "",
+"tm": "",
+"m": "misa-vs-azuolas-nodwin-clutch-series-13-closed-qualifier"
+},
+"2b70c30031": {
+"pl": "",
+"tm": "",
+"m": "wbt-academy-vs-saw-youngsters-cct-2026-europe-series-11-clos"
+},
+"594d967772": {
+"pl": "",
+"tm": "",
+"m": "wbt-academy-vs-saw-youngsters-cct-2026-europe-series-11-clos"
+},
+"106dbae9b5": {
+"pl": "",
+"tm": "",
+"m": "wbt-academy-vs-saw-youngsters-cct-2026-europe-series-11-clos"
+},
+"5b5fbb8d72": {
+"pl": "",
+"tm": "",
+"m": "wbt-academy-vs-saw-youngsters-cct-2026-europe-series-11-clos"
+},
+"fbe6a8a122": {
+"pl": "",
+"tm": "",
+"m": "wbt-academy-vs-saw-youngsters-cct-2026-europe-series-11-clos"
+},
+"288b5606c6": {
+"pl": "",
+"tm": "",
+"m": "pure-vs-orion-wanderers-roman-imperium-cup-ix"
+},
+"f63777dcf0": {
+"pl": "",
+"tm": "",
+"m": "pure-vs-orion-wanderers-roman-imperium-cup-ix"
+},
+"ad7296ea3d": {
+"pl": "",
+"tm": "",
+"m": "pure-vs-orion-wanderers-roman-imperium-cup-ix"
+},
+"3b4e39f3e6": {
+"pl": "",
+"tm": "",
+"m": "pure-vs-orion-wanderers-roman-imperium-cup-ix"
+},
+"e796912978": {
+"pl": "",
+"tm": "",
+"m": "the-unit-vs-nas-esl-challenger-league-season-52-asia-pacific"
+},
+"9ef49e95e8": {
+"pl": "",
+"tm": "",
+"m": "the-unit-vs-nas-esl-challenger-league-season-52-asia-pacific"
+},
+"cee9fcee3e": {
+"pl": "",
+"tm": "",
+"m": "empire-vs-regain-esl-challenger-league-season-52-north-ameri"
+},
+"78760c7317": {
+"pl": "",
+"tm": "",
+"m": "empire-vs-regain-esl-challenger-league-season-52-north-ameri"
+},
+"cb9cc41e28": {
+"pl": "",
+"tm": "",
+"m": "empire-vs-regain-esl-challenger-league-season-52-north-ameri"
 }
 }
