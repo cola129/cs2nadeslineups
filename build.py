@@ -399,6 +399,9 @@ def finalize():
             lu.pop("ex", None); lu.pop("pcmd", None)
             if os.path.exists(os.path.join(OUT, "renders", m, lu["id"] + ".jpg")): lu["rnd"] = 1
             else: lu.pop("rnd", None)
+        # броски без картинки в точках, где картинка уже есть, не показываем
+        framed0 = {l["g"] for l in M["lineups"] if l.get("img")}
+        M["lineups"] = [l for l in M["lineups"] if l.get("img") or l["g"] not in framed0]
         total += len(M["lineups"])
         groups = M["groups"]
         framed = {l["g"] for l in M["lineups"] if l.get("img")}
