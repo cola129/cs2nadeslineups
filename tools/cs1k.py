@@ -99,18 +99,20 @@ def extract(m):
                 continue
             if isinstance(s1, pd.DataFrame): s1 = s1.iloc[0]
             if isinstance(s9, pd.DataFrame): s9 = s9.iloc[0]
+            nz = lambda v, d=0: d if v is None or pd.isna(v) else v
+            if any(pd.isna(s1[c]) for c in ("pos_x", "pos_y", "pos_z", "pitch", "yaw")): continue
             x, y, z = float(s1["pos_x"]), float(s1["pos_y"]), float(s1["pos_z"])
-            jump = not bool(s1["grounded"])
-            speed = math.hypot(float(s1["vel_x"] or 0), float(s1["vel_y"] or 0))
+            jump = not bool(nz(s1["grounded"], True))
+            speed = math.hypot(float(nz(s1["vel_x"])), float(nz(s1["vel_y"])))
             lp = ""
             if len(SP):
                 dd = np.sum((SP - np.array([lx, ly, lz], float)) ** 2 * np.array([1, 1, 4]), axis=1); j = int(np.argmin(dd))
                 if dd[j] < 400 ** 2: lp = SN[j]
-            team = int(s1["team_num"] or 0)
+            team = int(nz(s1["team_num"]))
             out.append({"t": ty, "s": "T" if team == 2 else "CT" if team == 3 else "", "pl": f"игрок {pid + 1}", "tm": "", "mt": mt,
                         "p": [round(x, 1), round(y, 1), round(z, 1)], "a": [round(float(s1["pitch"]), 2), round(float(s1["yaw"]), 2)],
                         "j": int(jump), "v": int(speed), "l": [round(float(lx)), round(float(ly)), round(float(lz))],
-                        "fp": str(s1["last_place_name"] or ""), "lp": lp, "tk": tk, "pid": pid, "rd": int(e["round_idx"])})
+                        "fp": str(nz(s1["last_place_name"], "")), "lp": lp, "tk": tk, "pid": pid, "rd": int(e["round_idx"])})
         data["matches"][key] = {"y": "2026", "id": 0, "n": slug, "e": "CS-1K", "throws": out}
         print(f"  {slug[:60]}: {len(out)} бросков")
         json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
