@@ -5033,5 +5033,405 @@
 "pl": "MagnumZ",
 "tm": "BMZ",
 "m": "nexvoid-vs-bmz-m2-inferno"
+},
+"b3b7a5fcce": {
+"pl": "dgt",
+"tm": "",
+"m": "fake-do-biru-vs-9z-m1-inferno"
+},
+"f130c7dd33": {
+"pl": "mezii",
+"tm": "Team Vitality",
+"m": "vitality-vs-g2-m2-inferno"
+},
+"ac4135ecef": {
+"pl": "devve",
+"tm": "",
+"m": "100-thieves-vs-magic-m1-inferno"
+},
+"fe25d70628": {
+"pl": "brutmonster",
+"tm": "ex-Zero Tenacity",
+"m": "ex-zero-tenacity-vs-rethink-m2-inferno"
+},
+"9671643d9e": {
+"pl": "nitr0",
+"tm": "NRG",
+"m": "nrg-vs-legacy-m2-inferno"
+},
+"7a28aecb7b": {
+"pl": "lawlkay",
+"tm": "Time Waves",
+"m": "mindfreak-vs-time-waves-m1-inferno"
+},
+"2dea76e025": {
+"pl": "BangBangCs",
+"tm": "WAZABI",
+"m": "entropy-vs-wazabi-m1-inferno"
+},
+"14605a5d49": {
+"pl": "soulfly",
+"tm": "Aurora Gaming",
+"m": "natus-vincere-vs-aurora-m1-inferno"
+},
+"0ff94ed606": {
+"pl": "Swisher",
+"tm": "M80",
+"m": "m80-vs-alliance-m2-inferno"
+},
+"4608832eab": {
+"pl": "n1ssim",
+"tm": "LEGACY",
+"m": "nrg-vs-legacy-m2-inferno"
+},
+"33f9320acf": {
+"pl": "mezii",
+"tm": "Team Vitality",
+"m": "vitality-vs-g2-m2-inferno"
+},
+"adfc7a8b16": {
+"pl": "insani",
+"tm": "MIBR",
+"m": "legacy-vs-mibr-m1-inferno"
+},
+"690e1f7ab3": {
+"pl": "Duplicate",
+"tm": "LAGUNA",
+"m": "laguna-vs-entropy-m3-inferno"
+},
+"def6581b4c": {
+"pl": "m0vski",
+"tm": "WAZABI",
+"m": "entropy-vs-wazabi-m1-inferno"
+},
+"591e66a46c": {
+"pl": "MATYS",
+"tm": "G2 Esports",
+"m": "vitality-vs-g2-m2-inferno"
+},
+"3ffa9a731d": {
+"pl": "Bizarre666",
+"tm": "",
+"m": "lag-vs-ba-2-m2-inferno"
+},
+"ff002bf036": {
+"pl": "T0rby",
+"tm": "ClayMakers Reborn",
+"m": "empire-vs-claymakers-m2-inferno"
+},
+"51b554d240": {
+"pl": "SunPayus",
+"tm": "G2 Esports",
+"m": "vitality-vs-g2-m2-inferno"
+},
+"af5e2684c9": {
+"pl": "zweih",
+"tm": "PARIVISION",
+"m": "parivision-vs-3dmax-m1-inferno"
+},
+"9e28f07f2a": {
+"pl": "Fuzenko",
+"tm": "regain",
+"m": "incontrol-vs-regain-m2-inferno"
+},
+"606c4f500b": {
+"pl": "Maka",
+"tm": "3DMAX",
+"m": "parivision-vs-3dmax-m1-inferno"
+},
+"91e0819dc6": {
+"pl": "npl",
+"tm": "B8 Esports",
+"m": "falcons-force-vs-b8-m1-inferno"
+},
+"90921b0632": {
+"pl": "Sandman",
+"tm": "LAG Gaming",
+"m": "incontrol-vs-lag-m2-inferno"
+},
+"8000bd7699": {
+"pl": "rekonz",
+"tm": "Rooster",
+"m": "rooster-vs-abyssal-m1-inferno"
+},
+"c464ae3ba1": {
+"pl": "Beastman",
+"tm": "Beyond Limits",
+"m": "oatzu-s-hips-vs-beyond-limits-m2-inferno"
+},
+"bbfeebc92f": {
+"pl": "npl",
+"tm": "B8 Esports",
+"m": "falcons-force-vs-b8-m1-inferno"
+},
+"b8ac0d3e91": {
+"pl": "Damsi",
+"tm": "SASHI Academy",
+"m": "aab-vs-sashi-academy-m2-inferno"
+},
+"0e40b68d2a": {
+"pl": "flameZ",
+"tm": "Team Vitality",
+"m": "vitality-vs-g2-m2-inferno"
+},
+"40bd826165": {
+"pl": "mo0N",
+"tm": "magic",
+"m": "magic-vs-drama-m1-inferno"
+},
+"3e87eb15c6": {
+"pl": "ju1ces",
+"tm": "Rooster",
+"m": "rooster-vs-abyssal-m1-inferno"
+},
+"31b6b1c426": {
+"pl": "jBa",
+"tm": "M80",
+"m": "m80-vs-aurora-m1-inferno"
+},
+"731fe65c15": {
+"pl": "Sandman",
+"tm": "Lifes A Game",
+"m": "lag-vs-empire-m2-inferno"
+},
+"0c6b76918b": {
+"pl": "Kezza",
+"tm": "Time Waves",
+"m": "time-waves-vs-ding-cuts-m2-inferno"
+},
+"605c91d952": {
+"pl": "miwo",
+"tm": "Drama Esports",
+"m": "infinite-vs-drama-m2-inferno"
+},
+"2110f4572d": {
+"pl": "Lucky",
+"tm": "3DMAX",
+"m": "parivision-vs-3dmax-m1-inferno"
+},
+"ab5275a0ce": {
+"pl": "Kezza",
+"tm": "Time Waves",
+"m": "time-waves-vs-ding-cuts-m2-inferno"
+},
+"8f51245cd6": {
+"pl": "k1slll",
+"tm": "eLITenergy",
+"m": "rune-eaters-vs-elitenergy-m1-inferno"
+},
+"13d90cab19": {
+"pl": "Bruninho",
+"tm": "paiN Academy",
+"m": "r2-vs-pain-academy-m3-inferno"
+},
+"a17f8e8c87": {
+"pl": "Sonic",
+"tm": "NRG",
+"m": "nrg-vs-legacy-m2-inferno"
+},
+"3a26465da1": {
+"pl": "Rulik",
+"tm": "ClayMakers Reborn",
+"m": "empire-vs-claymakers-m2-inferno"
+},
+"d69875db0b": {
+"pl": "brutmonster",
+"tm": "ex-Zero Tenacity",
+"m": "ex-zero-tenacity-vs-rethink-m2-inferno"
+},
+"18486832c2": {
+"pl": "cJdAK1nG",
+"tm": "",
+"m": "farmville-vs-fisher-college-m2-inferno"
+},
+"b4c81761ad": {
+"pl": "Mol011",
+"tm": "SASHI Academy",
+"m": "aab-vs-sashi-academy-m2-inferno"
+},
+"f8d7b06d63": {
+"pl": "tENZYMd",
+"tm": "",
+"m": "100-thieves-vs-magic-m1-inferno"
+},
+"6fa8dea3fb": {
+"pl": "Jame",
+"tm": "PARIVISION",
+"m": "parivision-vs-fokus-m2-inferno"
+},
+"f56afaf459": {
+"pl": "fxre",
+"tm": "Zomblers CS",
+"m": "zomblers-vs-incontrol-m1-inferno"
+},
+"e3c1f08172": {
+"pl": "HOLY",
+"tm": "HEROIC Academy",
+"m": "heroic-academy-vs-lilmix-m1-inferno"
+},
+"137dcd042d": {
+"pl": "nota",
+"tm": "PARIVISION",
+"m": "parivision-vs-fokus-m2-inferno"
+},
+"232405b4cb": {
+"pl": "Aleksib",
+"tm": "Natus Vincere",
+"m": "b8-vs-natus-vincere-m2-inferno"
+},
+"65ab556a85": {
+"pl": "ray5ive",
+"tm": "ASTRAL",
+"m": "astral-vs-rottweilers-m2-inferno"
+},
+"9400057369": {
+"pl": "gadfly",
+"tm": "girl kissers",
+"m": "incontrol-vs-girl-kissers-m1-inferno"
+},
+"32672e7137": {
+"pl": "Lucky",
+"tm": "3DMAX",
+"m": "g2-vs-3dmax-m1-inferno"
+},
+"3615937d89": {
+"pl": "AZUWU",
+"tm": "Monte Esports",
+"m": "monte-vs-m80-m1-inferno"
+},
+"93c7c3fa09": {
+"pl": "tutehen",
+"tm": "R2",
+"m": "r2-vs-pain-academy-m3-inferno"
+},
+"daf7ff3711": {
+"pl": "OCEANA",
+"tm": "NEXVOID",
+"m": "nexvoid-vs-bmz-m2-inferno"
+},
+"7efabba53c": {
+"pl": "Harbor",
+"tm": "Time Waves",
+"m": "time-waves-vs-ding-cuts-m2-inferno"
+},
+"1af77e0250": {
+"pl": "RoberttMP",
+"tm": "AIMCLUB",
+"m": "adn-vs-aimclub-m2-inferno"
+},
+"9cdc5984ad": {
+"pl": "apocdud",
+"tm": "Ground Zero",
+"m": "ground-zero-vs-abyssal-m2-inferno"
+},
+"b8611f3dce": {
+"pl": "dottie",
+"tm": "Entropy",
+"m": "entropy-vs-wazabi-m1-inferno"
+},
+"e213e8b6e9": {
+"pl": "Maka",
+"tm": "3DMAX",
+"m": "g2-vs-3dmax-m1-inferno"
+},
+"8c658f4c17": {
+"pl": "fxre",
+"tm": "Zomblers CS",
+"m": "zomblers-vs-incontrol-m1-inferno"
+},
+"20a5b4991c": {
+"pl": "AbbyDog",
+"tm": "Memeories",
+"m": "memeories-vs-beyond-limits-m1-inferno"
+},
+"51bb3c3fa1": {
+"pl": "doto",
+"tm": "HEROIC Academy",
+"m": "heroic-academy-vs-lilmix-m1-inferno"
+},
+"c6429d3771": {
+"pl": "Salazar_9",
+"tm": "Ursa",
+"m": "tnt-vs-ursa-m3-inferno"
+},
+"c3c36a4038": {
+"pl": "Damsi",
+"tm": "SASHI Academy",
+"m": "aab-vs-sashi-academy-m2-inferno"
+},
+"104668d435": {
+"pl": "mason",
+"tm": "Akimbo",
+"m": "akimbo-vs-regain-m2-inferno"
+},
+"65b50d2655": {
+"pl": "Kermi",
+"tm": "F5",
+"m": "incontrol-vs-f5-m2-inferno"
+},
+"587956fa92": {
+"pl": "foggers",
+"tm": "Abyssal",
+"m": "ground-zero-vs-abyssal-m2-inferno"
+},
+"34ad1aa01f": {
+"pl": "kyousuke",
+"tm": "Team Falcons",
+"m": "3dmax-vs-falcons-m1-inferno"
+},
+"389eec7d23": {
+"pl": "volt",
+"tm": "FOKUS",
+"m": "parivision-vs-fokus-m2-inferno"
+},
+"0fb758bcfd": {
+"pl": "KSCERATO",
+"tm": "FURIA",
+"m": "furia-vs-passion-ua-m1-inferno"
+},
+"c4339cf802": {
+"pl": "HooXi",
+"tm": "Astralis",
+"m": "astralis-vs-eyeballers-m3-inferno"
+},
+"7039e9813a": {
+"pl": "Aleksib",
+"tm": "Natus Vincere",
+"m": "natus-vincere-vs-aurora-m1-inferno"
+},
+"be054dced2": {
+"pl": "BAGEL",
+"tm": "Team Empire",
+"m": "lag-vs-empire-m1-inferno"
+},
+"2be6145339": {
+"pl": "YEKINDAR",
+"tm": "FURIA",
+"m": "furia-vs-passion-ua-m1-inferno"
+},
+"9acd7981af": {
+"pl": "BlNGB0NG",
+"tm": "BOJONG",
+"m": "bojong-vs-kuusamo-m1-inferno"
+},
+"78f150a3e1": {
+"pl": "ivz",
+"tm": "ShindeN",
+"m": "lp-vs-shinden-m3-inferno"
+},
+"dc8ad517be": {
+"pl": "zen",
+"tm": "Lilmix",
+"m": "lilmix-vs-rune-eaters-m1-inferno"
+},
+"96197296f6": {
+"pl": "N2o",
+"tm": "Akimbo",
+"m": "farmville-vs-akimbo-m1-inferno"
+},
+"a562be5470": {
+"pl": "Graviti",
+"tm": "3DMAX",
+"m": "parivision-vs-3dmax-m1-inferno"
 }
 }
