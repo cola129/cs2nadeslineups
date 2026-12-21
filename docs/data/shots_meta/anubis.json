@@ -139,11 +139,6 @@
 "tm": "ALKA",
 "m": "keyd-stars-vs-alka-m1-anubis"
 },
-"ee69295361": {
-"pl": "xelex",
-"tm": "MOUZ NXT",
-"m": "mouz-nxt-vs-aimclub-m2-anubis"
-},
 "db7a42a0fd": {
 "pl": "kumao",
 "tm": "Rune Eaters",
@@ -173,11 +168,6 @@
 "pl": "alex",
 "tm": "Gentle Mates",
 "m": "9ine-vs-gentle-mates-m1-anubis"
-},
-"135dacf843": {
-"pl": "senka",
-"tm": "Nuclear TigeRES",
-"m": "nuclear-tigeres-vs-lavked-m2-anubis"
 },
 "3088d571f1": {
 "pl": "MaiL09",
@@ -344,11 +334,6 @@
 "tm": "TRICKED Esport",
 "m": "basement-boys-vs-tricked-m2-anubis"
 },
-"9d9692a55a": {
-"pl": "SENER1",
-"tm": "MANA",
-"m": "mana-vs-tnt-m1-anubis"
-},
 "9b020ce950": {
 "pl": "Miszary",
 "tm": "BORING PLAYERS",
@@ -368,11 +353,6 @@
 "pl": "tomate",
 "tm": "Galorys",
 "m": "marsborne-vs-galorys-m1-anubis"
-},
-"89537db623": {
-"pl": "Boye",
-"tm": "TRICKED Esport",
-"m": "basement-boys-vs-tricked-m2-anubis"
 },
 "4b0599d1e6": {
 "pl": "blaze999",
@@ -444,11 +424,6 @@
 "tm": "TNT",
 "m": "tnt-vs-rethink-m2-anubis"
 },
-"6389c12ff9": {
-"pl": "sunk64",
-"tm": "team mouse",
-"m": "farmville-vs-mouse-m2-anubis"
-},
 "17be57c157": {
 "pl": "2Panic",
 "tm": "team mouse",
@@ -468,11 +443,6 @@
 "pl": "djay",
 "tm": "Lifes A Game",
 "m": "lag-vs-empire-m2-anubis"
-},
-"ee43c6a2b2": {
-"pl": "nython",
-"tm": "Galorys",
-"m": "marsborne-vs-galorys-m1-anubis"
 },
 "c6a5b50eda": {
 "pl": "vinaab3AST",
@@ -814,11 +784,6 @@
 "tm": "Gentle Mates",
 "m": "9ine-vs-gentle-mates-m1-anubis"
 },
-"d6c262f780": {
-"pl": "MistR",
-"tm": "Sashi",
-"m": "eternal-fire-vs-sashi-m1-anubis"
-},
 "6d64c2c01c": {
 "pl": "twist",
 "tm": "Alliance",
@@ -944,11 +909,6 @@
 "tm": "TNT",
 "m": "mana-vs-tnt-m1-anubis"
 },
-"e6379ead1e": {
-"pl": "K1-FiDa",
-"tm": "UNiTY esports",
-"m": "unity-vs-g2-ares-m1-anubis"
-},
 "7ba4b0b4a4": {
 "pl": "vision",
 "tm": "",
@@ -988,11 +948,6 @@
 "pl": "rigoN",
 "tm": "Eternal Fire",
 "m": "eternal-fire-vs-sashi-m1-anubis"
-},
-"142413ee5e": {
-"pl": "AZUWU",
-"tm": "Monte Esports",
-"m": "alliance-vs-monte-m1-anubis"
 },
 "188fb23c18": {
 "pl": "EMSTAR",
@@ -1089,11 +1044,6 @@
 "tm": "EYEBALLERS",
 "m": "mibr-vs-eyeballers-m2-anubis"
 },
-"fe58a3f159": {
-"pl": "Boye",
-"tm": "TRICKED Esport",
-"m": "basement-boys-vs-tricked-m2-anubis"
-},
 "8b119699e8": {
 "pl": "jolts",
 "tm": "team mouse",
@@ -1134,11 +1084,6 @@
 "tm": "Passion UA",
 "m": "monte-vs-passion-ua-m1-anubis"
 },
-"c0e816537f": {
-"pl": "DYLAN",
-"tm": "team mouse",
-"m": "girl-kissers-vs-mouse-m1-anubis"
-},
 "4ecdada68c": {
 "pl": "Ayteel",
 "tm": "Phantom Academy",
@@ -1158,11 +1103,6 @@
 "pl": "Senzu",
 "tm": "Passion UA",
 "m": "passion-ua-vs-tricked-m3-anubis"
-},
-"9cc8ae5c8a": {
-"pl": "Gizmy",
-"tm": "Monte Esports",
-"m": "monte-vs-passion-ua-m1-anubis"
 },
 "c5067c2612": {
 "pl": "Tauson",
@@ -1188,11 +1128,6 @@
 "pl": "kevin",
 "tm": "girl kissers",
 "m": "girl-kissers-vs-mouse-m1-anubis"
-},
-"ddc1456fe1": {
-"pl": "nafany",
-"tm": "TDK",
-"m": "tdk-vs-oxuji-m2-anubis"
 },
 "f3f0d4f6b3": {
 "pl": "Marro",
@@ -1264,11 +1199,6 @@
 "tm": "FAVBET",
 "m": "favbet-vs-esc-m3-anubis"
 },
-"17bc74c3dd": {
-"pl": "AZUWU",
-"tm": "Monte Esports",
-"m": "monte-vs-passion-ua-m1-anubis"
-},
 "5ca7091bb3": {
 "pl": "Erkast",
 "tm": "NEXVOID",
@@ -1298,11 +1228,6 @@
 "pl": "f3tje",
 "tm": "TNT",
 "m": "mana-vs-tnt-m1-anubis"
-},
-"232679fc74": {
-"pl": "sosya",
-"tm": "BIG EQUIPA",
-"m": "big-equipa-vs-the-last-resort-m2-anubis"
 },
 "2df24036ea": {
 "pl": "upE",
@@ -1364,11 +1289,6 @@
 "tm": "AaB esport",
 "m": "aab-vs-sashi-academy-m3-anubis"
 },
-"c1f8f6ee7f": {
-"pl": "puni",
-"tm": "ALKA",
-"m": "pain-vs-alka-m1-anubis"
-},
 "9aa07d6612": {
 "pl": "m0vski",
 "tm": "WAZABI",
@@ -1398,11 +1318,6 @@
 "pl": "atomiksmile",
 "tm": "Clockwork",
 "m": "reign-above-vs-clockwork-m2-anubis"
-},
-"74d269c5f1": {
-"pl": "Nikodeon",
-"tm": "MOUZ NXT",
-"m": "mouz-nxt-vs-aimclub-m2-anubis"
 },
 "9ab8e2ca77": {
 "pl": "Myggis",
@@ -1519,11 +1434,6 @@
 "tm": "AURORA",
 "m": "m80-vs-aurora-m2-anubis"
 },
-"36679ae9c3": {
-"pl": "Xant3r",
-"tm": "TDK",
-"m": "tdk-vs-oxuji-m2-anubis"
-},
 "d99d0adacb": {
 "pl": "ayuki",
 "tm": "Nuclear TigeRES",
@@ -1594,11 +1504,6 @@
 "tm": "Phoenix",
 "m": "outfit-49-vs-reign-above-m1-anubis"
 },
-"b1933cafd5": {
-"pl": "SoLb",
-"tm": "LAVKED",
-"m": "nuclear-tigeres-vs-lavked-m2-anubis"
-},
 "d426b707ae": {
 "pl": "Boye",
 "tm": "TRICKED Esport",
@@ -1609,30 +1514,15 @@
 "tm": "Alliance",
 "m": "alliance-vs-monte-m1-anubis"
 },
-"3e22f7c243": {
-"pl": "raalz",
-"tm": "9INE",
-"m": "9ine-vs-gentle-mates-m1-anubis"
-},
 "0d8707e0ea": {
 "pl": "lucaozy",
 "tm": "Fluxo",
 "m": "red-canids-vs-fluxo-m2-anubis"
 },
-"6c2b029442": {
-"pl": "JT",
-"tm": "Passion UA",
-"m": "passion-ua-vs-alliance-m2-anubis"
-},
 "158636f143": {
 "pl": "jottAAA",
 "tm": "Eternal Fire",
 "m": "eternal-fire-vs-sashi-m1-anubis"
-},
-"d833f9ec75": {
-"pl": "N4xx1s",
-"tm": "Team Eclipse",
-"m": "laguna-vs-eclipse-m3-anubis"
 },
 "e3d3d3c9b1": {
 "pl": "snowJESUS",
@@ -1648,11 +1538,6 @@
 "pl": "djay",
 "tm": "Lifes A Game",
 "m": "lag-vs-empire-m2-anubis"
-},
-"9d06d87399": {
-"pl": "youngswag",
-"tm": "MGLBROS",
-"m": "arcade-vs-mglbros-m1-anubis"
 },
 "c71529d0a7": {
 "pl": "FL4MUS",
@@ -1764,11 +1649,6 @@
 "tm": "TNT",
 "m": "mana-vs-tnt-m1-anubis"
 },
-"f3f8c57296": {
-"pl": "oopee",
-"tm": "CSDIILIT",
-"m": "csdiilit-vs-m1x-ks-m3-anubis"
-},
 "4ab612343d": {
 "pl": "vinaab3AST",
 "tm": "ALKA",
@@ -1793,11 +1673,6 @@
 "pl": "BacHcs",
 "tm": "WAZABI",
 "m": "entropy-vs-wazabi-m1-anubis"
-},
-"2aad5664e1": {
-"pl": "Aaron",
-"tm": "DALUYONG",
-"m": "astral-vs-daluyong-m1-anubis"
 },
 "d1370dacb6": {
 "pl": "Nikodeon",
@@ -1854,11 +1729,6 @@
 "tm": "WAZABI",
 "m": "entropy-vs-wazabi-m1-anubis"
 },
-"dbf6b258cf": {
-"pl": "THOR",
-"tm": "Fisher College",
-"m": "fisher-college-vs-farmville-m1-anubis"
-},
 "fa3d11d700": {
 "pl": "SENER1",
 "tm": "MANA",
@@ -1868,11 +1738,6 @@
 "pl": "RoDfps_",
 "tm": "Charrados",
 "m": "charrados-vs-alka-m1-anubis"
-},
-"0b151c422d": {
-"pl": "n1Xen",
-"tm": "AaB esport",
-"m": "aab-vs-sashi-academy-m3-anubis"
 },
 "2786cf59bd": {
 "pl": "MazeCS",
@@ -1958,5 +1823,140 @@
 "pl": "abbydog",
 "tm": "CHICANERY",
 "m": "chicanery-vs-mouse-m2-anubis"
+},
+"6dbdd2d237": {
+"pl": "nython",
+"tm": "Galorys",
+"m": "marsborne-vs-galorys-m1-anubis"
+},
+"6477b7b72d": {
+"pl": "senka",
+"tm": "Nuclear TigeRES",
+"m": "nuclear-tigeres-vs-lavked-m2-anubis"
+},
+"00219b2921": {
+"pl": "SENER1",
+"tm": "MANA",
+"m": "mana-vs-tnt-m1-anubis"
+},
+"b03186eab0": {
+"pl": "SoLb",
+"tm": "LAVKED",
+"m": "nuclear-tigeres-vs-lavked-m2-anubis"
+},
+"f43e75b97f": {
+"pl": "Boye",
+"tm": "TRICKED Esport",
+"m": "basement-boys-vs-tricked-m2-anubis"
+},
+"3743da2283": {
+"pl": "xelex",
+"tm": "MOUZ NXT",
+"m": "mouz-nxt-vs-aimclub-m2-anubis"
+},
+"3b296fb793": {
+"pl": "Gizmy",
+"tm": "Monte Esports",
+"m": "monte-vs-passion-ua-m1-anubis"
+},
+"72dcf5a8b6": {
+"pl": "raalz",
+"tm": "9INE",
+"m": "9ine-vs-gentle-mates-m1-anubis"
+},
+"08190a65c6": {
+"pl": "JT",
+"tm": "Passion UA",
+"m": "passion-ua-vs-alliance-m2-anubis"
+},
+"9de53bcfbc": {
+"pl": "sosya",
+"tm": "BIG EQUIPA",
+"m": "big-equipa-vs-the-last-resort-m2-anubis"
+},
+"01a95fd9ac": {
+"pl": "N4xx1s",
+"tm": "Team Eclipse",
+"m": "laguna-vs-eclipse-m3-anubis"
+},
+"c6d0d807d7": {
+"pl": "Boye",
+"tm": "TRICKED Esport",
+"m": "basement-boys-vs-tricked-m2-anubis"
+},
+"f0316e9d46": {
+"pl": "youngswag",
+"tm": "MGLBROS",
+"m": "arcade-vs-mglbros-m1-anubis"
+},
+"f161855b63": {
+"pl": "DYLAN",
+"tm": "team mouse",
+"m": "girl-kissers-vs-mouse-m1-anubis"
+},
+"d4b78e0eea": {
+"pl": "MistR",
+"tm": "Sashi",
+"m": "eternal-fire-vs-sashi-m1-anubis"
+},
+"93811ab58e": {
+"pl": "oopee",
+"tm": "CSDIILIT",
+"m": "csdiilit-vs-m1x-ks-m3-anubis"
+},
+"f1e216e042": {
+"pl": "puni",
+"tm": "ALKA",
+"m": "pain-vs-alka-m1-anubis"
+},
+"265cfefce4": {
+"pl": "Aaron",
+"tm": "DALUYONG",
+"m": "astral-vs-daluyong-m1-anubis"
+},
+"cac5f3076b": {
+"pl": "K1-FiDa",
+"tm": "UNiTY esports",
+"m": "unity-vs-g2-ares-m1-anubis"
+},
+"1dd6b053bb": {
+"pl": "Xant3r",
+"tm": "TDK",
+"m": "tdk-vs-oxuji-m2-anubis"
+},
+"56b325a679": {
+"pl": "AZUWU",
+"tm": "Monte Esports",
+"m": "monte-vs-passion-ua-m1-anubis"
+},
+"66f3a8eccf": {
+"pl": "AZUWU",
+"tm": "Monte Esports",
+"m": "alliance-vs-monte-m1-anubis"
+},
+"ec62f0846f": {
+"pl": "THOR",
+"tm": "Fisher College",
+"m": "fisher-college-vs-farmville-m1-anubis"
+},
+"1087fcbd8f": {
+"pl": "sunk64",
+"tm": "team mouse",
+"m": "farmville-vs-mouse-m2-anubis"
+},
+"21061b158d": {
+"pl": "Nikodeon",
+"tm": "MOUZ NXT",
+"m": "mouz-nxt-vs-aimclub-m2-anubis"
+},
+"f4811e1537": {
+"pl": "n1Xen",
+"tm": "AaB esport",
+"m": "aab-vs-sashi-academy-m3-anubis"
+},
+"fe4407c30c": {
+"pl": "nafany",
+"tm": "TDK",
+"m": "tdk-vs-oxuji-m2-anubis"
 }
 }
