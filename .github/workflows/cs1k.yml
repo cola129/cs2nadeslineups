@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       maps:
-        description: "Карты"
+        description: "Карты через пробел"
         default: "cache"
       shots:
         description: "Сколько кадров на карту"
-        default: "300"
+        default: "200"
 
 permissions:
   contents: write
@@ -18,9 +18,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  run:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    outputs:
+      maps: ${{ steps.m.outputs.maps }}
+    steps:
+      - id: m
+        run: echo "maps=$(printf '%s\n' ${{ inputs.maps }} | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+
+  map:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        map: ${{ fromJson(needs.plan.outputs.maps) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,28 +42,31 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install pandas pyarrow numpy requests
       - name: Броски из матчей
-        run: for m in ${{ inputs.maps }}; do python tools/cs1k.py extract $m; done
+        run: python tools/cs1k.py extract ${{ matrix.map }}
       - name: Пересчитать сайт
         run: python build.py docs
       - name: Кадры из видео
-        run: for m in ${{ inputs.maps }}; do python tools/cs1k.py shots $m --max ${{ inputs.shots }} || echo "кадры остановились"; done
-      - name: Сохранить
+        timeout-minutes: 240
+        run: python tools/cs1k.py shots ${{ matrix.map }} --max ${{ inputs.shots }} || echo "кадры остановились"
+      - name: Сохранить эту карту
+        if: always()
         run: |
+          m=${{ matrix.map }}
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/keep && cp -r docs/data/pro docs/shots docs/data/shots_meta /tmp/keep/
-          for try in 1 2 3; do
+          mkdir -p /tmp/keep/shots && cp docs/data/pro/$m.json /tmp/keep/ 2>/dev/null || true
+          cp -r docs/shots/$m /tmp/keep/shots/ 2>/dev/null || true
+          cp docs/data/shots_meta/$m.json /tmp/keep/meta.json 2>/dev/null || true
+          for try in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
-            for m in ${{ inputs.maps }}; do
-              cp /tmp/keep/pro/$m.json docs/data/pro/ 2>/dev/null || true
-              mkdir -p docs/shots/$m docs/data/shots_meta; cp -r /tmp/keep/shots/$m/. docs/shots/$m/ 2>/dev/null || true
-              cp /tmp/keep/shots_meta/$m.json docs/data/shots_meta/ 2>/dev/null || true
-            done
+            [ -f /tmp/keep/$m.json ] && cp /tmp/keep/$m.json docs/data/pro/
+            mkdir -p docs/shots/$m docs/data/shots_meta; cp -r /tmp/keep/shots/$m/. docs/shots/$m/ 2>/dev/null || true
+            [ -f /tmp/keep/meta.json ] && cp /tmp/keep/meta.json docs/data/shots_meta/$m.json
             python build.py docs
             git add docs
             if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
-            git commit -qm "CounterStrike-1K: ${{ inputs.maps }}"
+            git commit -qm "CounterStrike-1K: $m"
             git push && exit 0
-            sleep 10
+            sleep $((RANDOM % 20 + 10))
           done
           exit 1
