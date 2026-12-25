@@ -8,6 +8,7 @@
               разбирает tools/pro_extract.py, здесь — поиск повторяющихся бросков
 Радары и координаты карт — MurkyYT/cs2-map-icons (из файлов игры).
 """
+import subprocess
 import hashlib, json, math, os, re, sys, urllib.request
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -330,9 +331,41 @@ def _cmdv(cmd):
     v = list(map(float, re.findall(r"-?\d+(?:\.\d+)?", cmd))); return v[:3], v[3:5]
 
 
+ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots_archive")
+
+
+def _move_shots(src, dst, pick):
+    n = 0
+    for m in sorted(os.listdir(src)) if os.path.isdir(src) else []:
+        d = os.path.join(src, m)
+        if not os.path.isdir(d): continue
+        for f in os.listdir(d):
+            if not f.endswith(".jpg") or not pick(m, f[:-4]): continue
+            os.makedirs(os.path.join(dst, m), exist_ok=True)
+            if os.path.exists(os.path.join(dst, m, f)) and dst != ARCHIVE: os.remove(os.path.join(d, f)); continue
+            os.replace(os.path.join(d, f), os.path.join(dst, m, f)); n += 1
+    return n
+
+
+def restore_shots():
+    """Кадры, которых нет на сайте, лежат в shots_archive/. На время сборки возвращаем их, чтобы они могли пригодиться."""
+    _move_shots(ARCHIVE, os.path.join(OUT, "shots"), lambda m, i: True)
+
+
+def archive_shots(data):
+    """Кадры, которые сайт сейчас не показывает, убираем из docs/: у GitHub Pages лимит 1 ГБ."""
+    used = {(M["k"], l["id"]) for M in data["maps"] for l in M["lineups"] if l.get("img")}
+    n = _move_shots(os.path.join(OUT, "shots"), ARCHIVE, lambda m, i: (m, i) not in used)
+    root = os.path.dirname(ARCHIVE)
+    if os.path.isdir(os.path.join(root, ".git")):  # чтобы архив попал в коммит вместе с docs/, где бы сборка ни шла
+        subprocess.run(["git", "-C", root, "add", "-A", "shots_archive"], check=False)
+    print("кадров в архиве:", n)
+
+
 def keep_shots(maps_out):
     """Кадры привязаны к id броска (хэш команды). Если с новыми данными точка броска чуть сдвинулась,
     переносим кадр со старого id на новый — чтобы картинки не терялись."""
+    restore_shots()
     base = os.path.join(OUT, "shots")
     moved = 0
     for M in maps_out:
@@ -378,6 +411,7 @@ def finalize():
     """Метки id и скринов + конфиги для съёмки скринов в игре (работает и без сети)."""
     path = os.path.join(OUT, "data", "lineups.json")
     data = json.load(open(path, encoding="utf-8"))
+    restore_shots()
     cfg_dir = os.path.join(OUT, "cfg"); os.makedirs(cfg_dir, exist_ok=True)
     have = 0; total = 0
     shots_meta = {}; pro_ex = {}
@@ -419,6 +453,7 @@ def finalize():
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if pro_ex:  # примеры про-бросков для поиска кадров (пишем, только когда они есть — после полной сборки)
         json.dump(pro_ex, open(os.path.join(OUT, "data", "pro_ex.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    archive_shots(data)
     print(f"скринов: {have} из {total}")
 
 

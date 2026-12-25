@@ -10,6 +10,7 @@ CS2 grenade lineups in Russian: smokes, flashes, molotovs and HE grenades on eve
 - T/CT side is estimated from the throw position (closer to whose spawn). The «when» hint is estimated from where the grenade is thrown and where it lands.
 - After map updates some community lineups may stop working.
 - Build the data yourself: `python build.py docs`.
+- Screenshots the site doesn't show right now live in `shots_archive/` (not published); every build brings back the ones it needs.
 
 # CS2 Nades
 
@@ -23,6 +24,7 @@ CS2 grenade lineups in Russian: smokes, flashes, molotovs and HE grenades on eve
 - Сторона T/CT определяется по месту броска (ближе к чьему респауну). Подсказка «когда кидать» — по тому, откуда и куда летит граната.
 - После обновлений карт часть бросков из открытого набора может перестать работать.
 - Собрать данные у себя: `python build.py docs`.
+- Скрины, которые сайт сейчас не показывает, лежат в `shots_archive/` и не публикуются. При каждой сборке нужные возвращаются сами.
 
 ## Скрины прицела
 

@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CS2 Nades — смоки, флешки, молотовы и HE на всех картах</title>
+<!--og-->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cola129.github.io/cs2nadeslineups/">
+<meta property="og:title" content="CS2 Nades: раскидки гранат">
+<meta property="og:description" content="Смоки, флешки, молотовы и HE за T и CT. На каждом скрине видно, куда целиться.">
+<meta property="og:image" content="https://cola129.github.io/cs2nadeslineups/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E💣%3C/text%3E%3C/svg%3E">
+<!--/og-->
 <meta name="description" content="Раскидки гранат CS2 на русском: смоки, флешки, молотовы и HE на всех картах, за T и CT. Где встать, куда целиться, как бросать и команда setpos для тренировки.">
 <meta name="theme-color" content="#0f1115">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,6 +85,8 @@ details.more summary{cursor:pointer;color:var(--mut);font-size:14px;padding:6px 
 .cmd code{flex:1;min-width:0;background:#0b0d10;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b9c2d3}
 .btn{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;white-space:nowrap;text-decoration:none;color:var(--tx)}
 .btn:hover{border-color:var(--acc)}
+.btn[aria-pressed=true]{color:var(--good);border-color:var(--good)}
+.star{background:none;border:0;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;min-width:36px;min-height:36px;margin-left:auto;order:9}.star[aria-pressed=true]{color:var(--acc)}
 .links{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:16px}
 .li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left}
@@ -165,14 +178,14 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
     </ul></div>
   </div>
 </main>
-<footer class="wrap">🏆 Броски из про-матчей найдены в записях матчей с HLTV из открытого набора <a href="https://huggingface.co/datasets/blanchon/cs2_dataset_demo" target="_blank" rel="noopener">blanchon/cs2_dataset_demo</a> (CC BY 4.0), для Train — <a href="https://huggingface.co/datasets/aldigobbler/cs2demos" target="_blank" rel="noopener">aldigobbler/cs2demos</a>, для Cache — <a href="https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset" target="_blank" rel="noopener">CounterStrike-1K</a> (A. Ramesh, CC BY-NC 4.0, кадры тоже оттуда): сайт оставляет те броски, которые повторяются с той же точки и под тем же углом в разных матчах. Радары карт — из файлов игры (<a href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener">cs2-map-icons</a>). Counter-Strike 2 — товарный знак Valve, сайт неофициальный. <a href="https://github.com/cola129/cs2nadeslineups" target="_blank" rel="noopener">Код на GitHub</a></footer>
+<footer class="wrap">🏆 Броски из про-матчей найдены в записях матчей с HLTV из открытого набора <a href="https://huggingface.co/datasets/blanchon/cs2_dataset_demo" target="_blank" rel="noopener">blanchon/cs2_dataset_demo</a> (CC BY 4.0), для Train — <a href="https://huggingface.co/datasets/aldigobbler/cs2demos" target="_blank" rel="noopener">aldigobbler/cs2demos</a>, для Cache — <a href="https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset" target="_blank" rel="noopener">CounterStrike-1K</a> (A. Ramesh, CC BY-NC 4.0, кадры тоже оттуда): сайт оставляет те броски, которые повторяются с той же точки и под тем же углом в разных матчах. Радары карт — из файлов игры (<a href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener">cs2-map-icons</a>). Counter-Strike 2 — товарный знак Valve, сайт неофициальный. <a href="https://github.com/cola129/cs2nadeslineups" target="_blank" rel="noopener">Код на GitHub</a><br><a href="https://cola129.github.io/refleks/cs2guesser/">CS2 Guesser: угадай место на карте</a> · <a href="https://cola129.github.io/refleks/projects/">Другие проекты</a></footer>
 <div class="toast" id="toast"></div>
 <div class="lb" id="lb"><div><img id="lbimg" alt=""><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#ff3b3b" stroke-width="2.5"/><circle cx="20" cy="20" r="1.7" fill="#ff3b3b"/></svg><p id="lbcap"></p></div></div>
 
 <script>
 const TYPES = {smoke:["Смоки","var(--smoke)","Смок"],flash:["Флешки","var(--flash)","Флешка"],molotov:["Молотовы","var(--molotov)","Молотов"],he:["HE","var(--he)","HE"]};
-const SIDES = {"":"Обе стороны",T:"За T",CT:"За CT",pro:"🏆 Как у про",t1:"⭐ Тир-1"};
-let D, M, st = {map:"mirage", types:new Set(["smoke","flash","molotov","he"]), side:"", g:null, low:0, q:""};
+const SIDES = {"":"Обе стороны",T:"За T",CT:"За CT",pro:"🏆 Как у про",t1:"⭐ Тир-1",fav:"★ Избранные"};
+let D, M, st = {map:"mirage", types:new Set(["smoke","flash","molotov","he"]), side:"", g:null, low:0, q:"", learn:null};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -191,11 +204,11 @@ async function load(){
 }
 function setHash(){ history.replaceState(null, "", "#" + st.map + (st.g!=null ? "/" + st.g : "")); }
 
-function visible(l){ return st.types.has(l.t) && (!st.side || (st.side === "pro" ? !!l.pro : st.side === "t1" ? !!(l.t1 && l.t1.length) : l.side === st.side)); }
+function visible(l){ return st.types.has(l.t) && (!st.side || (st.side === "pro" ? !!l.pro : st.side === "t1" ? !!(l.t1 && l.t1.length) : st.side === "fav" ? favs.has(l.id) : l.side === st.side)); }
 function render(){
   M = D.maps.find(m => m.k === st.map);
   $("#tabs").innerHTML = D.maps.map(m => `<button class="tab${m.k===st.map?" on":""}" data-k="${m.k}">${m.n}<small>${m.lineups.length}</small></button>`).join("");
-  $("#ftype").innerHTML = Object.entries(TYPES).map(([k,[n,c]]) => { const cnt = M.lineups.filter(l=>l.t===k && (!st.side || (st.side==="pro" ? !!l.pro : st.side==="t1" ? !!(l.t1&&l.t1.length) : l.side===st.side))).length;
+  $("#ftype").innerHTML = Object.entries(TYPES).map(([k,[n,c]]) => { const cnt = M.lineups.filter(l=>l.t===k && (!st.side || (st.side==="pro" ? !!l.pro : st.side==="t1" ? !!(l.t1&&l.t1.length) : st.side==="fav" ? favs.has(l.id) : l.side===st.side))).length;
     return `<span class="chip${st.types.has(k)?" on":""}" data-t="${k}"><i class="dot" style="background:${c}"></i>${n} <small>${cnt}</small></span>`; }).join("");
   $("#fside").innerHTML = Object.entries(SIDES).map(([k,n]) => `<span class="chip${st.side===k?" on":""}" data-s="${k}">${n}</span>`).join("");
   if (st.g != null && !M.groups[st.g]) st.g = null;
@@ -261,23 +274,23 @@ function whenText(l){
   return "Подходит обеим сторонам — зависит от плана раунда.";
 }
 
-function drawPanel(){
-  if (st.g == null){
-    const n = M.lineups.filter(visible).length;
-  $("#panel").innerHTML = `<h2>${esc(M.n)}</h2><p class="sub">${n} бросков на этой карте. Нажми на точку на радаре или в списке — покажу, откуда в неё кидать.</p>
-      <div class="empty">👈 Выбери точку падения</div>`;
-    return;
-  }
-  const g = M.groups[st.g];
-  const items = M.lineups.filter(l => l.g === st.g && visible(l)).sort((a,b) => (b.pro||0) - (a.pro||0));
+// ---------- избранное и «учить 5» (хранится в этом браузере) ----------
+const LS = {get(k){ try{ return new Set(JSON.parse(localStorage.getItem(k)) || []); }catch(e){ return new Set(); } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify([...v])); }catch(e){} }};
+const favs = LS.get("nades_fav"), known = LS.get("nades_known");
+const flip = (set, key, id) => { set.has(id) ? set.delete(id) : set.add(id); LS.set(key, set); };
+// пять невыученных бросков с картинкой: сначала те, что кидают тир-1 и про, каждый в свою точку
+function pickLearn(){
+  const seen = new Set(), pool = M.lineups.filter(l => l.img && !known.has(l.id) && visible(l))
+    .map(l => [l, (l.t1&&l.t1.length?3:0) + Math.min(3, l.pro||0) + Math.random()*3]).sort((a,b) => b[1]-a[1]);
+  st.learn = [];
+  for (const [l] of pool){ if (seen.has(l.g)) continue; seen.add(l.g); st.learn.push(l.id); if (st.learn.length === 5) break; }
+}
   const shot = l => l.img
     ? `<div class="shot" data-img="shots/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в центр круга${l.sm?` · кадр из матча ${esc(l.sm.m)}, бросает ${esc(l.sm.pl)}`:""}"><img src="shots/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy">${CH}<span class="lbl">${l.sm?`📹 ${esc(l.sm.pl)}${l.sm.tm?" ("+esc(l.sm.tm)+")":""} — кадр из матча`:"🎯 Целься в центр круга"}</span></div>`
     : l.rnd ? `<div class="shot" data-img="renders/${M.k}/${l.id}.jpg" data-cap="${esc(l.n)} — целься в кружок. Рендер по геометрии карты, без текстур"><img src="renders/${M.k}/${l.id}.jpg" alt="Куда целиться: ${esc(l.n)}" loading="lazy"></div>`
     : `<div class="noshot"><div><b>📷 Скрина прицела пока нет</b>Вставь команду ниже в консоль — тебя поставит в точку и прицел наведётся сам.</div></div>`;
-  const anyImg = items.some(l => l.img);
-  const main = anyImg ? items.filter(l => l.img) : items, rest = anyImg ? items.filter(l => !l.img) : [];
   const card = (l,n) => `<div class="lu${l.t1&&l.t1.length?" t1":""}">
-      <h3><span class="num">${n+1}</span>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.t1&&l.t1.length?`<span class="badge t1" title="Этот бросок кидали тир-1 команды">⭐ Тир-1</span>`:""}${l.pro?`<span class="badge pro" title="Столько раз этот бросок встретился в разобранных про-матчах">🏆 ${l.pro}× в про-матчах</span>`:""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
+      <h3><span class="num">${n+1}</span><button class="star" data-fav="${l.id}" aria-pressed="${favs.has(l.id)}" aria-label="В избранное">${favs.has(l.id)?"★":"☆"}</button>${esc(l.n)}${l.side?`<span class="badge ${l.side}">${l.side}</span>`:""}${l.src==="official"?'<span class="badge off">Valve</span>':""}${l.t1&&l.t1.length?`<span class="badge t1" title="Этот бросок кидали тир-1 команды">⭐ Тир-1</span>`:""}${l.pro?`<span class="badge pro" title="Столько раз этот бросок встретился в разобранных про-матчах">🏆 ${l.pro}× в про-матчах</span>`:""}${l.site?`<span class="badge">плент ${l.site}</span>`:""}</h3>
       <div class="tags"><span class="how">${esc(howTo(l.tech))}</span></div>
       ${l.stand?`<div class="row"><b>Где встать:</b> ${esc(l.stand)}</div>`:""}
       ${l.t1&&l.t1.length?`<div class="row t1">⭐ Кидают тир-1: ${l.t1.map(esc).join(", ")}</div>`:""}
@@ -286,7 +299,26 @@ function drawPanel(){
       ${l.aim?`<div class="row"><b>Куда целиться:</b> ${esc(l.aim)}</div>`:""}
       <div class="when">⏱ ${whenText(l)}</div>
       <div class="cmd"><code title="${esc(l.cmd)}">${esc(l.cmd)}</code><button class="btn" data-cmd="${esc(l.cmd)}">Скопировать</button></div>
+      ${st.learn?`<button class="btn" data-know="${l.id}" aria-pressed="${known.has(l.id)}" style="margin-top:8px">${known.has(l.id)?"✓ Выучил":"Отметить выученным"}</button>`:""}
     </div>`;
+function drawPanel(){
+  if (st.learn){
+    const ls = st.learn.map(id => M.lineups.find(l => l.id === id)).filter(Boolean), ok = ls.filter(l => known.has(l.id)).length;
+    $("#panel").innerHTML = `<h2>🎓 Учим ${esc(M.n)}</h2><p class="sub">${ls.length ? `Выучено ${ok} из ${ls.length}. Повтори каждый бросок на своём сервере несколько раз и отметь его.` : "Под эти фильтры невыученных бросков с картинкой не осталось."}</p>
+      <div class="chips"><button class="btn" data-learn="1">${ls.length ? "Другие 5" : "Попробовать ещё раз"}</button><button class="btn" data-learn="0">Закончить</button></div>${ls.map(card).join("")}`;
+    return;
+  }
+  if (st.g == null){
+    const n = M.lineups.filter(visible).length;
+  $("#panel").innerHTML = `<h2>${esc(M.n)}</h2><p class="sub">${n} бросков на этой карте. Нажми на точку на радаре или в списке — покажу, откуда в неё кидать.</p>
+      <div class="empty">👈 Выбери точку падения</div>
+      <button class="btn" data-learn="1">🎓 Учить 5 бросков</button>${(k=>k?`<p class="sub" style="margin:10px 0 0">Выучено на этой карте: ${k}</p>`:"")(M.lineups.filter(l=>known.has(l.id)).length)}`;
+    return;
+  }
+  const g = M.groups[st.g];
+  const items = M.lineups.filter(l => l.g === st.g && visible(l)).sort((a,b) => (b.pro||0) - (a.pro||0));
+  const anyImg = items.some(l => l.img);
+  const main = anyImg ? items.filter(l => l.img) : items, rest = anyImg ? items.filter(l => !l.img) : [];
   $("#panel").innerHTML = `<h2><i class="dot" style="width:12px;height:12px;border-radius:50%;background:${TYPES[g.t][1]}"></i>${esc(g.n)}</h2>
     <p class="sub">${TYPES[g.t][2]} · ${M.n} · мест броска: ${items.length} · с картинкой прицела: ${items.filter(l=>l.img||l.rnd).length}</p>
     ${main.map(card).join("")}
@@ -297,7 +329,7 @@ function drawPanel(){
 function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove("on"), 1600); }
 addEventListener("keydown", e => { if (e.key === "Escape") $("#lb").classList.remove("on"); });
 document.addEventListener("click", e => {
-  const tab = e.target.closest(".tab"); if (tab){ st.map = tab.dataset.k; st.g = null; st.low = 0; st.q = ""; $("#q").value = ""; render(); return; }
+  const tab = e.target.closest(".tab"); if (tab){ st.map = tab.dataset.k; st.g = null; st.learn = null; st.low = 0; st.q = ""; $("#q").value = ""; render(); return; }
   const t = e.target.closest("[data-t]"); if (t){ const k = t.dataset.t;
     if (st.types.has(k) && st.types.size === 4) st.types = new Set([k]);
     else if (st.types.has(k)) { st.types.delete(k); if (!st.types.size) st.types = new Set(Object.keys(TYPES)); }
@@ -305,7 +337,10 @@ document.addEventListener("click", e => {
     render(); return; }
   const s = e.target.closest("[data-s]"); if (s){ st.side = s.dataset.s; render(); return; }
   const l = e.target.closest("[data-l]"); if (l){ st.low = +l.dataset.l; st.g = null; render(); return; }
-  const g = e.target.closest("[data-g]"); if (g){ const i = +g.dataset.g; st.g = st.g === i ? null : i; render();
+  const fv = e.target.closest("[data-fav]"); if (fv){ flip(favs, "nades_fav", fv.dataset.fav); const on = favs.has(fv.dataset.fav); fv.textContent = on ? "★" : "☆"; fv.setAttribute("aria-pressed", on); toast(on ? "В избранном" : "Убрано из избранного"); return; }
+  const kn = e.target.closest("[data-know]"); if (kn){ flip(known, "nades_known", kn.dataset.know); const y = $("#panel").scrollTop; drawPanel(); $("#panel").scrollTop = y; return; }
+  const le = e.target.closest("[data-learn]"); if (le){ if (le.dataset.learn === "1"){ st.g = null; pickLearn(); } else st.learn = null; render(); return; }
+  const g = e.target.closest("[data-g]"); if (g){ st.learn = null; const i = +g.dataset.g; st.g = st.g === i ? null : i; render();
     if (st.g != null && innerWidth < 980) $("#panel").scrollIntoView({behavior:"smooth"}); return; }
   const n = e.target.closest("[data-n]"); if (n){ const el = document.querySelectorAll(".lu")[+n.dataset.n]; if (el) el.scrollIntoView({behavior:"smooth", block:"nearest"}); return; }
   const sh = e.target.closest("[data-img]"); if (sh){ $("#lbimg").src = sh.dataset.img; $("#lbcap").textContent = sh.dataset.cap; $("#lb").classList.add("on"); return; }
@@ -317,7 +352,7 @@ document.addEventListener("click", e => {
   }
 });
 $("#q").addEventListener("input", e => { st.q = e.target.value; drawList(); });
-addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)).split("/"); if (D.maps.some(m=>m.k===h[0])) { st.map = h[0]; st.g = h[1] ? +h[1] : null; render(); } });
+addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)).split("/"); if (D.maps.some(m=>m.k===h[0])) { st.map = h[0]; st.g = h[1] ? +h[1] : null; st.learn = null; render(); } });
 load();
 </script>
 </body>
