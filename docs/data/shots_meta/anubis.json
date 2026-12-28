@@ -94,11 +94,6 @@
 "tm": "BetBoom Team",
 "m": "betboom-vs-eternal-fire-m1-anubis"
 },
-"00a66e99ea": {
-"pl": "oopee",
-"tm": "CSDIILIT",
-"m": "csdiilit-vs-m1x-ks-m3-anubis"
-},
 "e875876891": {
 "pl": "Fruitcupx",
 "tm": "insane players",
@@ -373,11 +368,6 @@
 "pl": "sunk64",
 "tm": "team mouse",
 "m": "chicanery-vs-mouse-m2-anubis"
-},
-"17be57c157": {
-"pl": "2Panic",
-"tm": "team mouse",
-"m": "girl-kissers-vs-mouse-m1-anubis"
 },
 "2b43df26d0": {
 "pl": "calamity",
@@ -1049,11 +1039,6 @@
 "tm": "Passion UA",
 "m": "monte-vs-passion-ua-m1-anubis"
 },
-"a710119c81": {
-"pl": "forkyz",
-"tm": "Rune Eaters",
-"m": "rune-eaters-vs-elitenergy-m3-anubis"
-},
 "ee478a8933": {
 "pl": "1umar",
 "tm": "FarmVille",
@@ -1153,11 +1138,6 @@
 "pl": "MoriiSko",
 "tm": "UNiTY esports",
 "m": "unity-vs-g2-ares-m1-anubis"
-},
-"b071eb9e33": {
-"pl": "upE",
-"tm": "Alliance",
-"m": "passion-ua-vs-alliance-m2-anubis"
 },
 "d58c1084e7": {
 "pl": "sava9e",
@@ -1274,11 +1254,6 @@
 "tm": "Alliance",
 "m": "alliance-vs-monte-m1-anubis"
 },
-"0d8707e0ea": {
-"pl": "lucaozy",
-"tm": "Fluxo",
-"m": "red-canids-vs-fluxo-m2-anubis"
-},
 "e3d3d3c9b1": {
 "pl": "snowJESUS",
 "tm": "MAGICOS",
@@ -1288,11 +1263,6 @@
 "pl": "gbb",
 "tm": "Galorys",
 "m": "marsborne-vs-galorys-m1-anubis"
-},
-"c71529d0a7": {
-"pl": "FL4MUS",
-"tm": "BetBoom Team",
-"m": "betboom-vs-eternal-fire-m1-anubis"
 },
 "7b9a768aab": {
 "pl": "ayaneuu",
@@ -1514,11 +1484,6 @@
 "tm": "ALKA",
 "m": "pain-vs-alka-m1-anubis"
 },
-"265cfefce4": {
-"pl": "Aaron",
-"tm": "DALUYONG",
-"m": "astral-vs-daluyong-m1-anubis"
-},
 "cac5f3076b": {
 "pl": "K1-FiDa",
 "tm": "UNiTY esports",
@@ -1614,11 +1579,6 @@
 "tm": "Alliance",
 "m": "alliance-vs-fnatic-m1-anubis"
 },
-"55cf8cb732": {
-"pl": "MaiL09",
-"tm": "Alliance",
-"m": "passion-ua-vs-alliance-m2-anubis"
-},
 "dc77cf9d0f": {
 "pl": "DYLAN",
 "tm": "team mouse",
@@ -1628,26 +1588,6 @@
 "pl": "JT",
 "tm": "Passion UA",
 "m": "monte-vs-passion-ua-m1-anubis"
-},
-"676bfc8809": {
-"pl": "raalz",
-"tm": "9INE",
-"m": "9ine-vs-gentle-mates-m1-anubis"
-},
-"9cc8ae5c8a": {
-"pl": "Gizmy",
-"tm": "Monte Esports",
-"m": "monte-vs-passion-ua-m1-anubis"
-},
-"f38a08072f": {
-"pl": "jottAAA",
-"tm": "Eternal Fire",
-"m": "eternal-fire-vs-sashi-m1-anubis"
-},
-"6c2b029442": {
-"pl": "JT",
-"tm": "Passion UA",
-"m": "passion-ua-vs-alliance-m2-anubis"
 },
 "95d241b10e": {
 "pl": "N4xx1s",
@@ -1764,11 +1704,6 @@
 "tm": "ALKA",
 "m": "keyd-stars-vs-alka-m1-anubis"
 },
-"3e2ae93ba0": {
-"pl": "twist",
-"tm": "Alliance",
-"m": "alliance-vs-monte-m1-anubis"
-},
 "db3db3561c": {
 "pl": "AUmechanical",
 "tm": "Arcade",
@@ -1813,11 +1748,6 @@
 "pl": "starplajerz",
 "tm": "HYPERSPIRIT",
 "m": "hyperspirit-vs-bond1e-m1-anubis"
-},
-"6600937398": {
-"pl": "headtr1ck",
-"tm": "Inner Circle",
-"m": "inner-circle-vs-basement-boys-m2-anubis"
 },
 "d613e3f723": {
 "pl": "Twistzz",
@@ -1913,11 +1843,6 @@
 "pl": "gr1ks",
 "tm": "BIG",
 "m": "faze-vs-big-m3-anubis"
-},
-"b32224594c": {
-"pl": "MistR",
-"tm": "Sashi",
-"m": "eternal-fire-vs-sashi-m1-anubis"
 },
 "ca56163451": {
 "pl": "grizz",
@@ -2254,11 +2179,6 @@
 "tm": "",
 "m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
 },
-"2bd0b36a3a": {
-"pl": "",
-"tm": "",
-"m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
-},
 "4a67f22077": {
 "pl": "",
 "tm": "",
@@ -2275,11 +2195,6 @@
 "m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
 },
 "3e222fa952": {
-"pl": "",
-"tm": "",
-"m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
-},
-"e0584862b4": {
 "pl": "",
 "tm": "",
 "m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
@@ -2324,11 +2239,6 @@
 "tm": "",
 "m": "gothic-vs-eac-cct-2026-europe-series-10"
 },
-"6ea558fa53": {
-"pl": "",
-"tm": "",
-"m": "gothic-vs-eac-cct-2026-europe-series-10"
-},
 "17a8c13cb2": {
 "pl": "",
 "tm": "",
@@ -2355,11 +2265,6 @@
 "m": "megoshort-vs-noir-verse-cct-2026-europe-series-11-closed-qua"
 },
 "196133292d": {
-"pl": "",
-"tm": "",
-"m": "megoshort-vs-noir-verse-cct-2026-europe-series-11-closed-qua"
-},
-"b8cf734540": {
 "pl": "",
 "tm": "",
 "m": "megoshort-vs-noir-verse-cct-2026-europe-series-11-closed-qua"
@@ -2948,5 +2853,100 @@
 "pl": "",
 "tm": "",
 "m": "leo-vs-ex-rustec-cct-2026-europe-series-7"
+},
+"7d160c4fa8": {
+"pl": "MaiL09",
+"tm": "Alliance",
+"m": "passion-ua-vs-alliance-m2-anubis"
+},
+"32ae1b6296": {
+"pl": "raalz",
+"tm": "9INE",
+"m": "9ine-vs-gentle-mates-m1-anubis"
+},
+"863abd8d60": {
+"pl": "",
+"tm": "",
+"m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
+},
+"482f804b24": {
+"pl": "Gizmy",
+"tm": "Monte Esports",
+"m": "monte-vs-passion-ua-m1-anubis"
+},
+"b0e4391c25": {
+"pl": "lucaozy",
+"tm": "Fluxo",
+"m": "red-canids-vs-fluxo-m2-anubis"
+},
+"82110aed63": {
+"pl": "JT",
+"tm": "Passion UA",
+"m": "passion-ua-vs-alliance-m2-anubis"
+},
+"49da0012b0": {
+"pl": "jottAAA",
+"tm": "Eternal Fire",
+"m": "eternal-fire-vs-sashi-m1-anubis"
+},
+"b27541e91d": {
+"pl": "",
+"tm": "",
+"m": "gothic-vs-eac-cct-2026-europe-series-10"
+},
+"38f0ca7cb4": {
+"pl": "upE",
+"tm": "Alliance",
+"m": "passion-ua-vs-alliance-m2-anubis"
+},
+"0eff449e05": {
+"pl": "FL4MUS",
+"tm": "BetBoom Team",
+"m": "betboom-vs-eternal-fire-m1-anubis"
+},
+"fc4ddc914c": {
+"pl": "forkyz",
+"tm": "Rune Eaters",
+"m": "rune-eaters-vs-elitenergy-m3-anubis"
+},
+"563f8de0a1": {
+"pl": "twist",
+"tm": "Alliance",
+"m": "alliance-vs-monte-m1-anubis"
+},
+"075a749330": {
+"pl": "",
+"tm": "",
+"m": "megoshort-vs-noir-verse-cct-2026-europe-series-11-closed-qua"
+},
+"0b39b359ab": {
+"pl": "oopee",
+"tm": "CSDIILIT",
+"m": "csdiilit-vs-m1x-ks-m3-anubis"
+},
+"b6090f1022": {
+"pl": "",
+"tm": "",
+"m": "azuolas-vs-enjoy-nodwin-clutch-series-13-closed-qualifier"
+},
+"e6c31549db": {
+"pl": "headtr1ck",
+"tm": "Inner Circle",
+"m": "inner-circle-vs-basement-boys-m2-anubis"
+},
+"ae8206278a": {
+"pl": "Aaron",
+"tm": "DALUYONG",
+"m": "astral-vs-daluyong-m1-anubis"
+},
+"6dc9dc3d82": {
+"pl": "MistR",
+"tm": "Sashi",
+"m": "eternal-fire-vs-sashi-m1-anubis"
+},
+"76313e9b50": {
+"pl": "2Panic",
+"tm": "team mouse",
+"m": "girl-kissers-vs-mouse-m1-anubis"
 }
 }

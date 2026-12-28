@@ -24,11 +24,6 @@
 "tm": "ex-RUBY",
 "m": "ex-ruby-vs-state-m1-nuke"
 },
-"13828069e2": {
-"pl": "nbqq",
-"tm": "BRUTE",
-"m": "rune-eaters-vs-brute-m1-nuke"
-},
 "39c4bac53c": {
 "pl": "Jorko",
 "tm": "FOKUS",
@@ -58,11 +53,6 @@
 "pl": "fxre",
 "tm": "Zomblers CS",
 "m": "zomblers-vs-insane-players-m1-nuke"
-},
-"4226f244f1": {
-"pl": "SoLb",
-"tm": "LAVKED",
-"m": "oxuji-vs-lavked-m3-nuke"
 },
 "14803488ef": {
 "pl": "drop",
@@ -139,11 +129,6 @@
 "tm": "Bebop",
 "m": "lavked-vs-bebop-m1-nuke"
 },
-"8d4381609c": {
-"pl": "Grizz",
-"tm": "Marsborne",
-"m": "voca-vs-marsborne-m2-nuke"
-},
 "f68382fca3": {
 "pl": "tomaszin",
 "tm": "BESTIACS",
@@ -209,11 +194,6 @@
 "tm": "FengDa Gaming",
 "m": "fengda-vs-chinggis-warriors-m2-nuke"
 },
-"62fd4beca4": {
-"pl": "Lacerda",
-"tm": "Crashers",
-"m": "keyd-stars-vs-crashers-m2-nuke"
-},
 "362852805d": {
 "pl": "dangeR",
 "tm": "Abyssal",
@@ -223,11 +203,6 @@
 "pl": "Peeping",
 "tm": "Wildcard",
 "m": "fokus-vs-wildcard-m1-nuke"
-},
-"3ee2c41786": {
-"pl": "hfah",
-"tm": "BRUTE",
-"m": "rune-eaters-vs-brute-m1-nuke"
 },
 "d4cdfa0c73": {
 "pl": "gump-",
@@ -263,11 +238,6 @@
 "pl": "1NVISIBLEE",
 "tm": "",
 "m": "100-thieves-vs-lavked-m1-nuke"
-},
-"d6dcc5d839": {
-"pl": "Wolffe",
-"tm": "insane players",
-"m": "zomblers-vs-insane-players-m1-nuke"
 },
 "fbba5b887b": {
 "pl": "doto",
@@ -318,11 +288,6 @@
 "pl": "CAJUN--",
 "tm": "Zomblers",
 "m": "mouse-vs-zomblers-m2-nuke"
-},
-"2ad8596c3f": {
-"pl": "chayJESUS",
-"tm": "RED Canids",
-"m": "red-canids-vs-metanoia-wolves-m1-nuke"
 },
 "9c913d250b": {
 "pl": "ROUX",
@@ -434,11 +399,6 @@
 "tm": "Ursa",
 "m": "astral-vs-ursa-m2-nuke"
 },
-"8a4e364bf5": {
-"pl": "foggers",
-"tm": "Abyssal",
-"m": "ding-cuts-vs-abyssal-m2-nuke"
-},
 "7422b39159": {
 "pl": "BangBangCs",
 "tm": "WAZABI",
@@ -491,11 +451,6 @@
 },
 "eb80514c8c": {
 "pl": "kevin",
-"tm": "girl kissers",
-"m": "incontrol-vs-girl-kissers-m2-nuke"
-},
-"48e213cdce": {
-"pl": "gadfly",
 "tm": "girl kissers",
 "m": "incontrol-vs-girl-kissers-m2-nuke"
 },
@@ -599,11 +554,6 @@
 "tm": "Marsborne",
 "m": "voca-vs-marsborne-m2-nuke"
 },
-"743a36e9a7": {
-"pl": "󠁳⁧⁧ vinaabEAST",
-"tm": "Alka",
-"m": "uno-mille-vs-alka-m1-nuke"
-},
 "51e01aed00": {
 "pl": "Something",
 "tm": "Just_Players",
@@ -648,11 +598,6 @@
 "pl": "vini",
 "tm": "Gamdom Imperial",
 "m": "imperial-vs-bounty-hunters-m3-nuke"
-},
-"83be01fe3d": {
-"pl": "cej0t",
-"tm": "9INE",
-"m": "9ine-vs-gentle-mates-m2-nuke"
 },
 "81933707a8": {
 "pl": "PsychoDoctor",
@@ -989,11 +934,6 @@
 "tm": "STATE",
 "m": "ex-ruby-vs-state-m1-nuke"
 },
-"c956b8775b": {
-"pl": "gump-",
-"tm": "Abyssal",
-"m": "abyssal-vs-rooster-m2-nuke"
-},
 "367aa10637": {
 "pl": "LaN",
 "tm": "Last Bullet",
@@ -1024,11 +964,6 @@
 "tm": "Marsborne",
 "m": "voca-vs-marsborne-m2-nuke"
 },
-"f47a546524": {
-"pl": "dex",
-"tm": "EYEBALLERS",
-"m": "fokus-vs-eyeballers-m2-nuke"
-},
 "198f03dd5d": {
 "pl": "cej0t",
 "tm": "9INE",
@@ -1038,11 +973,6 @@
 "pl": "dangeR",
 "tm": "Abyssal",
 "m": "ding-cuts-vs-abyssal-m2-nuke"
-},
-"075cd72bfa": {
-"pl": "Vacancy",
-"tm": "The Last Resort",
-"m": "heroic-academy-vs-the-last-resort-m1-nuke"
 },
 "29e8c781ef": {
 "pl": "kauez",
@@ -1073,11 +1003,6 @@
 "pl": "xm1nd",
 "tm": "LAVKED",
 "m": "oxuji-vs-lavked-m3-nuke"
-},
-"035a0009fe": {
-"pl": "noway",
-"tm": "Gamdom Imperial",
-"m": "imperial-vs-bounty-hunters-m3-nuke"
 },
 "0700cbcd34": {
 "pl": "DYLAN",
@@ -1249,11 +1174,6 @@
 "tm": "BRUTE",
 "m": "rune-eaters-vs-brute-m1-nuke"
 },
-"c971cb157b": {
-"pl": "Djon8",
-"tm": "LAVKED",
-"m": "oxuji-vs-lavked-m3-nuke"
-},
 "8e86e194cd": {
 "pl": "KAISER",
 "tm": "Bounty Hunters",
@@ -1294,11 +1214,6 @@
 "tm": "Zomblers",
 "m": "mouse-vs-zomblers-m2-nuke"
 },
-"a4b2b9690b": {
-"pl": "drop",
-"tm": "RED Canids",
-"m": "red-canids-vs-fluxo-m1-nuke"
-},
 "9ea741ca0e": {
 "pl": "adamS",
 "tm": "illwill",
@@ -1329,20 +1244,10 @@
 "tm": "",
 "m": "100-thieves-vs-lavked-m1-nuke"
 },
-"da3330c33f": {
-"pl": "Sakamoto",
-"tm": "METANOIA WOLVES",
-"m": "red-canids-vs-metanoia-wolves-m1-nuke"
-},
 "e051ddc463": {
 "pl": "brnz4n",
 "tm": "MIBR",
 "m": "legacy-vs-mibr-m3-nuke"
-},
-"a7770c4198": {
-"pl": "blaze999",
-"tm": "SAW",
-"m": "saw-vs-wazabi-m1-nuke"
 },
 "9a914eaac4": {
 "pl": "oopee",
@@ -1394,11 +1299,6 @@
 "tm": "LAVKED",
 "m": "oxuji-vs-lavked-m3-nuke"
 },
-"2d28a00456": {
-"pl": "tomaszin",
-"tm": "BESTIACS",
-"m": "bestia-vs-3dmax-m1-nuke"
-},
 "175f26706b": {
 "pl": "chop",
 "tm": "Marsborne",
@@ -1429,11 +1329,6 @@
 "tm": "EYEBALLERS",
 "m": "fokus-vs-eyeballers-m2-nuke"
 },
-"0d62eb0df4": {
-"pl": "maxed",
-"tm": "Ding Cuts",
-"m": "ding-cuts-vs-abyssal-m2-nuke"
-},
 "87d89d537b": {
 "pl": "eightz999 ",
 "tm": "QWENTRY",
@@ -1443,11 +1338,6 @@
 "pl": "msaia",
 "tm": "Team NuTorious",
 "m": "nutorious-vs-lag-m1-nuke"
-},
-"4117fdbdc0": {
-"pl": "Skullhunter",
-"tm": "Rooster",
-"m": "abyssal-vs-rooster-m2-nuke"
 },
 "718195b0ea": {
 "pl": "m0retz",
@@ -1538,11 +1428,6 @@
 "pl": "Boye",
 "tm": "TRICKED Esport",
 "m": "heroic-vs-tricked-m2-nuke"
-},
-"a64051b25e": {
-"pl": "L1nkero",
-"tm": "Lavked",
-"m": "lavked-vs-rebels-m1-nuke"
 },
 "6751569d31": {
 "pl": "clouden",
@@ -1699,11 +1584,6 @@
 "tm": "UNO MILLE",
 "m": "uno-mille-vs-dash-m2-nuke"
 },
-"d451b3a33d": {
-"pl": "alexxx666",
-"tm": "B8 Esports",
-"m": "b8-vs-3dmax-m1-nuke"
-},
 "5f3c3a8d41": {
 "pl": "doto",
 "tm": "Heroic Academy",
@@ -1723,11 +1603,6 @@
 "pl": "St0m4k",
 "tm": "Heroic Academy",
 "m": "betclic-vs-heroic-academy-m2-nuke"
-},
-"0f02321f19": {
-"pl": "NickyB",
-"tm": "TRICKED Esport",
-"m": "passion-ua-vs-tricked-m1-nuke"
 },
 "75e2d601a7": {
 "pl": "blameF",
@@ -1753,11 +1628,6 @@
 "pl": "cLd",
 "tm": "UNO MILLE",
 "m": "uno-mille-vs-alka-m1-nuke"
-},
-"e9d9e1b0a7": {
-"pl": "-zuzu",
-"tm": "BESTIA Academy",
-"m": "alka-vs-bestia-academy-m1-nuke"
 },
 "75a67335a1": {
 "pl": "cLd",
@@ -1819,11 +1689,6 @@
 "tm": "SAW",
 "m": "saw-vs-wazabi-m1-nuke"
 },
-"12c62a759d": {
-"pl": "doto",
-"tm": "Heroic Academy",
-"m": "heroic-academy-vs-the-last-resort-m1-nuke"
-},
 "23257ce5d1": {
 "pl": "ray5ive",
 "tm": "ASTRAL",
@@ -1853,11 +1718,6 @@
 "pl": "motm",
 "tm": "Marsborne",
 "m": "voca-vs-marsborne-m2-nuke"
-},
-"6f7ec69cb1": {
-"pl": "fitch",
-"tm": "Rune Eaters",
-"m": "rune-eaters-vs-tnt-m1-nuke"
 },
 "0ff554d807": {
 "pl": "TECH-DEC",
@@ -1889,11 +1749,6 @@
 "tm": "Ursa",
 "m": "astral-vs-ursa-m2-nuke"
 },
-"18e3d645f3": {
-"pl": "CAJUN--",
-"tm": "Zomblers",
-"m": "mouse-vs-zomblers-m2-nuke"
-},
 "4bd6ed79a0": {
 "pl": "ARTIST",
 "tm": "The Last Resort",
@@ -1918,11 +1773,6 @@
 "pl": "nbqq",
 "tm": "BRUTE",
 "m": "rune-eaters-vs-brute-m1-nuke"
-},
-"0c7831dede": {
-"pl": "j3kie",
-"tm": "FAVBET",
-"m": "favbet-vs-esc-m1-nuke"
 },
 "1f99e91bf8": {
 "pl": "gump-",
@@ -1954,16 +1804,6 @@
 "tm": "Betclic Apogee",
 "m": "vasteras-vs-betclic-m2-nuke"
 },
-"769768a196": {
-"pl": "Djon8",
-"tm": "LAVKED",
-"m": "oxuji-vs-lavked-m3-nuke"
-},
-"7f8632b9c6": {
-"pl": "Cjoffo",
-"tm": "ex-Zero Tenacity",
-"m": "ex-zero-tenacity-vs-rustec-m2-nuke"
-},
 "5746ed19b5": {
 "pl": "apocdud",
 "tm": "Ground Zero",
@@ -1973,11 +1813,6 @@
 "pl": "infinite",
 "tm": "Voca",
 "m": "voca-vs-marsborne-m2-nuke"
-},
-"800955aeb9": {
-"pl": "rbm",
-"tm": "KUUSAMO.gg",
-"m": "bojong-vs-kuusamo-m2-nuke"
 },
 "dd08ba07c9": {
 "pl": "Extinct",
@@ -1994,11 +1829,6 @@
 "tm": "LAVKED",
 "m": "nuclear-tigeres-vs-lavked-m1-nuke"
 },
-"67ca82a03f": {
-"pl": "clouden",
-"tm": "5star eSports",
-"m": "5star-vs-nexvoid-m3-nuke"
-},
 "70822b6cc5": {
 "pl": "ztr",
 "tm": "FOKUS",
@@ -2008,11 +1838,6 @@
 "pl": "rainb0b",
 "tm": "",
 "m": "100-thieves-vs-lavked-m1-nuke"
-},
-"964a8184b9": {
-"pl": "doto",
-"tm": "Heroic Academy",
-"m": "heroic-academy-vs-the-last-resort-m1-nuke"
 },
 "fd273e952c": {
 "pl": "gadfly",
@@ -2028,11 +1853,6 @@
 "pl": "8Juho8",
 "tm": "CSDIILIT",
 "m": "csdiilit-vs-bojong-m1-nuke"
-},
-"d7c9a4e898": {
-"pl": "kumao",
-"tm": "Rune Eaters",
-"m": "rune-eaters-vs-brute-m1-nuke"
 },
 "9739db852c": {
 "pl": "PKL",
@@ -2058,11 +1878,6 @@
 "pl": "Chelleos",
 "tm": "Rooster",
 "m": "abyssal-vs-rooster-m2-nuke"
-},
-"ed82615b9f": {
-"pl": "reck",
-"tm": "Wildcard",
-"m": "fokus-vs-wildcard-m1-nuke"
 },
 "22f073eb91": {
 "pl": "xaler",
@@ -2159,11 +1974,6 @@
 "tm": "Voca",
 "m": "voca-vs-marsborne-m2-nuke"
 },
-"89ba39c7b8": {
-"pl": "Zesta",
-"tm": "NEXVOID",
-"m": "nexvoid-vs-last-bullet-m3-nuke"
-},
 "3233c1edb9": {
 "pl": "her1tage",
 "tm": "Rune Eaters",
@@ -2174,20 +1984,10 @@
 "tm": "Crashers",
 "m": "imperial-vs-crashers-m1-nuke"
 },
-"0fa89921cb": {
-"pl": "zesta",
-"tm": "NEXVOID",
-"m": "5star-vs-nexvoid-m3-nuke"
-},
 "0776d1a572": {
 "pl": "stunt",
 "tm": "BOJONG",
 "m": "bojong-vs-kuusamo-m2-nuke"
-},
-"25a9bd731b": {
-"pl": "OCEANA",
-"tm": "NEXVOID",
-"m": "nexvoid-vs-last-bullet-m3-nuke"
 },
 "c24c755802": {
 "pl": "her1tage",
@@ -2204,20 +2004,10 @@
 "tm": "Zomblers CS",
 "m": "zomblers-vs-insane-players-m1-nuke"
 },
-"6c71fbca36": {
-"pl": "Zesta",
-"tm": "NEXVOID",
-"m": "5star-nexvoid-m1-nuke"
-},
 "97e11f8d1d": {
 "pl": "Alv",
 "tm": "Ursa",
 "m": "astral-vs-ursa-m2-nuke"
-},
-"55156efc6f": {
-"pl": "drop",
-"tm": "RED Canids",
-"m": "red-canids-vs-fluxo-m1-nuke"
 },
 "99ddf72d87": {
 "pl": "Mingovi",
@@ -2233,16 +2023,6 @@
 "pl": "fREQ",
 "tm": "Bounty Hunters",
 "m": "imperial-vs-bounty-hunters-m3-nuke"
-},
-"bff48c5da1": {
-"pl": "gr1ks",
-"tm": "BIG",
-"m": "big-vs-ex-zero-tenacity-m3-nuke"
-},
-"566ffc12ab": {
-"pl": "realzen",
-"tm": "BRUTE",
-"m": "rune-eaters-vs-brute-m1-nuke"
 },
 "952d29ebc1": {
 "pl": "dangeR",
@@ -2294,16 +2074,6 @@
 "tm": "Keyd Stars",
 "m": "keyd-stars-vs-crashers-m2-nuke"
 },
-"1ab2e76540": {
-"pl": "realzen",
-"tm": "BRUTE",
-"m": "rune-eaters-vs-brute-m1-nuke"
-},
-"5d1b82521a": {
-"pl": "bnox",
-"tm": "9INE",
-"m": "9ine-vs-gentle-mates-m2-nuke"
-},
 "dec830a3ae": {
 "pl": "Cryptic",
 "tm": "LAG",
@@ -2334,11 +2104,6 @@
 "tm": "Rooster",
 "m": "abyssal-vs-rooster-m2-nuke"
 },
-"0d44e39f5c": {
-"pl": "mwlky",
-"tm": "Phantom",
-"m": "phantom-vs-metizport-m1-nuke"
-},
 "1e1cfa0a0e": {
 "pl": "forsyy",
 "tm": "Metizport",
@@ -2354,21 +2119,6 @@
 "tm": "NEXVOID",
 "m": "nexvoid-vs-last-bullet-m3-nuke"
 },
-"c20238fe35": {
-"pl": "dziugss",
-"tm": "FUT Esports",
-"m": "fut-vs-the-mongolz-m1-nuke"
-},
-"22d6601605": {
-"pl": "stunt",
-"tm": "BOJONG",
-"m": "bojong-vs-kuusamo-m2-nuke"
-},
-"f4661e5cb1": {
-"pl": "St0m4k",
-"tm": "Heroic Academy",
-"m": "heroic-academy-vs-the-last-resort-m1-nuke"
-},
 "b6e6fb054b": {
 "pl": "dako",
 "tm": "Rune Eaters",
@@ -2378,11 +2128,6 @@
 "pl": "HOLY",
 "tm": "Heroic Academy",
 "m": "heroic-academy-vs-the-last-resort-m1-nuke"
-},
-"54f3221d12": {
-"pl": "Fruitcupx",
-"tm": "insane players",
-"m": "zomblers-vs-insane-players-m1-nuke"
 },
 "882a41cbcb": {
 "pl": "stanislaw",
@@ -2408,11 +2153,6 @@
 "pl": "Mechanical",
 "tm": "Arcade",
 "m": "time-waves-vs-arcade-m1-nuke"
-},
-"31318db79d": {
-"pl": "OCEANA",
-"tm": "NEXVOID",
-"m": "nexvoid-vs-last-bullet-m3-nuke"
 },
 "4075e92828": {
 "pl": "snav",
@@ -2464,11 +2204,6 @@
 "tm": "ShindeN",
 "m": "shinden-vs-uno-mille-m2-nuke"
 },
-"23d799c6cf": {
-"pl": "gr1ks",
-"tm": "BIG",
-"m": "big-vs-ex-zero-tenacity-m3-nuke"
-},
 "54d5e846b6": {
 "pl": "N1ghtraid",
 "tm": "Arcade",
@@ -2518,11 +2253,6 @@
 "pl": "foggers",
 "tm": "Abyssal",
 "m": "ding-cuts-vs-abyssal-m2-nuke"
-},
-"587ad26cc1": {
-"pl": "xureba",
-"tm": "Vivo Keyd Stars",
-"m": "keyd-stars-vs-alka-m2-nuke"
 },
 "01b26d63ec": {
 "pl": "m0vski",
@@ -2644,20 +2374,10 @@
 "tm": "Zomblers",
 "m": "reign-above-vs-zomblers-m2-nuke"
 },
-"fc208741cc": {
-"pl": "7tetsu",
-"tm": "yngods",
-"m": "tnc-vs-yngods-m2-nuke"
-},
 "5a441f54eb": {
 "pl": "Cryptic",
 "tm": "LAG",
 "m": "lag-vs-aether-m2-nuke"
-},
-"0f7a39c48d": {
-"pl": "twist",
-"tm": "Alliance",
-"m": "alliance-vs-monte-m2-nuke"
 },
 "559cb35273": {
 "pl": "lucaozy",
@@ -2829,20 +2549,10 @@
 "tm": "Zomblers",
 "m": "mouse-vs-zomblers-m2-nuke"
 },
-"184dd8a458": {
-"pl": "Zanto",
-"tm": "STATE",
-"m": "ex-ruby-vs-state-m1-nuke"
-},
 "e77929891d": {
 "pl": "Boye",
 "tm": "TRICKED Esport",
 "m": "heroic-vs-tricked-m2-nuke"
-},
-"6ba4e7e7f9": {
-"pl": "blaze999",
-"tm": "SAW",
-"m": "saw-vs-wazabi-m1-nuke"
 },
 "af3bf48119": {
 "pl": "FxRE",
@@ -2874,30 +2584,15 @@
 "tm": "HYPERSPIRIT",
 "m": "astral-vs-hyperspirit-m1-nuke"
 },
-"baf727848d": {
-"pl": "Mingovi",
-"tm": "DXA",
-"m": "mglbros-vs-dxa-m1-nuke"
-},
 "8b56254b6f": {
 "pl": "Mol011",
 "tm": "SASHI Academy",
 "m": "sashi-academy-vs-eclipse-m1-nuke"
 },
-"e11397a860": {
-"pl": "Muciek",
-"tm": "Heroic Academy",
-"m": "heroic-academy-vs-the-last-resort-m1-nuke"
-},
 "f9e165f3fd": {
 "pl": "FxRE",
 "tm": "Zomblers",
 "m": "reign-above-vs-zomblers-m2-nuke"
-},
-"009e81f843": {
-"pl": "fREQ",
-"tm": "Bounty Hunters",
-"m": "imperial-vs-bounty-hunters-m3-nuke"
 },
 "ff3453e5b3": {
 "pl": "abiraju",
@@ -2974,16 +2669,6 @@
 "tm": "BESTIA Academy",
 "m": "uno-mille-vs-bestia-academy-m1-nuke"
 },
-"f8818fd7c9": {
-"pl": "BlNGB0NG",
-"tm": "BOJONG",
-"m": "bojong-vs-kuusamo-m2-nuke"
-},
-"d543ad5155": {
-"pl": "thamlike",
-"tm": "STATE",
-"m": "ex-ruby-vs-state-m1-nuke"
-},
 "2b7abb64ee": {
 "pl": "St0m4k",
 "tm": "Heroic Academy",
@@ -3008,11 +2693,6 @@
 "pl": "blameF",
 "tm": "BIG",
 "m": "big-vs-qwentry-m1-nuke"
-},
-"bde48f62a5": {
-"pl": "Fruitcupx",
-"tm": "insane players",
-"m": "zomblers-vs-insane-players-m1-nuke"
 },
 "a82a6dd753": {
 "pl": "CutzMeretz",
@@ -3044,11 +2724,6 @@
 "tm": "RUSTEC",
 "m": "ex-zero-tenacity-vs-rustec-m2-nuke"
 },
-"dc443e89fb": {
-"pl": "maaryy",
-"tm": "TNC",
-"m": "tnc-vs-qwentry-m1-nuke"
-},
 "c8bc8a3e11": {
 "pl": "Zesta",
 "tm": "NEXVOID",
@@ -3058,11 +2733,6 @@
 "pl": "dezibeL-_-",
 "tm": "Rooster",
 "m": "abyssal-vs-rooster-m2-nuke"
-},
-"72dbee7d65": {
-"pl": "xureba",
-"tm": "Keyd Stars",
-"m": "keyd-stars-vs-crashers-m2-nuke"
 },
 "b72744b3db": {
 "pl": "ayaneuu",
@@ -3174,11 +2844,6 @@
 "tm": "SAW",
 "m": "saw-vs-wazabi-m1-nuke"
 },
-"362f945fe0": {
-"pl": "k4nfuz",
-"tm": "LAVKED",
-"m": "lavked-vs-bebop-m1-nuke"
-},
 "ca45bdcefb": {
 "pl": "kisserek",
 "tm": "SINNERS",
@@ -3189,11 +2854,6 @@
 "tm": "Arcade",
 "m": "arcade-vs-mglbros-m2-nuke"
 },
-"ae38ca3bd4": {
-"pl": "vini",
-"tm": "Gamdom Imperial",
-"m": "imperial-vs-bounty-hunters-m3-nuke"
-},
 "9fad0657e2": {
 "pl": "HeCkBNk",
 "tm": "Oxuji",
@@ -3203,11 +2863,6 @@
 "pl": "her1tage",
 "tm": "Rune Eaters",
 "m": "rune-eaters-vs-brute-m1-nuke"
-},
-"42029b825f": {
-"pl": "AccuracyTG",
-"tm": "NEXVOID",
-"m": "5star-vs-nexvoid-m3-nuke"
 },
 "175003309b": {
 "pl": "SoLb",
@@ -3224,11 +2879,6 @@
 "tm": "Västerås Esport",
 "m": "vasteras-vs-betclic-m2-nuke"
 },
-"467b7e2f67": {
-"pl": "FraGuTy",
-"tm": "ShindeN",
-"m": "shinden-vs-uno-mille-m2-nuke"
-},
 "66fb505b25": {
 "pl": "zAAz",
 "tm": "Pigeons",
@@ -3238,11 +2888,6 @@
 "pl": "Patti",
 "tm": "STATE",
 "m": "state-vs-csdiilit-m3-nuke"
-},
-"7ecef56e2d": {
-"pl": "bajmi",
-"tm": "ESC",
-"m": "favbet-vs-esc-m1-nuke"
 },
 "174fef591d": {
 "pl": "k1to",
@@ -3269,11 +2914,6 @@
 "tm": "Ground Zero",
 "m": "ground-zero-vs-abyssal-m3-nuke"
 },
-"8680f0f0aa": {
-"pl": "chop",
-"tm": "Marsborne",
-"m": "voca-vs-marsborne-m2-nuke"
-},
 "20a1d165ee": {
 "pl": "H4SAN4TOR",
 "tm": "ex-RUBY",
@@ -3288,11 +2928,6 @@
 "pl": "moonwalk",
 "tm": "ESC",
 "m": "favbet-vs-esc-m1-nuke"
-},
-"3363baf458": {
-"pl": "Skullhunter",
-"tm": "Rooster",
-"m": "rooster-vs-the-bardolphs-m1-nuke"
 },
 "3adf5afa5b": {
 "pl": "noway",
@@ -3394,11 +3029,6 @@
 "tm": "Abyssal",
 "m": "ding-cuts-vs-abyssal-m2-nuke"
 },
-"dd63d59720": {
-"pl": "zevy",
-"tm": "Fluxo",
-"m": "pain-vs-fluxo-m2-nuke"
-},
 "65c19df5ed": {
 "pl": "vini",
 "tm": "Gamdom Imperial",
@@ -3423,16 +3053,6 @@
 "pl": "ZJFkingofking",
 "tm": "FengDa Gaming",
 "m": "fengda-vs-chinggis-warriors-m2-nuke"
-},
-"56ca962ddd": {
-"pl": "sh1nejezzz",
-"tm": "ex-RUBY",
-"m": "ex-ruby-vs-state-m1-nuke"
-},
-"f6ecce03c5": {
-"pl": "Schwarz",
-"tm": "ENCE",
-"m": "ence-vs-csdiilit-m1-nuke"
 },
 "faa7ea1f6c": {
 "pl": "Tuurtle",
@@ -3489,11 +3109,6 @@
 "tm": "LAG",
 "m": "lag-vs-aether-m2-nuke"
 },
-"6ea7256699": {
-"pl": "facecrack ",
-"tm": "QWENTRY",
-"m": "big-vs-qwentry-m1-nuke"
-},
 "7872c275fe": {
 "pl": "cLd",
 "tm": "UNO MILLE",
@@ -3504,20 +3119,10 @@
 "tm": "Last Bullet",
 "m": "nexvoid-vs-last-bullet-m3-nuke"
 },
-"a045b75ef3": {
-"pl": "rainb0b",
-"tm": "",
-"m": "100-thieves-vs-lavked-m1-nuke"
-},
 "cc8cf0f1e3": {
 "pl": "FxRE",
 "tm": "Zomblers",
 "m": "reign-above-vs-zomblers-m2-nuke"
-},
-"d373e43bbc": {
-"pl": "slaxejezzz",
-"tm": "QWENTRY",
-"m": "tnc-vs-qwentry-m1-nuke"
 },
 "efc3af2910": {
 "pl": "Chelleos",
@@ -3528,11 +3133,6 @@
 "pl": "FxRE",
 "tm": "Zomblers",
 "m": "reign-above-vs-zomblers-m2-nuke"
-},
-"fbeb3a6dc6": {
-"pl": "gump-",
-"tm": "Abyssal",
-"m": "ding-cuts-vs-abyssal-m2-nuke"
 },
 "83d6166618": {
 "pl": "rate",
@@ -3579,11 +3179,6 @@
 "tm": "",
 "m": "fake-do-biru-vs-9z-m2-nuke"
 },
-"05958b194a": {
-"pl": "maxster",
-"tm": "EYEBALLERS",
-"m": "fokus-vs-eyeballers-m2-nuke"
-},
 "39199cab78": {
 "pl": "danistzz",
 "tm": "ex-RUBY",
@@ -3603,11 +3198,6 @@
 "pl": "brokeN",
 "tm": "UNO MILLE",
 "m": "shinden-vs-uno-mille-m2-nuke"
-},
-"92432848d3": {
-"pl": "DYLAN",
-"tm": "team mouse",
-"m": "girl-kissers-vs-mouse-m2-nuke"
 },
 "67f936d978": {
 "pl": "abizz",
@@ -3654,16 +3244,6 @@
 "tm": "Ground Zero",
 "m": "ground-zero-vs-abyssal-m3-nuke"
 },
-"886a3d45fc": {
-"pl": "brokeN",
-"tm": "UNO MILLE",
-"m": "shinden-vs-uno-mille-m2-nuke"
-},
-"a5f60a2715": {
-"pl": "hfah",
-"tm": "BRUTE",
-"m": "rune-eaters-vs-brute-m1-nuke"
-},
 "e83483d3b5": {
 "pl": "Extinct",
 "tm": "The Last Resort",
@@ -3703,11 +3283,6 @@
 "pl": "CAJUN--",
 "tm": "Zomblers",
 "m": "mouse-vs-zomblers-m2-nuke"
-},
-"9cf88bb5dc": {
-"pl": "4X1s",
-"tm": "Ursa",
-"m": "tnt-vs-ursa-m1-nuke"
 },
 "af178b4640": {
 "pl": "jeorge",
@@ -3844,22 +3419,7 @@
 "tm": "",
 "m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
 },
-"7266c6ade4": {
-"pl": "",
-"tm": "",
-"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
-},
 "5c2d8cddbf": {
-"pl": "",
-"tm": "",
-"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
-},
-"65e61dc301": {
-"pl": "",
-"tm": "",
-"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
-},
-"0c7607e431": {
 "pl": "",
 "tm": "",
 "m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
@@ -3910,11 +3470,6 @@
 "m": "boring-players-vs-chinggis-warriors-esl-challenger-league-se"
 },
 "2c8a9dca5b": {
-"pl": "",
-"tm": "",
-"m": "boring-players-vs-chinggis-warriors-esl-challenger-league-se"
-},
-"51d0d57c77": {
 "pl": "",
 "tm": "",
 "m": "boring-players-vs-chinggis-warriors-esl-challenger-league-se"
@@ -3980,11 +3535,6 @@
 "m": "og-vs-sangal-roman-imperium-cup-ix"
 },
 "f7ef99cf4b": {
-"pl": "",
-"tm": "",
-"m": "og-vs-sangal-roman-imperium-cup-ix"
-},
-"81671c8193": {
 "pl": "",
 "tm": "",
 "m": "og-vs-sangal-roman-imperium-cup-ix"
@@ -4144,11 +3694,6 @@
 "tm": "",
 "m": "desi-boyz-vs-empire-esl-challenger-league-season-52-north-am"
 },
-"b0bb3eac49": {
-"pl": "",
-"tm": "",
-"m": "desi-boyz-vs-empire-esl-challenger-league-season-52-north-am"
-},
 "be0c905b59": {
 "pl": "",
 "tm": "",
@@ -4289,11 +3834,6 @@
 "tm": "",
 "m": "wanted-goons-vs-detonate-esl-challenger-league-season-52-nor"
 },
-"4395d7aef4": {
-"pl": "",
-"tm": "",
-"m": "sangal-vs-pure-roman-imperium-cup-ix"
-},
 "6d3ce92368": {
 "pl": "",
 "tm": "",
@@ -4324,11 +3864,6 @@
 "tm": "",
 "m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
 },
-"6a95985493": {
-"pl": "",
-"tm": "",
-"m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
-},
 "66f2c04e00": {
 "pl": "",
 "tm": "",
@@ -4350,11 +3885,6 @@
 "m": "bebop-vs-6666-cct-2026-europe-series-11-closed-qualifier"
 },
 "4d4d424b27": {
-"pl": "",
-"tm": "",
-"m": "bebop-vs-6666-cct-2026-europe-series-11-closed-qualifier"
-},
-"bbae35b10f": {
 "pl": "",
 "tm": "",
 "m": "bebop-vs-6666-cct-2026-europe-series-11-closed-qualifier"
@@ -4454,11 +3984,6 @@
 "tm": "",
 "m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
 },
-"d03f6fdf50": {
-"pl": "",
-"tm": "",
-"m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
-},
 "38a8c98a33": {
 "pl": "",
 "tm": "",
@@ -4485,11 +4010,6 @@
 "m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
 },
 "0f97dc75cc": {
-"pl": "",
-"tm": "",
-"m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
-},
-"de740e6ab3": {
 "pl": "",
 "tm": "",
 "m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
@@ -4574,11 +4094,6 @@
 "tm": "",
 "m": "the-huns-vs-chinggis-warriors-mesa-pro-series-fall-2026"
 },
-"d6eea73429": {
-"pl": "",
-"tm": "",
-"m": "og-vs-sinqu-roman-imperium-cup-ix"
-},
 "287c4054ff": {
 "pl": "",
 "tm": "",
@@ -4608,11 +4123,6 @@
 "pl": "",
 "tm": "",
 "m": "og-vs-sinqu-roman-imperium-cup-ix"
-},
-"6615fabfeb": {
-"pl": "",
-"tm": "",
-"m": "1337-vs-chinggis-warriors-mesa-pro-series-fall-2026"
 },
 "f117286abe": {
 "pl": "",
@@ -4724,14 +4234,504 @@
 "tm": "",
 "m": "iberian-soul-vs-nemiga-cct-2026-europe-series-10"
 },
-"facf568c1f": {
-"pl": "",
-"tm": "",
-"m": "lavked-vs-fire-flux-nodwin-clutch-series-13-closed-qualifier"
-},
 "4731c19dd1": {
 "pl": "",
 "tm": "",
 "m": "lavked-vs-fire-flux-nodwin-clutch-series-13-closed-qualifier"
+},
+"1fc4fc6698": {
+"pl": "Djon8",
+"tm": "LAVKED",
+"m": "oxuji-vs-lavked-m3-nuke"
+},
+"aeedb873db": {
+"pl": "-zuzu",
+"tm": "BESTIA Academy",
+"m": "alka-vs-bestia-academy-m1-nuke"
+},
+"44bf46310a": {
+"pl": "realzen",
+"tm": "BRUTE",
+"m": "rune-eaters-vs-brute-m1-nuke"
+},
+"10201dec62": {
+"pl": "7tetsu",
+"tm": "yngods",
+"m": "tnc-vs-yngods-m2-nuke"
+},
+"9d15e378f6": {
+"pl": "twist",
+"tm": "Alliance",
+"m": "alliance-vs-monte-m2-nuke"
+},
+"c20caa757a": {
+"pl": "realzen",
+"tm": "BRUTE",
+"m": "rune-eaters-vs-brute-m1-nuke"
+},
+"d9fc9c4667": {
+"pl": "bnox",
+"tm": "9INE",
+"m": "9ine-vs-gentle-mates-m2-nuke"
+},
+"82aa51656e": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"3b05d52edf": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"8ae6a3bce6": {
+"pl": "L1nkero",
+"tm": "Lavked",
+"m": "lavked-vs-rebels-m1-nuke"
+},
+"d719bcdfc1": {
+"pl": "mwlky",
+"tm": "Phantom",
+"m": "phantom-vs-metizport-m1-nuke"
+},
+"8e8d1e9855": {
+"pl": "blaze999",
+"tm": "SAW",
+"m": "saw-vs-wazabi-m1-nuke"
+},
+"ba96c5c10c": {
+"pl": "Lacerda",
+"tm": "Crashers",
+"m": "keyd-stars-vs-crashers-m2-nuke"
+},
+"9775bf7528": {
+"pl": "Zanto",
+"tm": "STATE",
+"m": "ex-ruby-vs-state-m1-nuke"
+},
+"b6d7f848ea": {
+"pl": "doto",
+"tm": "Heroic Academy",
+"m": "heroic-academy-vs-the-last-resort-m1-nuke"
+},
+"fb123c4204": {
+"pl": "Wolffe",
+"tm": "insane players",
+"m": "zomblers-vs-insane-players-m1-nuke"
+},
+"7bc869d742": {
+"pl": "Mingovi",
+"tm": "DXA",
+"m": "mglbros-vs-dxa-m1-nuke"
+},
+"8792b56a8f": {
+"pl": "stunt",
+"tm": "BOJONG",
+"m": "bojong-vs-kuusamo-m2-nuke"
+},
+"6933b4ed3c": {
+"pl": "fitch",
+"tm": "Rune Eaters",
+"m": "rune-eaters-vs-tnt-m1-nuke"
+},
+"4b5a5b18af": {
+"pl": "blaze999",
+"tm": "SAW",
+"m": "saw-vs-wazabi-m1-nuke"
+},
+"a041e6191d": {
+"pl": "Muciek",
+"tm": "Heroic Academy",
+"m": "heroic-academy-vs-the-last-resort-m1-nuke"
+},
+"133d272b6e": {
+"pl": "dziugss",
+"tm": "FUT Esports",
+"m": "fut-vs-the-mongolz-m1-nuke"
+},
+"01d0665f5a": {
+"pl": "tomaszin",
+"tm": "BESTIACS",
+"m": "bestia-vs-3dmax-m1-nuke"
+},
+"c97a790fd9": {
+"pl": "Skullhunter",
+"tm": "Rooster",
+"m": "abyssal-vs-rooster-m2-nuke"
+},
+"63364f1fc6": {
+"pl": "",
+"tm": "",
+"m": "1337-vs-chinggis-warriors-mesa-pro-series-fall-2026"
+},
+"1eff852181": {
+"pl": "St0m4k",
+"tm": "Heroic Academy",
+"m": "heroic-academy-vs-the-last-resort-m1-nuke"
+},
+"8dfe60e1c8": {
+"pl": "fREQ",
+"tm": "Bounty Hunters",
+"m": "imperial-vs-bounty-hunters-m3-nuke"
+},
+"b614ee2ea8": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"926dba3b6f": {
+"pl": "SoLb",
+"tm": "LAVKED",
+"m": "oxuji-vs-lavked-m3-nuke"
+},
+"4ec538cb41": {
+"pl": "BlNGB0NG",
+"tm": "BOJONG",
+"m": "bojong-vs-kuusamo-m2-nuke"
+},
+"b051b3c56b": {
+"pl": "",
+"tm": "",
+"m": "bebop-vs-6666-cct-2026-europe-series-11-closed-qualifier"
+},
+"d676ead729": {
+"pl": "CAJUN--",
+"tm": "Zomblers",
+"m": "mouse-vs-zomblers-m2-nuke"
+},
+"d137bc0711": {
+"pl": "thamlike",
+"tm": "STATE",
+"m": "ex-ruby-vs-state-m1-nuke"
+},
+"a37fcdc5e0": {
+"pl": "",
+"tm": "",
+"m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
+},
+"c8b0b400ad": {
+"pl": "Fruitcupx",
+"tm": "insane players",
+"m": "zomblers-vs-insane-players-m1-nuke"
+},
+"6a4eeda0b8": {
+"pl": "Fruitcupx",
+"tm": "insane players",
+"m": "zomblers-vs-insane-players-m1-nuke"
+},
+"2e611e4c3b": {
+"pl": "maaryy",
+"tm": "TNC",
+"m": "tnc-vs-qwentry-m1-nuke"
+},
+"7f316a3206": {
+"pl": "j3kie",
+"tm": "FAVBET",
+"m": "favbet-vs-esc-m1-nuke"
+},
+"b9c5c3c5cd": {
+"pl": "xureba",
+"tm": "Keyd Stars",
+"m": "keyd-stars-vs-crashers-m2-nuke"
+},
+"d851cb464f": {
+"pl": "󠁳⁧⁧ vinaabEAST",
+"tm": "Alka",
+"m": "uno-mille-vs-alka-m1-nuke"
+},
+"529290b25d": {
+"pl": "gump-",
+"tm": "Abyssal",
+"m": "abyssal-vs-rooster-m2-nuke"
+},
+"958fb30708": {
+"pl": "Djon8",
+"tm": "LAVKED",
+"m": "oxuji-vs-lavked-m3-nuke"
+},
+"6a9cd6604b": {
+"pl": "Cjoffo",
+"tm": "ex-Zero Tenacity",
+"m": "ex-zero-tenacity-vs-rustec-m2-nuke"
+},
+"1e4b710d80": {
+"pl": "dex",
+"tm": "EYEBALLERS",
+"m": "fokus-vs-eyeballers-m2-nuke"
+},
+"3bb56d3e72": {
+"pl": "hfah",
+"tm": "BRUTE",
+"m": "rune-eaters-vs-brute-m1-nuke"
+},
+"2dc6f935dd": {
+"pl": "foggers",
+"tm": "Abyssal",
+"m": "ding-cuts-vs-abyssal-m2-nuke"
+},
+"4a37d4c21a": {
+"pl": "cej0t",
+"tm": "9INE",
+"m": "9ine-vs-gentle-mates-m2-nuke"
+},
+"92f087b95f": {
+"pl": "k4nfuz",
+"tm": "LAVKED",
+"m": "lavked-vs-bebop-m1-nuke"
+},
+"80e99d22ab": {
+"pl": "",
+"tm": "",
+"m": "lavked-vs-fire-flux-nodwin-clutch-series-13-closed-qualifier"
+},
+"b3a10ec44e": {
+"pl": "rbm",
+"tm": "KUUSAMO.gg",
+"m": "bojong-vs-kuusamo-m2-nuke"
+},
+"b37d27e06a": {
+"pl": "Grizz",
+"tm": "Marsborne",
+"m": "voca-vs-marsborne-m2-nuke"
+},
+"bdef25c2fd": {
+"pl": "vini",
+"tm": "Gamdom Imperial",
+"m": "imperial-vs-bounty-hunters-m3-nuke"
+},
+"58771f9b79": {
+"pl": "clouden",
+"tm": "5star eSports",
+"m": "5star-vs-nexvoid-m3-nuke"
+},
+"84fd209450": {
+"pl": "maxed",
+"tm": "Ding Cuts",
+"m": "ding-cuts-vs-abyssal-m2-nuke"
+},
+"967bf93403": {
+"pl": "",
+"tm": "",
+"m": "iberian-soul-vs-noir-verse-cct-2026-europe-series-10"
+},
+"979f5cdc84": {
+"pl": "FraGuTy",
+"tm": "ShindeN",
+"m": "shinden-vs-uno-mille-m2-nuke"
+},
+"775ee4148a": {
+"pl": "AccuracyTG",
+"tm": "NEXVOID",
+"m": "5star-vs-nexvoid-m3-nuke"
+},
+"0760a34ae9": {
+"pl": "OCEANA",
+"tm": "NEXVOID",
+"m": "nexvoid-vs-last-bullet-m3-nuke"
+},
+"4b90003a52": {
+"pl": "Vacancy",
+"tm": "The Last Resort",
+"m": "heroic-academy-vs-the-last-resort-m1-nuke"
+},
+"8ecd826821": {
+"pl": "bajmi",
+"tm": "ESC",
+"m": "favbet-vs-esc-m1-nuke"
+},
+"35ae5f669f": {
+"pl": "doto",
+"tm": "Heroic Academy",
+"m": "heroic-academy-vs-the-last-resort-m1-nuke"
+},
+"db9579bfab": {
+"pl": "chop",
+"tm": "Marsborne",
+"m": "voca-vs-marsborne-m2-nuke"
+},
+"9f353d28d6": {
+"pl": "",
+"tm": "",
+"m": "desi-boyz-vs-empire-esl-challenger-league-season-52-north-am"
+},
+"99df9f2c2e": {
+"pl": "",
+"tm": "",
+"m": "5star-vs-nexvoid-mesa-pro-series-fall-2026"
+},
+"778cec9675": {
+"pl": "Skullhunter",
+"tm": "Rooster",
+"m": "rooster-vs-the-bardolphs-m1-nuke"
+},
+"7cb529e2cf": {
+"pl": "kumao",
+"tm": "Rune Eaters",
+"m": "rune-eaters-vs-brute-m1-nuke"
+},
+"9f06f120cb": {
+"pl": "",
+"tm": "",
+"m": "og-vs-sangal-roman-imperium-cup-ix"
+},
+"67053f68b6": {
+"pl": "gr1ks",
+"tm": "BIG",
+"m": "big-vs-ex-zero-tenacity-m3-nuke"
+},
+"69a8138f36": {
+"pl": "gr1ks",
+"tm": "BIG",
+"m": "big-vs-ex-zero-tenacity-m3-nuke"
+},
+"ca0bd39e73": {
+"pl": "zevy",
+"tm": "Fluxo",
+"m": "pain-vs-fluxo-m2-nuke"
+},
+"c77cc843f1": {
+"pl": "Schwarz",
+"tm": "ENCE",
+"m": "ence-vs-csdiilit-m1-nuke"
+},
+"461c1152b5": {
+"pl": "sh1nejezzz",
+"tm": "ex-RUBY",
+"m": "ex-ruby-vs-state-m1-nuke"
+},
+"4d6f2fca91": {
+"pl": "noway",
+"tm": "Gamdom Imperial",
+"m": "imperial-vs-bounty-hunters-m3-nuke"
+},
+"38bb783bf0": {
+"pl": "nbqq",
+"tm": "BRUTE",
+"m": "rune-eaters-vs-brute-m1-nuke"
+},
+"15d3a7deac": {
+"pl": "reck",
+"tm": "Wildcard",
+"m": "fokus-vs-wildcard-m1-nuke"
+},
+"44f518b28c": {
+"pl": "",
+"tm": "",
+"m": "og-vs-sinqu-roman-imperium-cup-ix"
+},
+"ccd07d15e6": {
+"pl": "",
+"tm": "",
+"m": "boring-players-vs-chinggis-warriors-esl-challenger-league-se"
+},
+"a2c103a109": {
+"pl": "chayJESUS",
+"tm": "RED Canids",
+"m": "red-canids-vs-metanoia-wolves-m1-nuke"
+},
+"78850f81d4": {
+"pl": "facecrack ",
+"tm": "QWENTRY",
+"m": "big-vs-qwentry-m1-nuke"
+},
+"0876f97b3a": {
+"pl": "rainb0b",
+"tm": "",
+"m": "100-thieves-vs-lavked-m1-nuke"
+},
+"718d3da794": {
+"pl": "alexxx666",
+"tm": "B8 Esports",
+"m": "b8-vs-3dmax-m1-nuke"
+},
+"5a6a108ad5": {
+"pl": "slaxejezzz",
+"tm": "QWENTRY",
+"m": "tnc-vs-qwentry-m1-nuke"
+},
+"3db4f1cdbf": {
+"pl": "",
+"tm": "",
+"m": "sangal-vs-pure-roman-imperium-cup-ix"
+},
+"05e65a9010": {
+"pl": "gump-",
+"tm": "Abyssal",
+"m": "ding-cuts-vs-abyssal-m2-nuke"
+},
+"a296b98790": {
+"pl": "xureba",
+"tm": "Vivo Keyd Stars",
+"m": "keyd-stars-vs-alka-m2-nuke"
+},
+"17c14963e9": {
+"pl": "Zesta",
+"tm": "NEXVOID",
+"m": "nexvoid-vs-last-bullet-m3-nuke"
+},
+"485ac87af4": {
+"pl": "zesta",
+"tm": "NEXVOID",
+"m": "5star-vs-nexvoid-m3-nuke"
+},
+"037eb099d9": {
+"pl": "OCEANA",
+"tm": "NEXVOID",
+"m": "nexvoid-vs-last-bullet-m3-nuke"
+},
+"0e6427d7df": {
+"pl": "drop",
+"tm": "RED Canids",
+"m": "red-canids-vs-fluxo-m1-nuke"
+},
+"d3f6b8f438": {
+"pl": "maxster",
+"tm": "EYEBALLERS",
+"m": "fokus-vs-eyeballers-m2-nuke"
+},
+"3475f03987": {
+"pl": "gadfly",
+"tm": "girl kissers",
+"m": "incontrol-vs-girl-kissers-m2-nuke"
+},
+"82fe2a53a8": {
+"pl": "DYLAN",
+"tm": "team mouse",
+"m": "girl-kissers-vs-mouse-m2-nuke"
+},
+"c10d84291d": {
+"pl": "Sakamoto",
+"tm": "METANOIA WOLVES",
+"m": "red-canids-vs-metanoia-wolves-m1-nuke"
+},
+"96e6e8bb81": {
+"pl": "brokeN",
+"tm": "UNO MILLE",
+"m": "shinden-vs-uno-mille-m2-nuke"
+},
+"08b1d57786": {
+"pl": "Zesta",
+"tm": "NEXVOID",
+"m": "5star-nexvoid-m1-nuke"
+},
+"b189f941d7": {
+"pl": "hfah",
+"tm": "BRUTE",
+"m": "rune-eaters-vs-brute-m1-nuke"
+},
+"1f127d3dfd": {
+"pl": "drop",
+"tm": "RED Canids",
+"m": "red-canids-vs-fluxo-m1-nuke"
+},
+"ea1389a464": {
+"pl": "4X1s",
+"tm": "Ursa",
+"m": "tnt-vs-ursa-m1-nuke"
+},
+"316c07df6e": {
+"pl": "NickyB",
+"tm": "TRICKED Esport",
+"m": "passion-ua-vs-tricked-m1-nuke"
 }
 }
